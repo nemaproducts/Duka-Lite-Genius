@@ -8,10 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Duka%20Lite%20Genius%22,%22short_name%22:%22Duka%20Lite%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%231e3a5f%22,%22theme_color%22:%22%231e3a5f%22,%22icons%22:[{%22src%22:%22data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20fill='%231e3a5f'/%3E%3Ctext%20x='50'%20y='67'%20font-size='50'%20text-anchor='middle'%20fill='white'%3E🛒%3C/text%3E%3C/svg%3E%22,%22sizes%22:%22any%22,%22type%22:%22image/svg+xml%22}]}">
-  <title>Duka Lite Genius 3.0 | POS ya Tanzania | PDF + M-Pesa + VAT</title>
-  <!-- html5-qrcode for QR scanning -->
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-  <!-- jspdf for PDF export -->
+  <title>Duka Lite Genius 3.0 | POS ya Tanzania | PDF + Lipa Namba + VAT</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -38,13 +35,12 @@
       font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
       background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
       padding: 12px;
-      padding-bottom: 70px;
+      padding-bottom: 24px;
       min-height: 100vh;
     }
 
     .container { max-width: 550px; margin: 0 auto; }
 
-    /* Header with shine effect */
     .header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: white;
@@ -70,12 +66,11 @@
     .header h1 { font-size: 22px; display: flex; align-items: center; justify-content: center; gap: 8px; }
     .header p { font-size: 11px; opacity: 0.9; margin-top: 4px; }
 
-    /* Language Toggle */
     .lang-toggle { display: flex; justify-content: flex-end; margin-bottom: 12px; gap: 8px; }
     .lang-btn { padding: 6px 14px; border: none; border-radius: 40px; font-weight: 600; background: white; color: var(--primary); cursor: pointer; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
     .lang-btn.active { background: var(--primary); color: white; }
 
-    /* Stats cards with glassmorphism */
+    /* Dashboard: simple stats */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -95,8 +90,10 @@
     .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.12); }
     .stat-value { font-size: 22px; font-weight: bold; background: linear-gradient(135deg, var(--primary), var(--primary-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .stat-label { font-size: 10px; color: var(--gray); margin-top: 4px; }
+    .stat-card.primary { background: linear-gradient(135deg, var(--success), #219a52); }
+    .stat-card.primary .stat-value { color: white; -webkit-text-fill-color: white; background: none; font-size: 26px; }
+    .stat-card.primary .stat-label { color: rgba(255,255,255,0.9); font-size: 11px; }
 
-    /* Target section */
     .target-section {
       background: white;
       padding: 14px;
@@ -107,23 +104,6 @@
     .progress-bar { background: #e0e0e0; border-radius: 20px; height: 10px; overflow: hidden; margin: 8px 0; }
     .progress-fill { background: linear-gradient(90deg, var(--success), #2ecc71); width: 0%; height: 100%; transition: width 0.3s; }
 
-    /* Monthly Summary Cards */
-    .monthly-summary {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .month-card {
-      background: white;
-      padding: 12px;
-      border-radius: 16px;
-      text-align: center;
-    }
-    .month-card .month-name { font-size: 12px; color: var(--gray); }
-    .month-card .month-amount { font-size: 18px; font-weight: bold; color: var(--primary); }
-
-    /* TABS - Each with unique color */
     .tabs {
       display: flex;
       gap: 6px;
@@ -142,7 +122,7 @@
       border: none;
       background: transparent;
       border-radius: 40px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.3s ease;
@@ -194,8 +174,18 @@
     }
     .search-input:focus { outline: none; border-color: var(--success); box-shadow: 0 0 0 3px rgba(39,174,96,0.2); }
 
-    .qr-scanner { background: #000; border-radius: 20px; overflow: hidden; margin-bottom: 12px; display: none; }
-    .qr-scanner.active { display: block; }
+    .seller-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 60px;
+      font-size: 16px;
+      transition: all 0.2s;
+      background: #f0f7ff;
+    }
+    .seller-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,58,95,0.15); }
+    .seller-input.error { border-color: var(--danger); background: #fff5f5; }
+    .seller-label { font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 6px; display: block; }
 
     .unit-buttons { display: flex; gap: 10px; margin-bottom: 16px; }
     .unit-btn {
@@ -209,26 +199,6 @@
       transition: all 0.2s;
     }
     .unit-btn.active { background: var(--success); border-color: var(--success); color: white; }
-
-    .payment-methods {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-    .payment-btn {
-      flex: 1;
-      min-width: calc(33% - 8px);
-      padding: 10px 6px;
-      border: 2px solid var(--border);
-      background: white;
-      border-radius: 40px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-size: 11px;
-    }
-    .payment-btn.active { background: var(--primary); border-color: var(--primary); color: white; }
 
     .total-display {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -255,41 +225,9 @@
     }
     .product-item:hover { background: var(--light); border-radius: 16px; }
 
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 550px;
-      background: rgba(255,255,255,0.95);
-      backdrop-filter: blur(20px);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 16px;
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
-      z-index: 100;
-      max-width: 550px;
-      margin: 0 auto;
-      border-top: 1px solid rgba(255,255,255,0.5);
-    }
-    .bottom-nav-btn {
-      background: none;
-      border: none;
-      padding: 8px;
-      flex: 1;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--gray);
-      transition: all 0.2s;
-      border-radius: 30px;
-    }
-    .bottom-nav-btn.active { background: var(--primary); color: white; }
-
     .toast {
       position: fixed;
-      bottom: 80px;
+      bottom: 20px;
       left: 50%;
       transform: translateX(-50%);
       background: var(--dark);
@@ -307,9 +245,40 @@
     .text-center { text-align: center; }
     .mt-2 { margin-top: 10px; }
 
-    @media (max-width: 480px) { body { padding: 10px; padding-bottom: 70px; } .stat-value { font-size: 18px; } .action-buttons button { padding: 10px; font-size: 12px; } }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-scroll table { min-width: 500px; }
+    .table-scroll th, .table-scroll td { white-space: nowrap; padding: 8px 6px; text-align: left; }
 
-    /* LOGIN SCREEN */
+    .seller-summary-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .seller-summary-item:last-child { border-bottom: none; }
+    .seller-summary-item .seller-name { font-weight: 600; color: var(--primary); }
+    .seller-summary-item .seller-amount { font-weight: 700; color: var(--success); }
+
+    .low-stock-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid #ffe0e0;
+      font-size: 13px;
+    }
+    .low-stock-item:last-child { border-bottom: none; }
+    .low-stock-item .name { font-weight: 600; color: var(--dark); }
+    .low-stock-item .qty { color: var(--danger); font-weight: 700; }
+
+    @media (max-width: 480px) { 
+      body { padding: 10px; padding-bottom: 20px; } 
+      .stat-value { font-size: 18px; } 
+      .stat-card.primary .stat-value { font-size: 22px; }
+      .tab-btn { font-size: 11px; padding: 10px 2px; }
+      .action-buttons button { padding: 10px; font-size: 12px; } 
+    }
+
     #loginScreen {
       position: fixed; inset: 0;
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -382,137 +351,706 @@
     <p class="header-desc" data-key="tagline">POS Smart - Tafuta, Chagua, Uza kwa Sekunde</p>
   </div>
 
-  <div class="stats-grid">
-    <div class="stat-card"><div class="stat-value" id="todaySales">0</div><div class="stat-label" data-key="todaySales">Mauzo Leo (TZS)</div></div>
-    <div class="stat-card"><div class="stat-value" id="todayProfit">0</div><div class="stat-label" data-key="todayProfit">Faida Leo</div></div>
-    <div class="stat-card"><div class="stat-value" id="totalSalesCount">0</div><div class="stat-label" data-key="totalSales">Jumla Mauzo</div></div>
-    <div class="stat-card"><div class="stat-value" id="totalProfit">0</div><div class="stat-label" data-key="totalProfit">Jumla Faida</div></div>
+  <!-- ============ SIMPLIFIED DASHBOARD ============ -->
+  <!-- A. Mauzo ya Leo (priority) -->
+  <div class="stats-grid" style="grid-template-columns: 1fr;">
+    <div class="stat-card primary">
+      <div class="stat-value" id="todaySales">0</div>
+      <div class="stat-label">💰 Mauzo ya Leo (TZS)</div>
+    </div>
   </div>
 
-  <!-- Monthly Summary -->
-  <div class="monthly-summary">
-    <div class="month-card"><div class="month-name" data-key="thisMonth">Mwezi Huu</div><div class="month-amount" id="thisMonthSales">0 TZS</div></div>
-    <div class="month-card"><div class="month-name" data-key="lastMonth">Mwezi Ulopita</div><div class="month-amount" id="lastMonthSales">0 TZS</div></div>
-  </div>
-
-  <div class="target-section">
-    <div class="flex" style="justify-content:space-between"><span data-key="dailyGoal">🎯 Lengo la Leo</span><span><span id="todayTargetAmount">0</span> / <span id="todayTargetGoal">100000</span> TZS</span></div>
+  <!-- B. Lengo la Leo (hidden if no target set) -->
+  <div class="target-section" id="targetSection" style="display:none">
+    <div class="flex" style="justify-content:space-between">
+      <span style="font-weight:700">🎯 Lengo la Leo</span>
+      <span><span id="todayTargetAmount">0</span> / <span id="todayTargetGoal">0</span> TZS</span>
+    </div>
     <div class="progress-bar"><div class="progress-fill" id="targetProgress"></div></div>
-    <div class="flex"><input type="number" id="targetInput" placeholder="Lengo la leo" value="100000" style="flex:2; padding:10px; border-radius:40px; border:1px solid var(--border)"><button onclick="setDailyTarget()" style="background:var(--primary); color:white; border:none; border-radius:40px; padding:0 20px">Weka</button></div>
+  </div>
+
+  <!-- C. Mauzo kwa Wauzaji Leo -->
+  <div class="target-section" id="sellerTodaySection" style="display:none">
+    <div style="font-weight:700; font-size:13px; margin-bottom:6px">👤 Mauzo kwa Wauzaji Leo</div>
+    <div id="sellerTodayList" style="font-size:13px"></div>
+  </div>
+
+  <!-- D. Bidhaa Zinazokaribia Kuisha -->
+  <div class="target-section" id="lowStockSection" style="display:none">
+    <div style="font-weight:700; font-size:13px; margin-bottom:6px; color:var(--danger)">⚠️ Bidhaa Zinazokaribia Kuisha</div>
+    <div id="lowStockList" style="font-size:13px"></div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" data-panel="sale">💰 Fanya Mauzo</button>
+    <button class="tab-btn active" data-panel="sale">💰 Mauzo</button>
     <button class="tab-btn" data-panel="products">📦 Bidhaa</button>
     <button class="tab-btn" data-panel="history">📋 Historia</button>
     <button class="tab-btn" data-panel="reports">📊 Ripoti</button>
-    <button class="tab-btn" data-panel="settings">⚙️ Mipangilio</button>
+    <button class="tab-btn" data-panel="settings">⚙️</button>
   </div>
 
   <!-- SALE PANEL -->
   <div id="salePanel" class="panel active">
     <div class="card">
+      <div style="margin-bottom:14px">
+        <label class="seller-label" for="sellerName">👤 Muuzaji / Seller Name</label>
+        <input type="text" id="sellerName" class="seller-input" placeholder="Andika jina la muuzaji..." autocomplete="off" list="sellerSuggestions">
+        <datalist id="sellerSuggestions"></datalist>
+      </div>
+
       <div class="card-title">🔍 Tafuta au Chagua Bidhaa</div>
       <div class="search-wrapper"><input type="text" id="productSearch" class="search-input" placeholder="🔎 Tafuta bidhaa..." autocomplete="off"><div id="suggestions" class="suggestions" style="display:none; background:white; border-radius:16px; margin-top:4px; max-height:200px; overflow-y:auto; box-shadow:0 8px 20px rgba(0,0,0,0.15)"></div></div>
-      <button id="startQrScanBtn" class="btn-save w-100" style="background:var(--info); margin:10px 0">📷 Scan QR Code ya Bidhaa</button>
-      <div id="qrScanner" class="qr-scanner"></div>
       <div class="unit-buttons"><button class="unit-btn" data-unit="Idadi">📦 Idadi</button><button class="unit-btn" data-unit="Uzito">⚖️ Uzito (kg)</button><button class="unit-btn" data-unit="Lita">💧 Lita (L)</button></div>
       <div class="flex"><input type="number" id="saleQuantity" placeholder="Kiasi" value="1" step="0.01"><input type="number" id="salePrice" placeholder="Bei (TZS)" value="0"></div>
-      <div class="payment-methods">
-        <button class="payment-btn" data-payment="Cash">💵 Cash</button>
-        <button class="payment-btn" data-payment="M-Pesa">🟢 M-Pesa</button>
-        <button class="payment-btn" data-payment="Airtel Money">🔴 Airtel</button>
-        <button class="payment-btn" data-payment="Tigo Pesa">🔵 Tigo</button>
-        <button class="payment-btn" data-payment="Halopesa">🟡 Halo</button>
+
+      <div style="margin-bottom:16px">
+        <label class="seller-label" for="lipaNumber">💳 Lipa Namba</label>
+        <input type="tel" id="lipaNumber" class="seller-input" placeholder="Weka namba ya malipo (mfano: 0754...)" inputmode="tel" autocomplete="off">
       </div>
+
       <div class="total-display"><div class="label">JUMLA YA MUUZO</div><div class="amount" id="saleTotalAmount">0 TZS</div></div>
       <div class="action-buttons"><button id="saveSaleBtn" class="btn-save">✅ Hifadhi Mauzo</button><button id="clearSaleBtn" class="btn-clear">🗑️ Angaza</button><button id="printReceiptBtn" class="btn-print">🖨️ Chapisha</button></div>
       <div class="text-center mt-2"><span class="badge" id="selectedProductBadge">Hakuna bidhaa iliyochaguliwa</span></div>
     </div>
-    <div class="card" style="background:#e8f5e9"><div class="card-title" style="border-left-color:var(--success)">💡 Kidokezo cha Smart</div><div style="font-size:13px">• Anza kuandika jina la bidhaa - itakupendekeza<br>• Tumia QR Code kwa bidhaa za haraka<br>• Chagua namna ya malipo</div></div>
   </div>
 
   <!-- PRODUCTS PANEL -->
   <div id="productsPanel" class="panel"><div class="card"><div class="card-title">➕ Ongeza Bidhaa Mpya</div><input type="text" id="newProductName" placeholder="Jina la bidhaa"><div class="flex"><input type="number" id="newProductPrice" placeholder="Bei ya kuuza (TZS)" style="flex:2"><input type="number" id="newProductCost" placeholder="Gharama" style="flex:1"></div><div class="flex"><input type="number" id="newProductStock" placeholder="Mkia" value="0" style="flex:1"><select id="newProductUnit" style="flex:1"><option value="Idadi">Idadi</option><option value="Uzito">Uzito (kg)</option><option value="Lita">Lita (L)</option></select></div><button onclick="addProduct()" class="btn-save w-100" style="background:var(--info)">➕ Weka Bidhaa</button></div><div class="card"><div class="card-title">📋 Orodha ya Bidhaa</div><div id="productListContainer"></div></div></div>
 
   <!-- HISTORY PANEL -->
-  <div id="historyPanel" class="panel"><div class="card"><div class="card-title">📊 Historia ya Mauzo</div><div class="flex"><input type="date" id="filterDate" style="flex:2"><button onclick="filterSalesHistory()" class="btn-save" style="background:var(--purple)">Chuja</button><button onclick="exportSalesData()" class="btn-save" style="background:var(--info)">📥 Export JSON</button></div><div style="max-height:450px; overflow-y:auto"><table class="w-100" style="font-size:13px"><thead><tr><th>Bidhaa</th><th>Kiasi</th><th>Jumla</th><th>Malipo</th><th>Tarehe</th></tr></thead><tbody id="salesHistoryBody"></tbody></table></div></div></div>
+  <div id="historyPanel" class="panel">
+    <div class="card">
+      <div class="card-title">📊 Historia ya Mauzo</div>
+      <div class="flex" style="margin-bottom:10px">
+        <input type="date" id="filterDate" style="flex:2">
+        <select id="filterSeller" style="flex:2; padding:10px; border-radius:40px; border:2px solid var(--border); font-size:14px">
+          <option value="">👤 Muuzaji: Wote</option>
+        </select>
+      </div>
+      <div class="flex" style="margin-bottom:10px">
+        <button onclick="filterSalesHistory()" class="btn-save" style="background:var(--purple); flex:1">Chuja</button>
+        <button onclick="clearHistoryFilter()" class="btn-clear" style="flex:1">Safisha</button>
+        <button onclick="exportSalesData()" class="btn-save" style="background:var(--info); flex:1">📥 JSON</button>
+      </div>
+      <div class="table-scroll" style="max-height:450px; overflow-y:auto">
+        <table class="w-100" style="font-size:13px">
+          <thead>
+            <tr>
+              <th>Tarehe</th>
+              <th>Muuzaji</th>
+              <th>Bidhaa</th>
+              <th>Qty</th>
+              <th>Jumla</th>
+              <th>Lipa Namba</th>
+            </tr>
+          </thead>
+          <tbody id="salesHistoryBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
-  <!-- REPORTS PANEL (NEW) -->
-  <div id="reportsPanel" class="panel"><div class="card"><div class="card-title">📊 Ripoti za Mauzo</div><div class="flex"><button onclick="exportToPDF()" class="btn-save" style="background:var(--gold); color:var(--dark)">📄 Export Ripoti PDF</button><button onclick="generateMonthlyReport()" class="btn-save" style="background:var(--info)">📈 Muhtasari wa Mwezi</button></div><div id="reportPreview" style="margin-top:16px; padding:12px; background:var(--light); border-radius:16px; font-size:13px"><p class="text-center">Bonyeza kitufe cha juu kuona ripoti</p></div></div></div>
+  <!-- REPORTS PANEL — Financial analysis moved here -->
+  <div id="reportsPanel" class="panel">
+    <!-- Financial Overview (moved from Dashboard) -->
+    <div class="card">
+      <div class="card-title">💰 Muhtasari wa Fedha</div>
+      <div class="stats-grid" style="margin-bottom:10px">
+        <div class="stat-card"><div class="stat-value" id="rptTodayProfit">0</div><div class="stat-label">Faida Leo</div></div>
+        <div class="stat-card"><div class="stat-value" id="rptTotalProfit">0</div><div class="stat-label">Jumla Faida</div></div>
+        <div class="stat-card"><div class="stat-value" id="rptTotalSales">0</div><div class="stat-label">Jumla Mauzo</div></div>
+        <div class="stat-card"><div class="stat-value" id="rptTotalCost">0</div><div class="stat-label">Jumla Gharama</div></div>
+      </div>
+      <div class="flex" style="gap:10px">
+        <div style="flex:1; background:var(--light); padding:10px; border-radius:12px; text-align:center">
+          <div style="font-size:11px; color:var(--gray)">Mwezi Huu</div>
+          <div style="font-weight:700; color:var(--primary)" id="rptThisMonth">0 TZS</div>
+        </div>
+        <div style="flex:1; background:var(--light); padding:10px; border-radius:12px; text-align:center">
+          <div style="font-size:11px; color:var(--gray)">Mwezi Ulopita</div>
+          <div style="font-weight:700; color:var(--primary)" id="rptLastMonth">0 TZS</div>
+        </div>
+      </div>
+    </div>
 
-  <!-- SETTINGS PANEL -->
-  <div id="settingsPanel" class="panel"><div class="card"><div class="card-title">🏪 Taarifa za Duka</div><input type="text" id="shopName" placeholder="Jina la Duka (mfano: Duka la Mama Amina)" style="padding:10px; border-radius:40px; border:1px solid var(--border); width:100%; margin-bottom:8px"><input type="text" id="shopAddress" placeholder="Anwani ya Duka (mfano: Kariakoo, Dar es Salaam)" style="padding:10px; border-radius:40px; border:1px solid var(--border); width:100%; margin-bottom:8px"><input type="text" id="shopTIN" placeholder="TIN Number (kama una)" style="padding:10px; border-radius:40px; border:1px solid var(--border); width:100%; margin-bottom:8px"><input type="text" id="shopPhone" placeholder="Namba ya Simu ya Duka" style="padding:10px; border-radius:40px; border:1px solid var(--border); width:100%; margin-bottom:8px"><div style="display:flex; align-items:center; gap:10px; margin-bottom:12px; padding:10px; background:var(--light); border-radius:16px"><input type="checkbox" id="vatEnabled" style="width:20px; height:20px"><label for="vatEnabled" style="font-weight:600">Weka VAT 18% (TRA)</label></div><button onclick="saveShopSettings()" class="btn-save w-100" style="background:var(--teal); margin-bottom:12px">💾 Hifadhi Taarifa za Duka</button></div><div class="card"><div class="card-title">⚙️ Mipangilio na Usimamizi</div><button onclick="backupData()" class="btn-save w-100" style="background:var(--teal); margin-bottom:8px">💾 Hifadhi Backup</button><button onclick="restoreData()" class="btn-clear w-100" style="margin-bottom:8px">🔄 Rejesha Backup</button><button onclick="clearAllData()" class="btn-clear w-100" style="background:var(--danger)">🗑️ Futa Data Zote</button><button onclick="installPWA()" class="btn-save w-100" style="background:var(--primary); margin-top:8px">📲 Sakinsha App (PWA)</button><button onclick="changePIN()" class="btn-save w-100" style="background:var(--purple); margin-top:8px">🔒 Badilisha PIN</button><div class="text-center mt-2"><span class="badge" id="storageStatus">✓ Offline Ready (IndexedDB + Service Worker)</span></div></div></div>
+    <div class="card">
+      <div class="card-title">📊 Ripoti za Mauzo</div>
+      <div class="flex"><button onclick="exportToPDF()" class="btn-save" style="background:var(--gold); color:var(--dark)">📄 Export Ripoti PDF</button><button onclick="generateMonthlyReport()" class="btn-save" style="background:var(--info)">📈 Muhtasari wa Mwezi</button></div>
+      <div id="reportPreview" style="margin-top:16px; padding:12px; background:var(--light); border-radius:16px; font-size:13px"><p class="text-center">Bonyeza kitufe cha juu kuona ripoti</p></div>
+    </div>
+    <div class="card">
+      <div class="card-title">👤 Mauzo kwa Muuzaji</div>
+      <div id="sellerReportList"><p class="text-center" style="font-size:13px; color:var(--gray)">Hakuna data bado</p></div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PANEL — with target setting -->
+  <div id="settingsPanel" class="panel">
+    <div class="card">
+      <div class="card-title">🎯 Lengo la Mauzo</div>
+      <label class="seller-label" for="targetInput">Lengo la Leo (TZS) — weka 0 kuzima</label>
+      <div class="flex">
+        <input type="number" id="targetInput" placeholder="Mfano: 100000" value="0" style="flex:2; padding:12px; border-radius:40px; border:1px solid var(--border)">
+        <button onclick="setDailyTarget()" class="btn-save" style="flex:1">Weka</button>
+      </div>
+      <p style="font-size:11px; color:var(--gray); margin-top:8px">Lengo likiwa 0, sehemu ya lengo itafichwa kwenye Dashboard.</p>
+    </div>
+    <div class="card"><div class="card-title">🏪 Taarifa za Duka</div><input type="text" id="shopName" placeholder="Jina la Duka (mfano: Duka la Mama Amina)" style="padding:10px; border-radius:40px; border:1px solid var(--border); width:100%; margin-bottom:8px"><input type="text" id="shopAddress" placeholder="Anwani ya Duka (mfano: Kariakoo, Dar es Salaam)" style="padding:10px; border-radius:40px; border:1px solid var(--border); width:100%; margin-bottom:8px"><input type="text" id="shopTIN" placeholder="TIN Number (kama una)" style="padding:10px; border-radius:40px; border:1px solid var(--border); width:100%; margin-bottom:8px"><input type="text" id="shopPhone" placeholder="Namba ya Simu ya Duka" style="padding:10px; border-radius:40px; border:1px solid var(--border); width:100%; margin-bottom:8px"><div style="display:flex; align-items:center; gap:10px; margin-bottom:12px; padding:10px; background:var(--light); border-radius:16px"><input type="checkbox" id="vatEnabled" style="width:20px; height:20px"><label for="vatEnabled" style="font-weight:600">Weka VAT 18% (TRA)</label></div><button onclick="saveShopSettings()" class="btn-save w-100" style="background:var(--teal); margin-bottom:12px">💾 Hifadhi Taarifa za Duka</button></div><div class="card"><div class="card-title">⚙️ Mipangilio na Usimamizi</div><button onclick="backupData()" class="btn-save w-100" style="background:var(--teal); margin-bottom:8px">💾 Hifadhi Backup</button><button onclick="restoreData()" class="btn-clear w-100" style="margin-bottom:8px">🔄 Rejesha Backup</button><button onclick="clearAllData()" class="btn-clear w-100" style="background:var(--danger)">🗑️ Futa Data Zote</button><button onclick="installPWA()" class="btn-save w-100" style="background:var(--primary); margin-top:8px">📲 Sakinsha App (PWA)</button><button onclick="changePIN()" class="btn-save w-100" style="background:var(--purple); margin-top:8px">🔒 Badilisha PIN</button><div class="text-center mt-2"><span class="badge" id="storageStatus">✓ Offline Ready (IndexedDB)</span></div></div>
+  </div>
 </div>
 
-<div class="bottom-nav"><button class="bottom-nav-btn active" data-panel="sale">💰 Mauzo</button><button class="bottom-nav-btn" data-panel="products">📦 Bidhaa</button><button class="bottom-nav-btn" data-panel="history">📋 Historia</button><button class="bottom-nav-btn" data-panel="reports">📊 Ripoti</button><button class="bottom-nav-btn" data-panel="settings">⚙️</button></div>
 <div id="toast" class="toast"></div>
 
 <script>
-  // ============ INDEXEDDB SETUP ============
+  // ============ GLOBAL STATE ============
   let db;
   const DB_NAME = 'DukaLiteDB';
   const DB_VERSION = 2;
-  let products = [], sales = [], dailyTarget = 100000;
-  let currentSelectedProduct = null, currentUnit = 'Idadi', currentPayment = 'Cash';
-  let qrScanner = null;
+  let products = [], sales = [], dailyTarget = 0; // 0 = no target set
+  let currentSelectedProduct = null, currentUnit = 'Idadi', currentPayment = '';
   let currentLang = 'sw';
   let deferredPrompt = null;
+
+  let currentSeller = '';
+  let knownSellers = [];
+
+  // Low stock threshold
+  const LOW_STOCK_THRESHOLD = 5;
 
   const translations = {
     sw: { tagline: 'POS Smart ya Tanzania - Tafuta, Chagua, Uza kwa Sekunde', todaySales: 'Mauzo Leo (TZS)', todayProfit: 'Faida Leo', totalSales: 'Jumla Mauzo', totalProfit: 'Jumla Faida', dailyGoal: '🎯 Lengo la Leo', thisMonth: 'Mwezi Huu', lastMonth: 'Mwezi Ulopita' },
     en: { tagline: 'Tanzania Smart POS - Search, Select, Sell in Seconds', todaySales: 'Today Sales (TZS)', todayProfit: 'Today Profit', totalSales: 'Total Sales', totalProfit: 'Total Profit', dailyGoal: '🎯 Daily Goal', thisMonth: 'This Month', lastMonth: 'Last Month' }
   };
 
-  function setLanguage(lang) { currentLang = lang; document.querySelectorAll('[data-key]').forEach(el => { const key = el.dataset.key; if (translations[lang][key]) el.innerText = translations[lang][key]; }); document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active')); document.querySelector(`.lang-btn[onclick="setLanguage('${lang}')"]`).classList.add('active'); }
-  function showToast(msg, type='success') { const toast = document.getElementById('toast'); toast.innerText = msg; toast.style.background = type==='error'?'var(--danger)':type==='warning'?'var(--warning)':'var(--dark)'; toast.style.display='block'; setTimeout(()=>toast.style.display='none',2500); }
+  function setLanguage(lang) { 
+    currentLang = lang; 
+    document.querySelectorAll('[data-key]').forEach(el => { const key = el.dataset.key; if (translations[lang][key]) el.innerText = translations[lang][key]; }); 
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active')); 
+    const btn = document.querySelector(`.lang-btn[onclick="setLanguage('${lang}')"]`);
+    if(btn) btn.classList.add('active'); 
+  }
+  
+  function showToast(msg, type='success') { 
+    const toast = document.getElementById('toast'); 
+    toast.innerText = msg; 
+    toast.style.background = type==='error'?'var(--danger)':type==='warning'?'var(--warning)':'var(--dark)'; 
+    toast.style.display='block'; 
+    setTimeout(()=>toast.style.display='none',2500); 
+  }
 
-  function openDB() { return new Promise((resolve, reject) => { const request = indexedDB.open(DB_NAME, DB_VERSION); request.onerror = () => reject(request.error); request.onsuccess = () => resolve(request.result); request.onupgradeneeded = (e) => { const db = e.target.result; if(!db.objectStoreNames.contains('products')) db.createObjectStore('products', { keyPath: 'id' }); if(!db.objectStoreNames.contains('sales')) db.createObjectStore('sales', { keyPath: 'id', autoIncrement: true }); if(!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' }); }; }); }
+  function escapeHtml(str){ if(!str) return ''; return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m; }); }
 
-  async function loadDataFromDB() { db = await openDB(); const tx = db.transaction(['products', 'sales', 'settings'], 'readonly'); products = (await getAllFromStore(tx.objectStore('products'))) || []; sales = (await getAllFromStore(tx.objectStore('sales'))) || []; const targetSetting = await getSetting('dailyTarget'); dailyTarget = targetSetting || 100000; if(products.length === 0) { products = [{ id: '1', name: 'Mkate', price: 1500, cost: 1200, stock: 50, unit: 'Idadi' },{ id: '2', name: 'Maziwa (Lita)', price: 2500, cost: 2000, stock: 30, unit: 'Lita' },{ id: '3', name: 'Sukari (Kg)', price: 3200, cost: 2600, stock: 40, unit: 'Uzito' },{ id: '4', name: 'Chumvi', price: 500, cost: 350, stock: 60, unit: 'Idadi' },{ id: '5', name: 'Mayai', price: 700, cost: 550, stock: 100, unit: 'Idadi' },{ id: '6', name: 'Mchele (Kg)', price: 3500, cost: 2800, stock: 80, unit: 'Uzito' },{ id: '7', name: 'Unga wa Ngano (Kg)', price: 2800, cost: 2200, stock: 50, unit: 'Uzito' },{ id: '8', name: 'Mafuta ya Kupikia (Lita)', price: 7500, cost: 6000, stock: 25, unit: 'Lita' },{ id: '9', name: 'Sabuni ya Kufulia', price: 1000, cost: 750, stock: 40, unit: 'Idadi' },{ id: '10', name: 'Soda (Chupa)', price: 1500, cost: 1100, stock: 48, unit: 'Idadi' },{ id: '11', name: 'Chai (100g)', price: 2000, cost: 1500, stock: 20, unit: 'Idadi' }]; await saveProductsToDB(); } refreshAllUI(); renderSalesHistory(); updateMonthlySummary(); }
-  function getAllFromStore(store) { return new Promise((resolve) => { const items = []; const cursor = store.openCursor(); cursor.onsuccess = (e) => { const cursor = e.target.result; if(cursor) { items.push(cursor.value); cursor.continue(); } else resolve(items); }; }); }
-  function getSetting(key) { return new Promise((resolve) => { const tx = db.transaction('settings', 'readonly'); const req = tx.objectStore('settings').get(key); req.onsuccess = () => resolve(req.result ? req.result.value : null); }); }
-  async function saveProductsToDB() { const tx = db.transaction('products', 'readwrite'); const store = tx.objectStore('products'); store.clear(); products.forEach(p => store.put(p)); await tx.done; }
-  async function saveSalesToDB() { const tx = db.transaction('sales', 'readwrite'); const store = tx.objectStore('sales'); store.clear(); sales.forEach(s => store.put(s)); await tx.done; }
-  async function setDailyTarget() { const val = parseInt(document.getElementById('targetInput').value); if(val>0){ dailyTarget=val; const tx=db.transaction('settings','readwrite'); tx.objectStore('settings').put({key:'dailyTarget', value:val}); await tx.done; updateDashboard(); showToast('Lengo limewekwa!','success'); } }
+  // ============ INDEXEDDB ============
+  function openDB() { 
+    return new Promise((resolve, reject) => { 
+      const request = indexedDB.open(DB_NAME, DB_VERSION); 
+      request.onerror = () => reject(request.error); 
+      request.onsuccess = () => resolve(request.result); 
+      request.onupgradeneeded = (e) => { 
+        const db = e.target.result; 
+        if(!db.objectStoreNames.contains('products')) db.createObjectStore('products', { keyPath: 'id' }); 
+        if(!db.objectStoreNames.contains('sales')) db.createObjectStore('sales', { keyPath: 'id', autoIncrement: true }); 
+        if(!db.objectStoreNames.contains('settings')) db.createObjectStore('settings', { keyPath: 'key' }); 
+      }; 
+    }); 
+  }
 
-  function updateMonthlySummary() {
+  async function loadDataFromDB() { 
+    db = await openDB(); 
+    const tx = db.transaction(['products', 'sales', 'settings'], 'readonly'); 
+    products = (await getAllFromStore(tx.objectStore('products'))) || []; 
+    sales = (await getAllFromStore(tx.objectStore('sales'))) || []; 
+    const targetSetting = await getSetting('dailyTarget'); 
+    dailyTarget = targetSetting || 0; // 0 = no target
+    
+    if(products.length === 0) { 
+      products = [
+        { id: '1', name: 'Mkate', price: 1500, cost: 1200, stock: 50, unit: 'Idadi' },
+        { id: '2', name: 'Maziwa (Lita)', price: 2500, cost: 2000, stock: 30, unit: 'Lita' },
+        { id: '3', name: 'Sukari (Kg)', price: 3200, cost: 2600, stock: 40, unit: 'Uzito' },
+        { id: '4', name: 'Chumvi', price: 500, cost: 350, stock: 60, unit: 'Idadi' },
+        { id: '5', name: 'Mayai', price: 700, cost: 550, stock: 100, unit: 'Idadi' },
+        { id: '6', name: 'Mchele (Kg)', price: 3500, cost: 2800, stock: 80, unit: 'Uzito' },
+        { id: '7', name: 'Unga wa Ngano (Kg)', price: 2800, cost: 2200, stock: 50, unit: 'Uzito' },
+        { id: '8', name: 'Mafuta ya Kupikia (Lita)', price: 7500, cost: 6000, stock: 25, unit: 'Lita' },
+        { id: '9', name: 'Sabuni ya Kufulia', price: 1000, cost: 750, stock: 4, unit: 'Idadi' },
+        { id: '10', name: 'Soda (Chupa)', price: 1500, cost: 1100, stock: 3, unit: 'Idadi' },
+        { id: '11', name: 'Chai (100g)', price: 2000, cost: 1500, stock: 20, unit: 'Idadi' }
+      ]; 
+      await saveProductsToDB(); 
+    } 
+    
+    refreshKnownSellers();
+    refreshAllUI(); 
+    renderSalesHistory(); 
+    renderSellerReport();
+  }
+
+  function getAllFromStore(store) { 
+    return new Promise((resolve) => { 
+      const items = []; 
+      const cursor = store.openCursor(); 
+      cursor.onsuccess = (e) => { 
+        const cursor = e.target.result; 
+        if(cursor) { items.push(cursor.value); cursor.continue(); } 
+        else resolve(items); 
+      }; 
+    }); 
+  }
+
+  function getSetting(key) { 
+    return new Promise((resolve) => { 
+      const tx = db.transaction('settings', 'readonly'); 
+      const req = tx.objectStore('settings').get(key); 
+      req.onsuccess = () => resolve(req.result ? req.result.value : null); 
+    }); 
+  }
+
+  async function saveProductsToDB() { 
+    const tx = db.transaction('products', 'readwrite'); 
+    const store = tx.objectStore('products'); 
+    store.clear(); 
+    products.forEach(p => store.put(p)); 
+    await tx.done; 
+  }
+
+  async function saveSalesToDB() { 
+    const tx = db.transaction('sales', 'readwrite'); 
+    const store = tx.objectStore('sales'); 
+    store.clear(); 
+    sales.forEach(s => store.put(s)); 
+    await tx.done; 
+  }
+
+  async function setDailyTarget() { 
+    const val = parseInt(document.getElementById('targetInput').value) || 0;
+    dailyTarget = val;
+    const tx=db.transaction('settings','readwrite'); 
+    tx.objectStore('settings').put({key:'dailyTarget', value:val}); 
+    await tx.done; 
+    updateDashboard(); 
+    showToast(val > 0 ? 'Lengo limewekwa!' : 'Lengo limezimwa','success'); 
+  }
+
+  // ============ SELLER HELPERS ============
+  function refreshKnownSellers() {
+    const set = new Set();
+    sales.forEach(s => {
+      if (s.seller && s.seller.trim()) set.add(s.seller.trim());
+    });
+    knownSellers = Array.from(set).sort((a, b) => a.localeCompare(b));
+    const dl = document.getElementById('sellerSuggestions');
+    if (dl) dl.innerHTML = knownSellers.map(n => `<option value="${escapeHtml(n)}">`).join('');
+    const filterSel = document.getElementById('filterSeller');
+    if (filterSel) {
+      const currentVal = filterSel.value;
+      filterSel.innerHTML = '<option value="">👤 Muuzaji: Wote</option>' +
+        knownSellers.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+      if (currentVal && knownSellers.includes(currentVal)) filterSel.value = currentVal;
+    }
+  }
+
+  // Dashboard: seller today
+  function refreshSellerToday() {
+    const today = new Date().toISOString().slice(0,10);
+    const map = {};
+    sales.forEach(s => {
+      if (s.date !== today) return;
+      const name = (s.seller && s.seller.trim()) ? s.seller.trim() : '—';
+      if (!map[name]) map[name] = 0;
+      map[name] += s.total;
+    });
+    const section = document.getElementById('sellerTodaySection');
+    const list = document.getElementById('sellerTodayList');
+    if (!section || !list) return;
+    const entries = Object.entries(map).filter(([k]) => k !== '—').sort((a,b) => b[1]-a[1]);
+    if (entries.length === 0) {
+      section.style.display = 'none';
+      list.innerHTML = '';
+      return;
+    }
+    section.style.display = 'block';
+    list.innerHTML = entries.map(([name, amt]) =>
+      `<div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid #eee">
+        <span style="font-weight:600">${escapeHtml(name)}</span>
+        <span style="color:var(--success); font-weight:700">${amt.toLocaleString()} TZS</span>
+      </div>`
+    ).join('');
+  }
+
+  // Dashboard: low stock
+  function refreshLowStock() {
+    const section = document.getElementById('lowStockSection');
+    const list = document.getElementById('lowStockList');
+    if (!section || !list) return;
+    const low = products.filter(p => p.stock <= LOW_STOCK_THRESHOLD).sort((a,b) => a.stock - b.stock);
+    if (low.length === 0) {
+      section.style.display = 'none';
+      list.innerHTML = '';
+      return;
+    }
+    section.style.display = 'block';
+    list.innerHTML = low.slice(0, 8).map(p =>
+      `<div class="low-stock-item">
+        <span class="name">${escapeHtml(p.name)}</span>
+        <span class="qty">${p.stock} ${p.unit}</span>
+      </div>`
+    ).join('');
+  }
+
+  function renderSellerReport() {
+    const container = document.getElementById('sellerReportList');
+    if (!container) return;
+    const map = {};
+    sales.forEach(s => {
+      if (!s.seller || !s.seller.trim()) return;
+      const name = s.seller.trim();
+      if (!map[name]) map[name] = { total: 0, count: 0 };
+      map[name].total += s.total;
+      map[name].count += 1;
+    });
+    const entries = Object.entries(map).sort((a,b) => b[1].total - a[1].total);
+    if (entries.length === 0) {
+      container.innerHTML = '<p class="text-center" style="font-size:13px; color:var(--gray)">Hakuna data bado</p>';
+      return;
+    }
+    container.innerHTML = entries.map(([name, d]) =>
+      `<div class="seller-summary-item">
+        <span class="seller-name">${escapeHtml(name)} <small style="font-weight:400; color:var(--gray)">(${d.count} mauzo)</small></span>
+        <span class="seller-amount">${d.total.toLocaleString()} TZS</span>
+      </div>`
+    ).join('');
+  }
+
+  // ============ UI RENDER ============
+  function refreshAllUI() { 
+    updateDashboard(); 
+    renderProductList(); 
+    updateSuggestionsList(); 
+    updateUnitButtonsActive(); 
+    calculateTotal(); 
+    updateReportsFinancials();
+    refreshSellerToday();
+    refreshLowStock();
+  }
+
+  // Simplified dashboard: only Mauzo ya Leo + target + seller today + low stock
+  function updateDashboard() { 
+    const today = new Date().toISOString().slice(0,10); 
+    let todayTotal = 0;
+    sales.forEach(sale => { if (sale.date === today) todayTotal += sale.total; });
+    
+    document.getElementById('todaySales').innerText = todayTotal.toLocaleString(); 
+    
+    // Target section: hide if no target set
+    const targetSection = document.getElementById('targetSection');
+    if (dailyTarget > 0) {
+      targetSection.style.display = 'block';
+      const progress = Math.min((todayTotal / dailyTarget) * 100, 100); 
+      document.getElementById('targetProgress').style.width = progress + '%'; 
+      document.getElementById('todayTargetAmount').innerText = todayTotal.toLocaleString(); 
+      document.getElementById('todayTargetGoal').innerText = dailyTarget.toLocaleString(); 
+    } else {
+      targetSection.style.display = 'none';
+    }
+    
+    refreshSellerToday();
+    refreshLowStock();
+  }
+
+  // Reports financials (moved from dashboard)
+  function updateReportsFinancials() {
+    const today = new Date().toISOString().slice(0,10);
     const now = new Date();
     const thisMonth = now.getMonth();
     const thisYear = now.getFullYear();
     const lastMonth = thisMonth === 0 ? 11 : thisMonth - 1;
     const lastYear = thisMonth === 0 ? thisYear - 1 : thisYear;
-    
+
+    let todayTotal = 0, todayCost = 0, totalAll = 0, totalCostAll = 0;
     let thisMonthTotal = 0, lastMonthTotal = 0;
+
     sales.forEach(sale => {
-      const saleDate = new Date(sale.date);
-      if(saleDate.getMonth() === thisMonth && saleDate.getFullYear() === thisYear) thisMonthTotal += sale.total;
-      if(saleDate.getMonth() === lastMonth && saleDate.getFullYear() === lastYear) lastMonthTotal += sale.total;
+      totalAll += sale.total;
+      totalCostAll += (sale.cost || 0);
+      if (sale.date === today) { todayTotal += sale.total; todayCost += (sale.cost || 0); }
+      const d = new Date(sale.date);
+      if (d.getMonth() === thisMonth && d.getFullYear() === thisYear) thisMonthTotal += sale.total;
+      if (d.getMonth() === lastMonth && d.getFullYear() === lastYear) lastMonthTotal += sale.total;
     });
-    document.getElementById('thisMonthSales').innerText = thisMonthTotal.toLocaleString() + ' TZS';
-    document.getElementById('lastMonthSales').innerText = lastMonthTotal.toLocaleString() + ' TZS';
+
+    const elTodayProfit = document.getElementById('rptTodayProfit');
+    const elTotalProfit = document.getElementById('rptTotalProfit');
+    const elTotalSales = document.getElementById('rptTotalSales');
+    const elTotalCost = document.getElementById('rptTotalCost');
+    const elThisMonth = document.getElementById('rptThisMonth');
+    const elLastMonth = document.getElementById('rptLastMonth');
+
+    if (elTodayProfit) elTodayProfit.innerText = (todayTotal - todayCost).toLocaleString();
+    if (elTotalProfit) elTotalProfit.innerText = (totalAll - totalCostAll).toLocaleString();
+    if (elTotalSales) elTotalSales.innerText = totalAll.toLocaleString();
+    if (elTotalCost) elTotalCost.innerText = totalCostAll.toLocaleString();
+    if (elThisMonth) elThisMonth.innerText = thisMonthTotal.toLocaleString() + ' TZS';
+    if (elLastMonth) elLastMonth.innerText = lastMonthTotal.toLocaleString() + ' TZS';
   }
 
-  function refreshAllUI() { updateDashboard(); renderProductList(); updateSuggestionsList(); updateUnitButtonsActive(); calculateTotal(); updateMonthlySummary(); }
-  function updateDashboard() { const today = new Date().toISOString().slice(0,10); let todayTotal=0,todayCost=0,totalAll=0,totalCostAll=0; sales.forEach(sale=>{ totalAll+=sale.total; totalCostAll+=(sale.cost||0); if(sale.date===today){ todayTotal+=sale.total; todayCost+=(sale.cost||0); } }); document.getElementById('todaySales').innerText=todayTotal.toLocaleString(); document.getElementById('todayProfit').innerText=(todayTotal-todayCost).toLocaleString(); document.getElementById('totalSalesCount').innerText=totalAll.toLocaleString(); document.getElementById('totalProfit').innerText=(totalAll-totalCostAll).toLocaleString(); const progress=Math.min((todayTotal/dailyTarget)*100,100); document.getElementById('targetProgress').style.width=progress+'%'; document.getElementById('todayTargetAmount').innerText=todayTotal.toLocaleString(); document.getElementById('todayTargetGoal').innerText=dailyTarget.toLocaleString(); }
-  function renderProductList() { const container=document.getElementById('productListContainer'); if(!container) return; container.innerHTML=''; products.forEach(p=>{ const div=document.createElement('div'); div.className='product-item'; div.innerHTML=`<div><div class="name">${escapeHtml(p.name)}</div><div class="price">${p.price.toLocaleString()} TZS</div><div class="stock">Mkia: ${p.stock} ${p.unit}</div></div><div><button onclick="editStock('${p.id}')" style="background:var(--info); color:white; border:none; padding:6px 12px; border-radius:30px">📦</button><button onclick="deleteProduct('${p.id}')" style="background:var(--danger); color:white; border:none; padding:6px 12px; border-radius:30px">🗑️</button></div>`; container.appendChild(div); }); }
-  function updateSuggestionsList() { const term=document.getElementById('productSearch').value.toLowerCase(); const div=document.getElementById('suggestions'); if(!term){ div.style.display='none'; return; } const filtered=products.filter(p=>p.name.toLowerCase().includes(term)); if(filtered.length===0){ div.style.display='none'; return; } div.style.display='block'; div.innerHTML=filtered.map(p=>`<div class="suggestion-item" style="padding:12px; border-bottom:1px solid #eee; cursor:pointer" onclick="selectProduct('${p.id}')"><strong>${escapeHtml(p.name)}</strong><br>${p.price.toLocaleString()} TZS | Mkia: ${p.stock}</div>`).join(''); }
-  function selectProduct(id){ const p=products.find(p=>p.id===id); if(!p) return; currentSelectedProduct=p; document.getElementById('productSearch').value=p.name; document.getElementById('salePrice').value=p.price; document.getElementById('selectedProductBadge').innerHTML=`✓ ${p.name} imechaguliwa | ${p.price} TZS`; document.getElementById('selectedProductBadge').style.background='var(--success)'; currentUnit=p.unit; updateUnitButtonsActive(); document.getElementById('suggestions').style.display='none'; calculateTotal(); showToast(`${p.name} imechaguliwa`,'success'); }
-  function updateUnitButtonsActive(){ document.querySelectorAll('.unit-btn').forEach(btn=>{ if(btn.dataset.unit===currentUnit) btn.classList.add('active'); else btn.classList.remove('active'); }); }
-  function calculateTotal(){ const qty=parseFloat(document.getElementById('saleQuantity').value)||0; const price=parseFloat(document.getElementById('salePrice').value)||0; const total=qty*price; document.getElementById('saleTotalAmount').innerText=total.toLocaleString()+' TZS'; return total; }
-  
-  async function saveSale(){ const productName=document.getElementById('productSearch').value.trim(); const qty=parseFloat(document.getElementById('saleQuantity').value); const price=parseFloat(document.getElementById('salePrice').value); if(!productName || !qty || qty<=0 || !price || price<=0){ showToast('Tafadhali jaza bidhaa, kiasi na bei','error'); return; } let product=null, productCost=0; if(currentSelectedProduct && currentSelectedProduct.name===productName){ product=currentSelectedProduct; productCost=product.cost||0; if(product.stock<qty){ showToast(`Mkia haitoshi! Ipo: ${product.stock}`,'error'); return; } product.stock-=qty; await saveProductsToDB(); } else { const existing=products.find(p=>p.name.toLowerCase()===productName.toLowerCase()); if(existing){ product=existing; productCost=existing.cost||0; if(existing.stock<qty){ showToast(`Mkia haitoshi`,'error'); return; } existing.stock-=qty; await saveProductsToDB(); } } const total=qty*price; const today=new Date().toISOString().slice(0,10); sales.push({ id:Date.now(), productName, qty, unit:currentUnit, price, total, cost:productCost*qty, payment:currentPayment, date:today, time:new Date().toLocaleTimeString() }); await saveSalesToDB(); document.getElementById('productSearch').value=''; document.getElementById('saleQuantity').value='1'; document.getElementById('salePrice').value='0'; currentSelectedProduct=null; document.getElementById('selectedProductBadge').innerHTML='Hakuna bidhaa iliyochaguliwa'; refreshAllUI(); renderSalesHistory(); showToast(`✅ Mauzo ya ${productName} yamehifadhiwa! Jumla: ${total.toLocaleString()} TZS`,'success'); }
-  
-  function printReceipt(){ const productName=document.getElementById('productSearch').value.trim(); const qty=document.getElementById('saleQuantity').value; const priceVal=parseFloat(document.getElementById('salePrice').value)||0; const total=qty*priceVal; if(!productName){ showToast('Hakuna bidhaa ya kuchapisha','error'); return; } const shopNameVal=localStorage.getItem('shopName')||'DUKA LITE GENIUS'; const shopAddr=localStorage.getItem('shopAddress')||'Tanzania'; const shopTINVal=localStorage.getItem('shopTIN')||''; const shopPhoneVal=localStorage.getItem('shopPhone')||''; const vatOn=localStorage.getItem('vatEnabled')==='true'; const vatAmt=vatOn?Math.round(total*18/118):0; const subtotal=vatOn?total-vatAmt:total; const receiptNo='REC-'+Date.now().toString().slice(-6); const w=window.open('','_blank','width=400,height=600'); w.document.write(`<html><head><title>Stakabadhi</title><style>body{font-family:monospace;text-align:center;padding:20px;font-size:13px}hr{border:1px dashed #ccc}.left{text-align:left}.row{display:flex;justify-content:space-between}</style></head><body><h2>${shopNameVal}</h2><p>${shopAddr}</p>${shopPhoneVal?'<p>Simu: '+shopPhoneVal+'</p>':''}${shopTINVal?'<p>TIN: '+shopTINVal+'</p>':''}<hr><p><strong>STAKABADHI #${receiptNo}</strong></p><p>Tarehe: ${new Date().toLocaleString('sw-TZ')}</p><p>Malipo: ${currentPayment}</p><hr><div class="row"><span>${productName}</span><span></span></div><div class="row"><span>${qty} x ${priceVal.toLocaleString()} TZS</span><span>${total.toLocaleString()} TZS</span></div><hr>${vatOn?'<div class="row"><span>Subtotal</span><span>'+subtotal.toLocaleString()+' TZS</span></div><div class="row"><span>VAT 18% (TRA)</span><span>'+vatAmt.toLocaleString()+' TZS</span></div><hr>':''}<div class="row"><strong><span>JUMLA</span><span>${total.toLocaleString()} TZS</span></strong></div><hr><p>Asante kwa kununua!</p><p style="font-size:11px">Kumbuka risiti yako</p></body></html>`); w.print(); }
-  
-  async function addProduct(){ const name=document.getElementById('newProductName').value.trim(); const price=parseFloat(document.getElementById('newProductPrice').value); const cost=parseFloat(document.getElementById('newProductCost').value)||0; const stock=parseFloat(document.getElementById('newProductStock').value)||0; const unit=document.getElementById('newProductUnit').value; if(!name || isNaN(price) || price<=0){ showToast('Jaza jina na bei sahihi','error'); return; } const existing=products.find(p=>p.name.toLowerCase()===name.toLowerCase()); if(existing){ if(confirm('Bidhaa ipo. Unataka kuibadilisha?')){ existing.price=price; existing.cost=cost; existing.stock=stock; existing.unit=unit; } } else { products.push({ id:Date.now().toString(), name, price, cost, stock, unit }); } await saveProductsToDB(); document.getElementById('newProductName').value=''; document.getElementById('newProductPrice').value=''; document.getElementById('newProductCost').value=''; document.getElementById('newProductStock').value='0'; refreshAllUI(); showToast(`Bidhaa "${name}" imeongezwa`,'success'); }
-  async function deleteProduct(id){ if(confirm('Futa bidhaa hii?')){ products=products.filter(p=>p.id!==id); await saveProductsToDB(); refreshAllUI(); showToast('Bidhaa imefutwa','warning'); } }
-  async function editStock(id){ const p=products.find(p=>p.id===id); const newStock=prompt(`Mkia mpya wa ${p.name}:`,p.stock); if(newStock !== null && !isNaN(parseFloat(newStock))){ p.stock=parseFloat(newStock); await saveProductsToDB(); refreshAllUI(); } }
-  
-  function renderSalesHistory(filterDate=null){ const tbody=document.getElementById('salesHistoryBody'); if(!tbody) return; tbody.innerHTML=''; let filtered=[...sales]; if(filterDate) filtered=filtered.filter(s=>s.date===filterDate); filtered.reverse().slice(0,100).forEach(s=>{ tbody.innerHTML+=`<tr><td>${escapeHtml(s.productName)}</td><td>${s.qty} ${s.unit||''}</td><td>${s.total.toLocaleString()}</td><td>${s.payment || 'Cash'}</td><td>${s.date}</td></tr>`; }); if(filtered.length===0) tbody.innerHTML='<tr><td colspan="5" class="text-center">Hakuna mauzo</td></tr>'; }
-  function filterSalesHistory(){ renderSalesHistory(document.getElementById('filterDate').value); }
-  function exportSalesData(){ const dataStr=JSON.stringify(sales,null,2); const blob=new Blob([dataStr],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`duka_sales_${new Date().toISOString().slice(0,10)}.json`; a.click(); showToast('Data imeexport','success'); }
-  
+  function renderProductList() { 
+    const container=document.getElementById('productListContainer'); 
+    if(!container) return; 
+    container.innerHTML=''; 
+    products.forEach(p=>{ 
+      const div=document.createElement('div'); 
+      div.className='product-item'; 
+      div.innerHTML=`<div><div class="name">${escapeHtml(p.name)}</div><div class="price">${p.price.toLocaleString()} TZS</div><div class="stock">Mkia: ${p.stock} ${p.unit}</div></div><div><button onclick="editStock('${p.id}')" style="background:var(--info); color:white; border:none; padding:6px 12px; border-radius:30px; margin-right:4px">📦</button><button onclick="deleteProduct('${p.id}')" style="background:var(--danger); color:white; border:none; padding:6px 12px; border-radius:30px">🗑️</button></div>`; 
+      container.appendChild(div); 
+    }); 
+  }
+
+  function updateSuggestionsList() { 
+    const term=document.getElementById('productSearch').value.toLowerCase(); 
+    const div=document.getElementById('suggestions'); 
+    if(!term){ div.style.display='none'; return; } 
+    const filtered=products.filter(p=>p.name.toLowerCase().includes(term)); 
+    if(filtered.length===0){ div.style.display='none'; return; } 
+    div.style.display='block'; 
+    div.innerHTML=filtered.map(p=>`<div class="suggestion-item" style="padding:12px; border-bottom:1px solid #eee; cursor:pointer" onclick="selectProduct('${p.id}')"><strong>${escapeHtml(p.name)}</strong><br>${p.price.toLocaleString()} TZS | Mkia: ${p.stock}</div>`).join(''); 
+  }
+
+  function selectProduct(id){ 
+    const p=products.find(p=>p.id===id); 
+    if(!p) return; 
+    currentSelectedProduct=p; 
+    document.getElementById('productSearch').value=p.name; 
+    document.getElementById('salePrice').value=p.price; 
+    document.getElementById('selectedProductBadge').innerHTML=`✓ ${p.name} imechaguliwa | ${p.price} TZS`; 
+    document.getElementById('selectedProductBadge').style.background='var(--success)'; 
+    currentUnit=p.unit; 
+    updateUnitButtonsActive(); 
+    document.getElementById('suggestions').style.display='none'; 
+    calculateTotal(); 
+    showToast(`${p.name} imechaguliwa`,'success'); 
+  }
+
+  function updateUnitButtonsActive(){ 
+    document.querySelectorAll('.unit-btn').forEach(btn=>{ 
+      if(btn.dataset.unit===currentUnit) btn.classList.add('active'); 
+      else btn.classList.remove('active'); 
+    }); 
+  }
+
+  function calculateTotal(){ 
+    const qty=parseFloat(document.getElementById('saleQuantity').value)||0; 
+    const price=parseFloat(document.getElementById('salePrice').value)||0; 
+    const total=qty*price; 
+    document.getElementById('saleTotalAmount').innerText=total.toLocaleString()+' TZS'; 
+    return total; 
+  }
+
+  // ============ SAVE SALE ============
+  async function saveSale(){ 
+    const sellerInput = document.getElementById('sellerName');
+    const seller = sellerInput.value.trim();
+    if (!seller) {
+      sellerInput.classList.add('error');
+      showToast('Tafadhali weka jina la muuzaji.','error');
+      sellerInput.focus();
+      return;
+    }
+    sellerInput.classList.remove('error');
+
+    const productName=document.getElementById('productSearch').value.trim(); 
+    const qty=parseFloat(document.getElementById('saleQuantity').value); 
+    const price=parseFloat(document.getElementById('salePrice').value); 
+    if(!productName || !qty || qty<=0 || !price || price<=0){ 
+      showToast('Tafadhali jaza bidhaa, kiasi na bei','error'); 
+      return; 
+    } 
+
+    const lipaEl = document.getElementById('lipaNumber');
+    const lipaVal = lipaEl ? lipaEl.value.trim() : '';
+    currentPayment = lipaVal;
+
+    let product=null, productCost=0; 
+    if(currentSelectedProduct && currentSelectedProduct.name===productName){ 
+      product=currentSelectedProduct; 
+      productCost=product.cost||0; 
+      if(product.stock<qty){ showToast(`Mkia haitoshi! Ipo: ${product.stock}`,'error'); return; } 
+      product.stock-=qty; 
+      await saveProductsToDB(); 
+    } else { 
+      const existing=products.find(p=>p.name.toLowerCase()===productName.toLowerCase()); 
+      if(existing){ 
+        product=existing; 
+        productCost=existing.cost||0; 
+        if(existing.stock<qty){ showToast(`Mkia haitoshi`,'error'); return; } 
+        existing.stock-=qty; 
+        await saveProductsToDB(); 
+      } 
+    } 
+
+    const total=qty*price; 
+    const today=new Date().toISOString().slice(0,10); 
+    sales.push({ 
+      id:Date.now(), 
+      seller: seller,
+      productName, 
+      qty, 
+      unit:currentUnit, 
+      price, 
+      total, 
+      cost:productCost*qty, 
+      payment: lipaVal || '—',
+      date:today, 
+      time:new Date().toLocaleTimeString() 
+    }); 
+    await saveSalesToDB(); 
+
+    document.getElementById('productSearch').value=''; 
+    document.getElementById('saleQuantity').value='1'; 
+    document.getElementById('salePrice').value='0'; 
+    if (lipaEl) lipaEl.value = '';
+    currentPayment = '';
+    currentSelectedProduct=null; 
+    document.getElementById('selectedProductBadge').innerHTML='Hakuna bidhaa iliyochaguliwa'; 
+    document.getElementById('selectedProductBadge').style.background='var(--warning)';
+
+    refreshKnownSellers();
+    refreshAllUI(); 
+    renderSalesHistory(); 
+    renderSellerReport();
+    showToast(`✅ Mauzo ya ${productName} yamehifadhiwa! Muuzaji: ${seller}`,'success'); 
+  }
+
+  // ============ RECEIPT PRINTING ============
+  function printReceipt(){ 
+    const productName=document.getElementById('productSearch').value.trim(); 
+    const qty=document.getElementById('saleQuantity').value; 
+    const priceVal=parseFloat(document.getElementById('salePrice').value)||0; 
+    const total=qty*priceVal; 
+    const seller = document.getElementById('sellerName').value.trim() || '—';
+    const lipaEl = document.getElementById('lipaNumber');
+    const lipaVal = lipaEl ? lipaEl.value.trim() : '—';
+    if(!productName){ showToast('Hakuna bidhaa ya kuchapisha','error'); return; } 
+    const shopNameVal=localStorage.getItem('shopName')||'DUKA LITE GENIUS'; 
+    const shopAddr=localStorage.getItem('shopAddress')||'Tanzania'; 
+    const shopTINVal=localStorage.getItem('shopTIN')||''; 
+    const shopPhoneVal=localStorage.getItem('shopPhone')||''; 
+    const vatOn=localStorage.getItem('vatEnabled')==='true'; 
+    const vatAmt=vatOn?Math.round(total*18/118):0; 
+    const subtotal=vatOn?total-vatAmt:total; 
+    const receiptNo='REC-'+Date.now().toString().slice(-6); 
+    const w=window.open('','_blank','width=400,height=600'); 
+    w.document.write(`<html><head><title>Stakabadhi</title><style>body{font-family:monospace;text-align:center;padding:20px;font-size:13px}hr{border:1px dashed #ccc}.left{text-align:left}.row{display:flex;justify-content:space-between}</style></head><body><h2>${shopNameVal}</h2><p>${shopAddr}</p>${shopPhoneVal?'<p>Simu: '+shopPhoneVal+'</p>':''}${shopTINVal?'<p>TIN: '+shopTINVal+'</p>':''}<hr><p><strong>STAKABADHI #${receiptNo}</strong></p><p>Tarehe: ${new Date().toLocaleString('sw-TZ')}</p><p>Muuzaji: ${seller}</p><p>Lipa Namba: ${lipaVal}</p><hr><div class="row"><span>${productName}</span><span></span></div><div class="row"><span>${qty} x ${priceVal.toLocaleString()} TZS</span><span>${total.toLocaleString()} TZS</span></div><hr>${vatOn?'<div class="row"><span>Subtotal</span><span>'+subtotal.toLocaleString()+' TZS</span></div><div class="row"><span>VAT 18% (TRA)</span><span>'+vatAmt.toLocaleString()+' TZS</span></div><hr>':''}<div class="row"><strong><span>JUMLA</span><span>${total.toLocaleString()} TZS</span></strong></div><hr><p>Asante kwa kununua!</p><p style="font-size:11px">Kumbuka risiti yako</p></body></html>`); 
+    w.print(); 
+  }
+
+  // ============ PRODUCTS ============
+  async function addProduct(){ 
+    const name=document.getElementById('newProductName').value.trim(); 
+    const price=parseFloat(document.getElementById('newProductPrice').value); 
+    const cost=parseFloat(document.getElementById('newProductCost').value)||0; 
+    const stock=parseFloat(document.getElementById('newProductStock').value)||0; 
+    const unit=document.getElementById('newProductUnit').value; 
+    if(!name || isNaN(price) || price<=0){ showToast('Jaza jina na bei sahihi','error'); return; } 
+    const existing=products.find(p=>p.name.toLowerCase()===name.toLowerCase()); 
+    if(existing){ 
+      if(confirm('Bidhaa ipo. Unataka kuibadilisha?')){ 
+        existing.price=price; existing.cost=cost; existing.stock=stock; existing.unit=unit; 
+      } 
+    } else { 
+      products.push({ id:Date.now().toString(), name, price, cost, stock, unit }); 
+    } 
+    await saveProductsToDB(); 
+    document.getElementById('newProductName').value=''; 
+    document.getElementById('newProductPrice').value=''; 
+    document.getElementById('newProductCost').value=''; 
+    document.getElementById('newProductStock').value='0'; 
+    refreshAllUI(); 
+    showToast(`Bidhaa "${name}" imeongezwa`,'success'); 
+  }
+
+  async function deleteProduct(id){ 
+    if(confirm('Futa bidhaa hii?')){ 
+      products=products.filter(p=>p.id!==id); 
+      await saveProductsToDB(); 
+      refreshAllUI(); 
+      showToast('Bidhaa imefutwa','warning'); 
+    } 
+  }
+
+  async function editStock(id){ 
+    const p=products.find(p=>p.id===id); 
+    const newStock=prompt(`Mkia mpya wa ${p.name}:`,p.stock); 
+    if(newStock !== null && !isNaN(parseFloat(newStock))){ 
+      p.stock=parseFloat(newStock); 
+      await saveProductsToDB(); 
+      refreshAllUI(); 
+    } 
+  }
+
+  // ============ HISTORY ============
+  function renderSalesHistory(filterDate=null){ 
+    const tbody=document.getElementById('salesHistoryBody'); 
+    if(!tbody) return; 
+    tbody.innerHTML=''; 
+    const filterSellerVal = (document.getElementById('filterSeller') || {}).value || '';
+    let filtered=[...sales]; 
+    if(filterDate) filtered=filtered.filter(s=>s.date===filterDate); 
+    if(filterSellerVal) filtered=filtered.filter(s => (s.seller||'') === filterSellerVal);
+    filtered.reverse().slice(0,100).forEach(s=>{ 
+      const sellerDisplay = (s.seller && s.seller.trim()) ? escapeHtml(s.seller) : '—';
+      tbody.innerHTML+=`<tr>
+        <td>${s.date}</td>
+        <td><strong>${sellerDisplay}</strong></td>
+        <td>${escapeHtml(s.productName)}</td>
+        <td>${s.qty} ${s.unit||''}</td>
+        <td>${s.total.toLocaleString()}</td>
+        <td>${s.payment || '—'}</td>
+      </tr>`; 
+    }); 
+    if(filtered.length===0) tbody.innerHTML='<tr><td colspan="6" class="text-center">Hakuna mauzo</td></tr>'; 
+  }
+
+  function filterSalesHistory(){ 
+    const dateVal = document.getElementById('filterDate').value;
+    const sellerVal = document.getElementById('filterSeller').value;
+    const tbody=document.getElementById('salesHistoryBody'); 
+    if(!tbody) return; 
+    tbody.innerHTML=''; 
+    let filtered=[...sales]; 
+    if(dateVal) filtered=filtered.filter(s=>s.date===dateVal); 
+    if(sellerVal) filtered=filtered.filter(s => (s.seller||'') === sellerVal);
+    filtered.reverse().slice(0,100).forEach(s=>{ 
+      const sellerDisplay = (s.seller && s.seller.trim()) ? escapeHtml(s.seller) : '—';
+      tbody.innerHTML+=`<tr>
+        <td>${s.date}</td>
+        <td><strong>${sellerDisplay}</strong></td>
+        <td>${escapeHtml(s.productName)}</td>
+        <td>${s.qty} ${s.unit||''}</td>
+        <td>${s.total.toLocaleString()}</td>
+        <td>${s.payment || '—'}</td>
+      </tr>`; 
+    }); 
+    if(filtered.length===0) tbody.innerHTML='<tr><td colspan="6" class="text-center">Hakuna mauzo</td></tr>'; 
+  }
+
+  function clearHistoryFilter(){
+    document.getElementById('filterDate').value = '';
+    document.getElementById('filterSeller').value = '';
+    renderSalesHistory();
+  }
+
+  function exportSalesData(){ 
+    const dataStr=JSON.stringify(sales,null,2); 
+    const blob=new Blob([dataStr],{type:'application/json'}); 
+    const a=document.createElement('a'); 
+    a.href=URL.createObjectURL(blob); 
+    a.download=`duka_sales_${new Date().toISOString().slice(0,10)}.json`; 
+    a.click(); 
+    showToast('Data imeexport','success'); 
+  }
+
+  // ============ REPORTS ============
   async function exportToPDF() {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF();
@@ -521,83 +1059,224 @@
     doc.setFontSize(10);
     doc.text(`Tarehe: ${new Date().toLocaleString()}`, 14, 30);
     let y = 40;
-    doc.text('Bidhaa', 14, y);
-    doc.text('Kiasi', 80, y);
-    doc.text('Jumla', 120, y);
-    doc.text('Malipo', 160, y);
+    doc.text('Tarehe', 14, y);
+    doc.text('Muuzaji', 40, y);
+    doc.text('Bidhaa', 75, y);
+    doc.text('Kiasi', 115, y);
+    doc.text('Jumla', 140, y);
+    doc.text('Lipa Namba', 175, y);
     let totalAll = 0;
     sales.slice(-20).reverse().forEach(s => {
       y += 8;
       if(y > 270) { doc.addPage(); y = 20; }
-      doc.text(s.productName.substring(0,15), 14, y);
-      doc.text(`${s.qty} ${s.unit||''}`, 80, y);
-      doc.text(`${s.total.toLocaleString()}`, 120, y);
-      doc.text(s.payment || 'Cash', 160, y);
+      const seller = (s.seller && s.seller.trim()) ? s.seller.substring(0,12) : '—';
+      doc.text(s.date, 14, y);
+      doc.text(seller, 40, y);
+      doc.text(s.productName.substring(0,15), 75, y);
+      doc.text(`${s.qty}`, 115, y);
+      doc.text(`${s.total.toLocaleString()}`, 140, y);
+      doc.text((s.payment || '—').substring(0,12), 175, y);
       totalAll += s.total;
     });
     y += 12;
     doc.setFontSize(12);
     doc.text(`JUMLA KUU: ${totalAll.toLocaleString()} TZS`, 14, y);
+
+    y += 12;
+    doc.setFontSize(11);
+    doc.text('MAUZO KWA MUUZAJI:', 14, y);
+    y += 6;
+    const sellerMap = {};
+    sales.forEach(s => { if(s.seller && s.seller.trim()) { sellerMap[s.seller] = (sellerMap[s.seller]||0) + s.total; }});
+    Object.entries(sellerMap).forEach(([name, total]) => {
+      y += 6;
+      if(y > 280) { doc.addPage(); y = 20; }
+      doc.text(`${name}: ${total.toLocaleString()} TZS`, 14, y);
+    });
+
     doc.save(`ripoti_mauzo_${new Date().toISOString().slice(0,10)}.pdf`);
     showToast('PDF imeundwa!','success');
   }
-  
+
   function generateMonthlyReport() {
     const now = new Date();
     const currentMonth = now.getMonth();
     const currentYear = now.getFullYear();
     let monthTotal = 0;
+    let monthCount = 0;
+    const sellerMap = {};
     sales.forEach(sale => {
       const saleDate = new Date(sale.date);
-      if(saleDate.getMonth() === currentMonth && saleDate.getFullYear() === currentYear) monthTotal += sale.total;
+      if(saleDate.getMonth() === currentMonth && saleDate.getFullYear() === currentYear) {
+        monthTotal += sale.total;
+        monthCount++;
+        if (sale.seller && sale.seller.trim()) {
+          sellerMap[sale.seller] = (sellerMap[sale.seller] || 0) + sale.total;
+        }
+      }
     });
-    document.getElementById('reportPreview').innerHTML = `<div style="text-align:center"><strong>📊 MUHTASARI WA MWEA HUU</strong><br><br>Jumla ya Mauzo: <strong style="color:var(--success); font-size:20px">${monthTotal.toLocaleString()} TZS</strong><br>Idadi ya mauzo: ${sales.filter(s => new Date(s.date).getMonth() === currentMonth).length}<br><br>📌 Tarehe: ${now.toLocaleDateString()}</div>`;
+    let sellerHtml = '';
+    const sellerEntries = Object.entries(sellerMap).sort((a,b) => b[1]-a[1]);
+    if (sellerEntries.length > 0) {
+      sellerHtml = '<hr style="margin:10px 0"><strong>Mauzo kwa Muuzaji:</strong><br>' +
+        sellerEntries.map(([name, total]) => `${escapeHtml(name)} — ${total.toLocaleString()} TZS`).join('<br>');
+    }
+    document.getElementById('reportPreview').innerHTML = `<div style="text-align:center"><strong>📊 MUHTASARI WA MWEA HUU</strong><br><br>Jumla ya Mauzo: <strong style="color:var(--success); font-size:20px">${monthTotal.toLocaleString()} TZS</strong><br>Idadi ya mauzo: ${monthCount}<br><br>📌 Tarehe: ${now.toLocaleDateString()}${sellerHtml}</div>`;
     showToast('Muhtasari umeundwa','success');
   }
-  
-  async function backupData(){ const backup={ products, sales, target:dailyTarget }; localStorage.setItem('duka_backup',JSON.stringify(backup)); showToast('Backup imehifadhiwa','success'); }
-  async function restoreData(){ const backup=localStorage.getItem('duka_backup'); if(backup){ const data=JSON.parse(backup); products=data.products||[]; sales=data.sales||[]; dailyTarget=data.target||100000; await saveProductsToDB(); await saveSalesToDB(); const tx=db.transaction('settings','readwrite'); tx.objectStore('settings').put({key:'dailyTarget',value:dailyTarget}); await tx.done; refreshAllUI(); renderSalesHistory(); showToast('Data imerejeshwa','success'); } else showToast('Hakuna backup','error'); }
-  async function clearAllData(){ if(confirm('UNAFUTA DATA ZOTE?')){ products=[]; sales=[]; dailyTarget=100000; await saveProductsToDB(); await saveSalesToDB(); const tx=db.transaction('settings','readwrite'); tx.objectStore('settings').clear(); await tx.done; refreshAllUI(); renderSalesHistory(); showToast('Data zote zimefutwa','warning'); } }
-  
-  function saveShopSettings(){ const name=document.getElementById('shopName').value.trim(); const addr=document.getElementById('shopAddress').value.trim(); const tin=document.getElementById('shopTIN').value.trim(); const phone=document.getElementById('shopPhone').value.trim(); const vat=document.getElementById('vatEnabled').checked; localStorage.setItem('shopName',name||'DUKA LITE GENIUS'); localStorage.setItem('shopAddress',addr); localStorage.setItem('shopTIN',tin); localStorage.setItem('shopPhone',phone); localStorage.setItem('vatEnabled',vat); showToast('Taarifa za duka zimehifadhiwa ✅','success'); }
-  function loadShopSettings(){ document.getElementById('shopName').value=localStorage.getItem('shopName')||''; document.getElementById('shopAddress').value=localStorage.getItem('shopAddress')||''; document.getElementById('shopTIN').value=localStorage.getItem('shopTIN')||''; document.getElementById('shopPhone').value=localStorage.getItem('shopPhone')||''; document.getElementById('vatEnabled').checked=localStorage.getItem('vatEnabled')==='true'; }
 
-  function installPWA() { if(deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.then(() => { deferredPrompt = null; }); } else { showToast('Sakinisha kwa menyu ya browser','info'); } }
+  // ============ BACKUP / RESTORE ============
+  async function backupData(){ 
+    const backup={ products, sales, target:dailyTarget }; 
+    localStorage.setItem('duka_backup',JSON.stringify(backup)); 
+    showToast('Backup imehifadhiwa','success'); 
+  }
 
-  // Payment method listeners
-  document.querySelectorAll('.payment-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.payment-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentPayment = btn.dataset.payment;
+  async function restoreData(){ 
+    const backup=localStorage.getItem('duka_backup'); 
+    if(backup){ 
+      const data=JSON.parse(backup); 
+      products=data.products||[]; 
+      sales=data.sales||[]; 
+      dailyTarget=data.target||0; 
+      await saveProductsToDB(); 
+      await saveSalesToDB(); 
+      const tx=db.transaction('settings','readwrite'); 
+      tx.objectStore('settings').put({key:'dailyTarget',value:dailyTarget}); 
+      await tx.done; 
+      refreshKnownSellers();
+      refreshAllUI(); 
+      renderSalesHistory(); 
+      renderSellerReport();
+      showToast('Data imerejeshwa','success'); 
+    } else showToast('Hakuna backup','error'); 
+  }
+
+  async function clearAllData(){ 
+    if(confirm('UNAFUTA DATA ZOTE?')){ 
+      products=[]; 
+      sales=[]; 
+      dailyTarget=0; 
+      await saveProductsToDB(); 
+      await saveSalesToDB(); 
+      const tx=db.transaction('settings','readwrite'); 
+      tx.objectStore('settings').clear(); 
+      await tx.done; 
+      refreshKnownSellers();
+      refreshAllUI(); 
+      renderSalesHistory(); 
+      renderSellerReport();
+      showToast('Data zote zimefutwa','warning'); 
+    } 
+  }
+
+  // ============ SHOP SETTINGS ============
+  function saveShopSettings(){ 
+    const name=document.getElementById('shopName').value.trim(); 
+    const addr=document.getElementById('shopAddress').value.trim(); 
+    const tin=document.getElementById('shopTIN').value.trim(); 
+    const phone=document.getElementById('shopPhone').value.trim(); 
+    const vat=document.getElementById('vatEnabled').checked; 
+    localStorage.setItem('shopName',name||'DUKA LITE GENIUS'); 
+    localStorage.setItem('shopAddress',addr); 
+    localStorage.setItem('shopTIN',tin); 
+    localStorage.setItem('shopPhone',phone); 
+    localStorage.setItem('vatEnabled',vat); 
+    showToast('Taarifa za duka zimehifadhiwa ✅','success'); 
+  }
+
+  function loadShopSettings(){ 
+    document.getElementById('shopName').value=localStorage.getItem('shopName')||''; 
+    document.getElementById('shopAddress').value=localStorage.getItem('shopAddress')||''; 
+    document.getElementById('shopTIN').value=localStorage.getItem('shopTIN')||''; 
+    document.getElementById('shopPhone').value=localStorage.getItem('shopPhone')||''; 
+    document.getElementById('vatEnabled').checked=localStorage.getItem('vatEnabled')==='true'; 
+    const ti = document.getElementById('targetInput');
+    if (ti) ti.value = dailyTarget || 0;
+  }
+
+  function installPWA() { 
+    if(deferredPrompt) { 
+      deferredPrompt.prompt(); 
+      deferredPrompt.userChoice.then(() => { deferredPrompt = null; }); 
+    } else { 
+      showToast('Sakinisha kwa menyu ya browser','info'); 
+    } 
+  }
+
+  // ============ EVENT LISTENERS ============
+  const sellerInputEl = document.getElementById('sellerName');
+  if (sellerInputEl) {
+    sellerInputEl.addEventListener('input', (e) => {
+      currentSeller = e.target.value.trim();
+      if (e.target.value.trim()) e.target.classList.remove('error');
     });
+  }
+
+  const lipaInputEl = document.getElementById('lipaNumber');
+  if (lipaInputEl) {
+    lipaInputEl.addEventListener('input', (e) => {
+      currentPayment = e.target.value.trim();
+    });
+  }
+
+  document.querySelectorAll('.unit-btn').forEach(btn=>btn.addEventListener('click',()=>{ 
+    currentUnit=btn.dataset.unit; 
+    updateUnitButtonsActive(); 
+    calculateTotal(); 
+  }));
+
+  const ps = document.getElementById('productSearch');
+  if (ps) ps.addEventListener('input',updateSuggestionsList);
+  const sq = document.getElementById('saleQuantity');
+  if (sq) sq.addEventListener('input',calculateTotal);
+  const sp = document.getElementById('salePrice');
+  if (sp) sp.addEventListener('input',calculateTotal);
+  const ssb = document.getElementById('saveSaleBtn');
+  if (ssb) ssb.addEventListener('click',saveSale);
+  const csb = document.getElementById('clearSaleBtn');
+  if (csb) csb.addEventListener('click',()=>{ 
+    document.getElementById('productSearch').value=''; 
+    document.getElementById('saleQuantity').value='1'; 
+    document.getElementById('salePrice').value='0'; 
+    const lipaEl = document.getElementById('lipaNumber');
+    if (lipaEl) lipaEl.value = '';
+    currentPayment = '';
+    currentSelectedProduct=null; 
+    calculateTotal(); 
+    showToast('Fomu imeangazwa','info'); 
   });
-  document.querySelector('.payment-btn').classList.add('active');
+  const prb = document.getElementById('printReceiptBtn');
+  if (prb) prb.addEventListener('click',printReceipt);
 
-  // QR Code Scanner
-  document.getElementById('startQrScanBtn').addEventListener('click',()=>{ const scannerDiv=document.getElementById('qrScanner'); scannerDiv.classList.toggle('active'); if(scannerDiv.classList.contains('active')){ if(qrScanner) qrScanner.stop(); qrScanner=new Html5Qrcode("qrScanner"); qrScanner.start({ facingMode: "environment" }, { fps:10, qrbox:250 }, (decodedText)=>{ const product=products.find(p=>p.id===decodedText || p.name===decodedText); if(product) selectProduct(product.id); else showToast('Bidhaa haipatikani','error'); qrScanner.stop(); scannerDiv.classList.remove('active'); }, (err)=>{}); } else { if(qrScanner) qrScanner.stop(); } });
+  const fs = document.getElementById('filterSeller');
+  if (fs) fs.addEventListener('change', () => renderSalesHistory(document.getElementById('filterDate').value || null));
 
-  document.querySelectorAll('.unit-btn').forEach(btn=>btn.addEventListener('click',()=>{ currentUnit=btn.dataset.unit; updateUnitButtonsActive(); calculateTotal(); }));
-  document.getElementById('productSearch').addEventListener('input',updateSuggestionsList);
-  document.getElementById('saleQuantity').addEventListener('input',calculateTotal);
-  document.getElementById('salePrice').addEventListener('input',calculateTotal);
-  document.getElementById('saveSaleBtn').addEventListener('click',saveSale);
-  document.getElementById('clearSaleBtn').addEventListener('click',()=>{ document.getElementById('productSearch').value=''; document.getElementById('saleQuantity').value='1'; document.getElementById('salePrice').value='0'; currentSelectedProduct=null; calculateTotal(); showToast('Fomu imeangazwa','info'); });
-  document.getElementById('printReceiptBtn').addEventListener('click',printReceipt);
-
-  function switchPanel(panelId){ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active')); document.getElementById(`${panelId}Panel`).classList.add('active'); document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); document.querySelector(`.tab-btn[data-panel="${panelId}"]`).classList.add('active'); document.querySelectorAll('.bottom-nav-btn').forEach(b=>b.classList.remove('active')); document.querySelector(`.bottom-nav-btn[data-panel="${panelId}"]`).classList.add('active'); if(panelId==='history') renderSalesHistory(); if(panelId==='products') renderProductList(); if(panelId==='reports') generateMonthlyReport(); }
+  // ============ PANEL SWITCHING ============
+  function switchPanel(panelId){ 
+    document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active')); 
+    const panel = document.getElementById(`${panelId}Panel`);
+    if(panel) panel.classList.add('active'); 
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active')); 
+    const tabBtn = document.querySelector(`.tab-btn[data-panel="${panelId}"]`);
+    if(tabBtn) tabBtn.classList.add('active'); 
+    if(panelId==='history') { refreshKnownSellers(); renderSalesHistory(); }
+    if(panelId==='products') renderProductList(); 
+    if(panelId==='reports') { updateReportsFinancials(); generateMonthlyReport(); renderSellerReport(); }
+  }
   document.querySelectorAll('.tab-btn').forEach(btn=>btn.addEventListener('click',()=>switchPanel(btn.dataset.panel)));
-  document.querySelectorAll('.bottom-nav-btn').forEach(btn=>btn.addEventListener('click',()=>switchPanel(btn.dataset.panel)));
-  document.addEventListener('click',(e)=>{ if(!e.target.closest('.search-wrapper')) document.getElementById('suggestions').style.display='none'; });
+  document.addEventListener('click',(e)=>{ 
+    if(!e.target.closest('.search-wrapper')) {
+      const sug = document.getElementById('suggestions');
+      if(sug) sug.style.display='none';
+    }
+  });
 
-  // PWA install prompt
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; });
-
-  function escapeHtml(str){ if(!str) return ''; return str.replace(/[&<>]/g, function(m){ if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m; }); }
 
   // ============ PIN LOGIN ============
   let pinBuffer = '';
-  let pinMode = 'login'; // 'login' | 'setup' | 'confirm'
+  let pinMode = 'login';
   let pinSetupFirst = '';
 
   function pinInit() {
@@ -663,7 +1342,6 @@
     }
   }
 
-  // Change PIN from settings
   function changePIN() {
     localStorage.removeItem('dukaPin');
     pinBuffer = ''; pinSetupFirst = ''; pinMode = 'setup';
@@ -675,9 +1353,7 @@
   }
 
   pinInit();
-
-  loadDataFromDB();
-  loadShopSettings();
+  loadDataFromDB().then(loadShopSettings);
 </script>
 </body>
 </html>
