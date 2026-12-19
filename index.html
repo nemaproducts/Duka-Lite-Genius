@@ -78,6 +78,138 @@
         }
 
         /* ══════════════════════════════════════════════════════════════
+           ONBOARDING SCREEN — First Time Setup
+           ══════════════════════════════════════════════════════════════ */
+        #onboardingScreen {
+            position: fixed; inset: 0;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 9998; padding: 24px;
+            overflow-y: auto;
+        }
+        #onboardingScreen.hidden { display: none; }
+        .onboarding-card {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin: auto;
+        }
+        .onboarding-card .icon-top {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+        .onboarding-card h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .onboarding-card .subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .onboarding-field { margin-bottom: 16px; }
+        .onboarding-field label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .onboarding-field input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            transition: all 0.15s;
+        }
+        .onboarding-field input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(30,58,95,0.1);
+        }
+        .onboarding-field input.error {
+            border-color: var(--danger);
+            background: #fff5f5;
+        }
+        .onboarding-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            font-family: var(--font-family);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .onboarding-btn:active { transform: scale(0.98); }
+        .onboarding-error {
+            color: var(--danger);
+            font-size: 12px;
+            text-align: center;
+            margin-top: 10px;
+            min-height: 18px;
+        }
+        .onboarding-step { display: none; }
+        .onboarding-step.active { display: block; }
+        .pin-input-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 8px;
+        }
+        .pin-digit-input {
+            width: 48px;
+            height: 52px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 20px;
+            font-weight: 800;
+            text-align: center;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            -moz-appearance: textfield;
+        }
+        .pin-digit-input::-webkit-outer-spin-button,
+        .pin-digit-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        .pin-digit-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(30,58,95,0.1);
+        }
+        .pin-digit-input.filled {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* ══════════════════════════════════════════════════════════════
            LOGIN SCREEN — PIN
            ══════════════════════════════════════════════════════════════ */
         #loginScreen {
@@ -167,17 +299,21 @@
         }
         .header-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
 
-        /* HERO */
-        .hero-card {
+        /* BUSINESS INFO BANNER */
+        .business-banner {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            padding: 24px 20px;
+            padding: 16px 20px;
             border-radius: var(--border-radius-lg);
             margin: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
             position: relative;
             overflow: hidden;
         }
-        .hero-card::before {
+        .business-banner::before {
             content: '';
             position: absolute;
             top: -50%; right: -30%;
@@ -185,13 +321,41 @@
             background: rgba(255,255,255,0.08);
             border-radius: 50%;
         }
-        .hero-card .hero-content { position: relative; z-index: 2; }
-        .hero-card h1 { font-size: 1.4rem; font-weight: 800; margin-bottom: 4px; }
-        .hero-card p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 12px; }
-        .hero-stats { display: flex; gap: 20px; }
-        .hero-stats .stat-item { text-align: center; }
-        .hero-stats .stat-item .number { font-size: 1.3rem; font-weight: 700; }
-        .hero-stats .stat-item .label { font-size: 0.7rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; }
+        .business-banner .biz-info { flex: 1; min-width: 0; position: relative; z-index: 2; }
+        .business-banner .biz-name {
+            font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .business-banner .biz-phone {
+            font-size: 0.85rem; opacity: 0.9;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .business-banner .biz-icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; flex-shrink: 0;
+            position: relative; z-index: 2;
+        }
+
+        /* HERO STATS */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .hero-stat {
+            background: var(--bg-secondary);
+            padding: 12px 8px;
+            border-radius: var(--border-radius-md);
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .hero-stat .number { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+        .hero-stat .label { font-size: 0.65rem; color: var(--text-muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
 
         /* CARDS */
         .card {
@@ -203,25 +367,19 @@
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
         .card-title {
-            font-size: 1rem;
-            font-weight: 700;
-            margin-bottom: 14px;
+            font-size: 1rem; font-weight: 700; margin-bottom: 14px;
             display: flex; align-items: center; gap: 8px;
             color: var(--text-primary);
         }
 
         /* STATS */
         .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 16px;
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 10px; margin-bottom: 16px;
         }
         .stat-card {
-            background: var(--bg-secondary);
-            padding: 14px;
-            border-radius: var(--border-radius-md);
-            text-align: center;
+            background: var(--bg-secondary); padding: 14px;
+            border-radius: var(--border-radius-md); text-align: center;
             border: 1px solid var(--border-color);
             box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
@@ -230,168 +388,118 @@
 
         /* INPUTS */
         .seller-input, .search-input, .field-input {
-            width: 100%;
-            padding: 12px 16px;
+            width: 100%; padding: 12px 16px;
             border: 2px solid var(--border-color);
             border-radius: var(--border-radius-md);
             font-size: 0.95rem;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: var(--font-family);
-            transition: all 0.15s;
+            background: var(--bg-primary); color: var(--text-primary);
+            font-family: var(--font-family); transition: all 0.15s;
         }
         .seller-input:focus, .search-input:focus, .field-input:focus {
-            outline: none;
-            border-color: var(--primary);
+            outline: none; border-color: var(--primary);
             box-shadow: 0 0 0 4px rgba(30,58,95,0.1);
         }
         .seller-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 6px;
-            display: block;
+            font-size: 0.85rem; font-weight: 600;
+            color: var(--primary); margin-bottom: 6px; display: block;
         }
         .field-group { display: flex; flex-direction: column; }
         .field-group label {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 6px;
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--primary); margin-bottom: 6px;
             display: flex; align-items: center; gap: 4px;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-           QTY-PRICE ROW — Kiasi ndogo, Bei kubwa
-           ══════════════════════════════════════════════════════════════ */
+        /* QTY-PRICE ROW */
         .qty-price-row {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 10px;
-            margin-bottom: 12px;
-            align-items: stretch;
+            display: grid; grid-template-columns: 1fr 2fr;
+            gap: 10px; margin-bottom: 12px; align-items: stretch;
         }
         .field-group-qty { min-width: 0; }
         .field-group-price { min-width: 0; }
         .field-group-price .field-input {
-            font-size: 1.1rem;
-            font-weight: 800;
-            text-align: center;
-            padding: 12px 10px;
+            font-size: 1.1rem; font-weight: 800;
+            text-align: center; padding: 12px 10px;
         }
         .qty-stepper {
-            display: flex;
-            align-items: stretch;
+            display: flex; align-items: stretch;
             border: 2px solid var(--border-color);
             border-radius: var(--border-radius-md);
-            overflow: hidden;
-            background: var(--bg-primary);
+            overflow: hidden; background: var(--bg-primary);
         }
         .qty-stepper:focus-within {
             border-color: var(--primary);
             box-shadow: 0 0 0 4px rgba(30,58,95,0.1);
         }
         .qty-stepper button {
-            width: 36px;
-            border: none;
+            width: 36px; border: none;
             background: var(--bg-secondary);
             color: var(--primary);
-            font-size: 1.1rem;
-            font-weight: 700;
-            cursor: pointer;
-            flex-shrink: 0;
+            font-size: 1.1rem; font-weight: 700;
+            cursor: pointer; flex-shrink: 0;
         }
         .qty-stepper button:active { background: var(--primary); color: white; }
         .qty-stepper input {
-            flex: 1; min-width: 0;
-            border: none;
-            padding: 12px 2px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            text-align: center;
-            color: var(--text-primary);
-            background: transparent;
+            flex: 1; min-width: 0; border: none;
+            padding: 12px 2px; font-size: 0.95rem;
+            font-weight: 700; text-align: center;
+            color: var(--text-primary); background: transparent;
         }
         .qty-stepper input:focus { outline: none; }
 
         /* QUICK QTY BUTTONS */
-        .quick-qty-row {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
+        .quick-qty-row { display: flex; gap: 6px; flex-wrap: wrap; }
         .quick-qty-btn {
-            flex: 1 1 auto;
-            min-width: 65px;
+            flex: 1 1 auto; min-width: 65px;
             padding: 8px 10px;
             border: 2px solid var(--border-color);
             background: var(--bg-secondary);
             border-radius: var(--border-radius-full);
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            cursor: pointer;
-            transition: all 0.15s;
-            font-family: var(--font-family);
+            font-size: 0.75rem; font-weight: 600;
+            color: var(--text-primary); cursor: pointer;
+            transition: all 0.15s; font-family: var(--font-family);
         }
         .quick-qty-btn:hover { border-color: var(--primary); color: var(--primary); }
         .quick-qty-btn:active {
             transform: scale(0.95);
-            background: var(--primary);
-            color: white;
+            background: var(--primary); color: white;
             border-color: var(--primary);
         }
 
         /* UNIT BUTTONS */
         .unit-buttons { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
         .unit-btn {
-            flex: 1 1 auto;
-            min-width: 70px;
+            flex: 1 1 auto; min-width: 70px;
             padding: 8px 10px;
             border: 2px solid var(--border-color);
             background: var(--bg-secondary);
             border-radius: var(--border-radius-full);
-            font-weight: 600;
-            font-size: 0.75rem;
-            cursor: pointer;
-            transition: all 0.15s;
-            color: var(--text-primary);
-            font-family: var(--font-family);
+            font-weight: 600; font-size: 0.75rem;
+            cursor: pointer; transition: all 0.15s;
+            color: var(--text-primary); font-family: var(--font-family);
         }
         .unit-btn.active { background: var(--success); border-color: var(--success); color: white; }
 
         /* CATEGORY PILLS */
-        .category-pills {
-            display: flex;
-            gap: 6px;
-            overflow-x: auto;
-            padding-bottom: 6px;
-            margin-bottom: 10px;
-        }
+        .category-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
         .category-pills::-webkit-scrollbar { display: none; }
         .cat-pill {
-            flex-shrink: 0;
-            padding: 6px 12px;
+            flex-shrink: 0; padding: 6px 12px;
             border: 1px solid var(--border-color);
             background: var(--bg-secondary);
             border-radius: var(--border-radius-full);
-            font-size: 0.75rem;
-            font-weight: 600;
-            cursor: pointer;
-            white-space: nowrap;
-            color: var(--text-primary);
-            font-family: var(--font-family);
+            font-size: 0.75rem; font-weight: 600;
+            cursor: pointer; white-space: nowrap;
+            color: var(--text-primary); font-family: var(--font-family);
         }
         .cat-pill.active { background: var(--info); border-color: var(--info); color: white; }
 
         /* TOTAL DISPLAY */
         .total-display {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 16px;
+            color: white; padding: 16px;
             border-radius: var(--border-radius-lg);
-            text-align: center;
-            margin-bottom: 16px;
+            text-align: center; margin-bottom: 16px;
         }
         .total-display .label { font-size: 0.75rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
         .total-display .amount { font-size: 1.8rem; font-weight: 800; margin-top: 4px; }
@@ -399,19 +507,12 @@
         /* ACTION BUTTONS */
         .action-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
         .action-buttons button {
-            flex: 1;
-            padding: 12px 8px;
-            border: none;
-            border-radius: var(--border-radius-full);
-            font-weight: 700;
-            font-size: 0.85rem;
-            cursor: pointer;
-            min-width: 90px;
+            flex: 1; padding: 12px 8px;
+            border: none; border-radius: var(--border-radius-full);
+            font-weight: 700; font-size: 0.85rem;
+            cursor: pointer; min-width: 90px;
             font-family: var(--font-family);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
+            display: flex; align-items: center; justify-content: center; gap: 4px;
         }
         .btn-save { background: var(--success); color: white; }
         .btn-clear { background: var(--gray); color: white; }
@@ -420,12 +521,9 @@
 
         /* PRODUCT ITEM */
         .product-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 12px;
-            border-bottom: 1px solid var(--border-color);
-            gap: 8px;
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 12px;
+            border-bottom: 1px solid var(--border-color); gap: 8px;
         }
         .product-item:hover { background: var(--bg-primary); border-radius: var(--border-radius-md); }
 
@@ -433,14 +531,12 @@
         #suggestions {
             background: var(--bg-secondary) !important;
             border-radius: var(--border-radius-md);
-            margin-top: 4px;
-            max-height: 260px;
+            margin-top: 4px; max-height: 260px;
             overflow-y: auto;
             box-shadow: 0 8px 20px rgba(0,0,0,0.15);
         }
         .suggestion-item {
-            padding: 12px;
-            border-bottom: 1px solid var(--border-color);
+            padding: 12px; border-bottom: 1px solid var(--border-color);
             cursor: pointer;
         }
         .suggestion-item:hover { background: var(--bg-primary); }
@@ -450,26 +546,20 @@
         .recent-sales-section {
             background: var(--bg-secondary);
             border-radius: var(--border-radius-lg);
-            padding: 14px;
-            margin-bottom: 16px;
+            padding: 14px; margin-bottom: 16px;
             border: 1px solid var(--border-color);
             box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
         .recent-sales-section h4 {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 10px;
+            font-size: 0.85rem; font-weight: 700;
+            color: var(--primary); margin-bottom: 10px;
             display: flex; align-items: center; gap: 6px;
         }
         .recent-sale-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 0;
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 8px 0;
             border-bottom: 1px solid var(--border-color);
-            font-size: 0.85rem;
-            gap: 8px;
+            font-size: 0.85rem; gap: 8px;
         }
         .recent-sale-item:last-child { border-bottom: none; }
         .recent-sale-item .info { flex: 1; min-width: 0; }
@@ -477,14 +567,10 @@
         .recent-sale-item .meta { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
         .recent-sale-item .amount { font-weight: 700; color: var(--success); white-space: nowrap; }
         .recent-sale-item .share-btn {
-            background: var(--whatsapp);
-            color: white;
-            border: none;
-            width: 32px; height: 32px;
-            border-radius: 50%;
-            font-size: 0.8rem;
-            cursor: pointer;
-            flex-shrink: 0;
+            background: var(--whatsapp); color: white;
+            border: none; width: 32px; height: 32px;
+            border-radius: 50%; font-size: 0.8rem;
+            cursor: pointer; flex-shrink: 0;
         }
 
         /* BOTTOM NAV */
@@ -536,8 +622,7 @@
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             max-width: 90%; text-align: center;
-            color: white;
-            background: var(--dark);
+            color: white; background: var(--dark);
             display: none;
         }
         .toast-success { background: var(--success); }
@@ -552,22 +637,16 @@
         .modal-overlay {
             position: fixed; inset: 0;
             background: rgba(15,42,69,0.6);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 500;
-            padding: 16px;
+            display: none; align-items: center; justify-content: center;
+            z-index: 500; padding: 16px;
         }
         .modal-overlay.show { display: flex; }
         .modal-box {
             background: var(--bg-secondary);
             border-radius: var(--border-radius-lg);
-            width: 100%;
-            max-width: 340px;
-            padding: 18px;
+            width: 100%; max-width: 340px; padding: 18px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-            max-height: 92vh;
-            overflow-y: auto;
+            max-height: 92vh; overflow-y: auto;
         }
         .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
         .modal-head h3 { font-size: 1rem; color: var(--primary); }
@@ -590,28 +669,20 @@
         .text-center { text-align: center; }
         .mt-2 { margin-top: 10px; }
 
-        /* ══════════════════════════════════════════════════════════════
-           CALCULATOR
-           ══════════════════════════════════════════════════════════════ */
+        /* CALCULATOR */
         .calc-display {
-            background: var(--primary-dark);
-            color: white;
-            border-radius: 12px;
-            padding: 14px;
-            text-align: right;
-            margin-bottom: 12px;
-            min-height: 76px;
+            background: var(--primary-dark); color: white;
+            border-radius: 12px; padding: 14px;
+            text-align: right; margin-bottom: 12px; min-height: 76px;
         }
         .calc-expression { font-size: 0.8rem; opacity: 0.7; min-height: 18px; word-break: break-all; }
         .calc-result { font-size: 1.8rem; font-weight: 700; word-break: break-all; }
         .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
         .calc-key {
             padding: 14px 4px; border: none;
-            border-radius: 12px;
-            background: var(--bg-primary);
+            border-radius: 12px; background: var(--bg-primary);
             font-size: 1.1rem; font-weight: 700;
-            color: var(--text-primary);
-            cursor: pointer;
+            color: var(--text-primary); cursor: pointer;
             font-family: var(--font-family);
         }
         .calc-key:active { transform: scale(0.95); }
@@ -628,9 +699,7 @@
         .transfer-qty { background: var(--info); }
         .transfer-price { background: var(--purple); }
 
-        /* ══════════════════════════════════════════════════════════════
-           CHANGE CALCULATOR
-           ══════════════════════════════════════════════════════════════ */
+        /* CHANGE CALCULATOR */
         .change-field { margin-bottom: 12px; }
         .change-field label {
             font-size: 0.8rem; font-weight: 700;
@@ -639,10 +708,8 @@
         .change-field input, .change-field select {
             width: 100%; padding: 12px;
             border: 2px solid var(--border-color);
-            border-radius: 12px;
-            font-size: 1rem; font-weight: 700;
-            background: var(--bg-primary);
-            color: var(--text-primary);
+            border-radius: 12px; font-size: 1rem; font-weight: 700;
+            background: var(--bg-primary); color: var(--text-primary);
             font-family: var(--font-family);
         }
         .change-field input:focus {
@@ -663,25 +730,20 @@
             font-family: var(--font-family);
         }
 
-        /* ══════════════════════════════════════════════════════════════
-           SWITCHES
-           ══════════════════════════════════════════════════════════════ */
+        /* SWITCHES */
         .switch-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--border-color);
-            gap: 10px;
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color); gap: 10px;
         }
         .switch-row:last-child { border-bottom: none; }
         .switch-info { flex: 1; min-width: 0; }
         .switch-title { font-weight: 700; font-size: 0.85rem; color: var(--text-primary); }
         .switch-desc { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
         .toggle {
-            position: relative;
-            width: 46px; height: 26px; flex-shrink: 0;
-            border-radius: 20px; background: #ccc; border: none; cursor: pointer;
+            position: relative; width: 46px; height: 26px;
+            flex-shrink: 0; border-radius: 20px;
+            background: #ccc; border: none; cursor: pointer;
             transition: background 0.2s;
         }
         .toggle.on { background: var(--success); }
@@ -696,51 +758,34 @@
             margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.5px;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-           TOOL BUTTONS
-           ══════════════════════════════════════════════════════════════ */
+        /* TOOL BUTTONS */
         .tools-row { display: flex; gap: 8px; margin-bottom: 12px; }
         .tool-icon-btn {
-            flex: 1;
-            padding: 10px 8px;
+            flex: 1; padding: 10px 8px;
             border: 2px solid var(--border-color);
             background: var(--bg-secondary);
-            border-radius: 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
+            border-radius: 12px; font-size: 0.8rem;
+            font-weight: 600; color: var(--primary);
+            cursor: pointer; display: flex;
+            align-items: center; justify-content: center; gap: 6px;
             font-family: var(--font-family);
         }
         .tool-icon-btn:active { transform: scale(0.97); }
 
-        /* ══════════════════════════════════════════════════════════════
-           UNIT HIDDEN NOTICE
-           ══════════════════════════════════════════════════════════════ */
+        /* UNIT HIDDEN NOTICE */
         .unit-hidden-notice {
-            display: none;
-            background: #fff8e1;
-            border: 1px solid #ffe0a3;
-            color: #8a6d1f;
-            font-size: 0.75rem;
-            padding: 8px 12px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            line-height: 1.4;
+            display: none; background: #fff8e1;
+            border: 1px solid #ffe0a3; color: #8a6d1f;
+            font-size: 0.75rem; padding: 8px 12px;
+            border-radius: 12px; margin-bottom: 12px; line-height: 1.4;
         }
         [data-theme="dark"] .unit-hidden-notice {
-            background: #422006;
-            border-color: #92400e;
-            color: #fbbf24;
+            background: #422006; border-color: #92400e; color: #fbbf24;
         }
         .unit-hidden-notice.show { display: block; }
 
         @media (max-width: 380px) {
-            .hero-card h1 { font-size: 1.2rem; }
+            .hero-stat .number { font-size: 0.95rem; }
             .nav-item { min-width: 48px; padding: 4px 4px; }
             .nav-item .nav-icon { font-size: 1.1rem; }
             .nav-item .nav-label { font-size: 0.5rem; }
@@ -753,11 +798,66 @@
 <body>
 
 <!-- ══════════════════════════════════════════════════════════════
+     ONBOARDING SCREEN — First Time Setup
+     ══════════════════════════════════════════════════════════════ -->
+<div id="onboardingScreen" class="hidden">
+    <div class="onboarding-card">
+        <div class="icon-top">🛒</div>
+        <h2>Karibu Duka Lite</h2>
+        <p class="subtitle">Weka taarifa za biashara yako kuanza</p>
+
+        <!-- STEP 1: Business Info -->
+        <div id="step1" class="onboarding-step active">
+            <div class="onboarding-field">
+                <label for="obBizName">🏪 Jina la Biashara</label>
+                <input type="text" id="obBizName" placeholder="Mfano: Duka la Mama Amina" autocomplete="organization">
+            </div>
+            <div class="onboarding-field">
+                <label for="obBizPhone">📱 Namba ya Simu</label>
+                <input type="tel" id="obBizPhone" placeholder="Mfano: +255 712 345 678" autocomplete="tel">
+            </div>
+            <button class="onboarding-btn" onclick="goToStep2()">
+                <span>Endelea</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <div class="onboarding-error" id="obError1"></div>
+        </div>
+
+        <!-- STEP 2: PIN Setup -->
+        <div id="step2" class="onboarding-step">
+            <div class="onboarding-field">
+                <label>🔒 Weka PIN (tarakimu 4)</label>
+                <div class="pin-input-row">
+                    <input type="number" class="pin-digit-input" id="obPin0" maxlength="1" inputmode="numeric" oninput="obPinNext(0)" onkeydown="obPinBack(0, event)">
+                    <input type="number" class="pin-digit-input" id="obPin1" maxlength="1" inputmode="numeric" oninput="obPinNext(1)" onkeydown="obPinBack(1, event)">
+                    <input type="number" class="pin-digit-input" id="obPin2" maxlength="1" inputmode="numeric" oninput="obPinNext(2)" onkeydown="obPinBack(2, event)">
+                    <input type="number" class="pin-digit-input" id="obPin3" maxlength="1" inputmode="numeric" oninput="obPinNext(3)" onkeydown="obPinBack(3, event)">
+                </div>
+            </div>
+            <div class="onboarding-field">
+                <label>🔒 Rudia PIN</label>
+                <div class="pin-input-row">
+                    <input type="number" class="pin-digit-input" id="obPinConfirm0" maxlength="1" inputmode="numeric" oninput="obPinNextC(0)" onkeydown="obPinBackC(0, event)">
+                    <input type="number" class="pin-digit-input" id="obPinConfirm1" maxlength="1" inputmode="numeric" oninput="obPinNextC(1)" onkeydown="obPinBackC(1, event)">
+                    <input type="number" class="pin-digit-input" id="obPinConfirm2" maxlength="1" inputmode="numeric" oninput="obPinNextC(2)" onkeydown="obPinBackC(2, event)">
+                    <input type="number" class="pin-digit-input" id="obPinConfirm3" maxlength="1" inputmode="numeric" oninput="obPinNextC(3)" onkeydown="obPinBackC(3, event)">
+                </div>
+            </div>
+            <button class="onboarding-btn" onclick="finishOnboarding()">
+                <span>Kamilisha</span>
+                <i class="fas fa-check"></i>
+            </button>
+            <div class="onboarding-error" id="obError2"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
      LOGIN SCREEN — PIN
      ══════════════════════════════════════════════════════════════ -->
-<div id="loginScreen">
+<div id="loginScreen" class="hidden">
     <div class="login-icon">🛒</div>
-    <h2>Duka Lite Genius</h2>
+    <h2 id="loginBizName">Duka Lite</h2>
     <p id="loginSubtitle">Ingiza PIN yako</p>
     <div class="pin-dots" id="pinDots">
         <div class="pin-dot" id="d0"></div>
@@ -800,25 +900,34 @@
 
 <main class="container">
 
-    <!-- HERO -->
-    <div class="hero-card">
-        <div class="hero-content">
-            <h1>🧠 Duka Lite Genius 3.0</h1>
-            <p>POS Smart - Tafuta, Chagua, Uza kwa Sekunde</p>
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <div class="number" id="todaySalesHero">0</div>
-                    <div class="label">Mauzo Leo</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number" id="productsCountHero">0</div>
-                    <div class="label">Bidhaa</div>
-                </div>
-                <div class="stat-item">
-                    <div class="number" id="salesCountHero">0</div>
-                    <div class="label">Mauzo</div>
-                </div>
+    <!-- BUSINESS BANNER -->
+    <div class="business-banner" id="businessBanner">
+        <div class="biz-info">
+            <div class="biz-name">
+                <i class="fas fa-store"></i>
+                <span id="bizNameDisplay">Duka Lite Genius</span>
             </div>
+            <div class="biz-phone">
+                <i class="fas fa-phone"></i>
+                <span id="bizPhoneDisplay">+255 610 222 824</span>
+            </div>
+        </div>
+        <div class="biz-icon">🏪</div>
+    </div>
+
+    <!-- HERO STATS -->
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="number" id="todaySalesHero">0</div>
+            <div class="label">Mauzo Leo</div>
+        </div>
+        <div class="hero-stat">
+            <div class="number" id="productsCountHero">0</div>
+            <div class="label">Bidhaa</div>
+        </div>
+        <div class="hero-stat">
+            <div class="number" id="salesCountHero">0</div>
+            <div class="label">Mauzo</div>
         </div>
     </div>
 
@@ -1100,6 +1209,7 @@
             <button onclick="backupData()" class="btn-save w-100" style="background:var(--teal); margin-bottom:8px; padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">💾 Hifadhi Backup</button>
             <button onclick="restoreData()" class="btn-clear w-100" style="margin-bottom:8px; padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">🔄 Rejesha Backup</button>
             <button onclick="clearAllData()" class="btn-clear w-100" style="background:var(--danger); padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer; margin-bottom:8px">🗑️ Futa Data Zote</button>
+            <button onclick="resetBusinessInfo()" class="btn-clear w-100" style="background:var(--warning); color:var(--dark); padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer; margin-bottom:8px">🔄 Reset Biashara Info</button>
             <button onclick="changePIN()" class="btn-save w-100" style="background:var(--purple); padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">🔒 Badilisha PIN</button>
             <div class="text-center mt-2">
                 <span class="badge" id="storageStatus">✓ Offline Ready (IndexedDB)</span>
@@ -1265,6 +1375,37 @@
     let currentProductListCategory = '';
     const LOW_STOCK_THRESHOLD = 5;
 
+    // ══════════════════════════════════════════════════════════════
+    // BUSINESS INFO (Chrome cache — localStorage)
+    // ══════════════════════════════════════════════════════════════
+    const BUSINESS_KEY = 'duka-business-info';
+
+    function getBusinessInfo() {
+        try { return JSON.parse(localStorage.getItem(BUSINESS_KEY) || 'null'); }
+        catch (e) { return null; }
+    }
+
+    function saveBusinessInfo(info) {
+        try { localStorage.setItem(BUSINESS_KEY, JSON.stringify(info)); } catch (e) {}
+    }
+
+    function hasBusinessInfo() {
+        const info = getBusinessInfo();
+        return info && info.name && info.phone;
+    }
+
+    function loadBusinessInfoToUI() {
+        const info = getBusinessInfo();
+        if (info) {
+            const nameEl = document.getElementById('bizNameDisplay');
+            const phoneEl = document.getElementById('bizPhoneDisplay');
+            if (nameEl) nameEl.textContent = info.name;
+            if (phoneEl) phoneEl.textContent = info.phone;
+            const loginName = document.getElementById('loginBizName');
+            if (loginName) loginName.textContent = info.name;
+        }
+    }
+
     const ALL_UNITS = [
         { key: 'Idadi',  label: 'Idadi',      icon: '📦', desc: 'Bidhaa kwa idadi' },
         { key: 'Uzito',  label: 'Uzito (kg)', icon: '⚖️', desc: 'Mchele, sukari, unga' },
@@ -1385,6 +1526,83 @@
     }
 
     // ══════════════════════════════════════════════════════════════
+    // ONBOARDING (First Time Setup)
+    // ══════════════════════════════════════════════════════════════
+    function goToStep2() {
+        const bizName = document.getElementById('obBizName').value.trim();
+        const bizPhone = document.getElementById('obBizPhone').value.trim();
+        const err = document.getElementById('obError1');
+        if (!bizName) {
+            err.textContent = 'Tafadhali weka jina la biashara';
+            document.getElementById('obBizName').classList.add('error');
+            return;
+        }
+        if (!bizPhone || bizPhone.length < 10) {
+            err.textContent = 'Tafadhali weka namba sahihi ya simu';
+            document.getElementById('obBizPhone').classList.add('error');
+            return;
+        }
+        document.getElementById('obBizName').classList.remove('error');
+        document.getElementById('obBizPhone').classList.remove('error');
+        err.textContent = '';
+        document.getElementById('step1').classList.remove('active');
+        document.getElementById('step2').classList.add('active');
+    }
+
+    function obPinNext(index) {
+        const el = document.getElementById('obPin' + index);
+        if (el.value.length > 0) {
+            el.classList.add('filled');
+            const next = document.getElementById('obPin' + (index + 1));
+            if (next) next.focus();
+        } else {
+            el.classList.remove('filled');
+        }
+    }
+    function obPinBack(index, event) {
+        if (event.key === 'Backspace' && event.target.value === '' && index > 0) {
+            document.getElementById('obPin' + (index - 1)).focus();
+        }
+    }
+    function obPinNextC(index) {
+        const el = document.getElementById('obPinConfirm' + index);
+        if (el.value.length > 0) {
+            el.classList.add('filled');
+            const next = document.getElementById('obPinConfirm' + (index + 1));
+            if (next) next.focus();
+        } else {
+            el.classList.remove('filled');
+        }
+    }
+    function obPinBackC(index, event) {
+        if (event.key === 'Backspace' && event.target.value === '' && index > 0) {
+            document.getElementById('obPinConfirm' + (index - 1)).focus();
+        }
+    }
+
+    function finishOnboarding() {
+        const err = document.getElementById('obError2');
+        const pin = [0,1,2,3].map(i => document.getElementById('obPin' + i).value).join('');
+        const pinConfirm = [0,1,2,3].map(i => document.getElementById('obPinConfirm' + i).value).join('');
+        if (pin.length !== 4 || !/^\d{4}$/.test(pin)) {
+            err.textContent = 'Tafadhali weka PIN ya tarakimu 4';
+            return;
+        }
+        if (pin !== pinConfirm) {
+            err.textContent = 'PIN hazifanani. Jaribu tena.';
+            return;
+        }
+        const bizName = document.getElementById('obBizName').value.trim();
+        const bizPhone = document.getElementById('obBizPhone').value.trim();
+        saveBusinessInfo({ name: bizName, phone: bizPhone, createdAt: new Date().toISOString() });
+        localStorage.setItem(PIN_KEY, pin);
+        showToast('✅ Karibu! Biashara yako ipo tayari.', 'success');
+        document.getElementById('onboardingScreen').classList.add('hidden');
+        loadBusinessInfoToUI();
+        closeLoginScreen();
+    }
+
+    // ══════════════════════════════════════════════════════════════
     // PIN SYSTEM
     // ══════════════════════════════════════════════════════════════
     const PIN_KEY = 'duka-pin';
@@ -1395,6 +1613,18 @@
 
     function getStoredPin() { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; }
     function hasPin() { return localStorage.getItem(PIN_KEY) !== null; }
+
+    function initApp() {
+        // Check onboarding first
+        if (!hasBusinessInfo()) {
+            document.getElementById('onboardingScreen').classList.remove('hidden');
+            document.getElementById('loginScreen').classList.add('hidden');
+            return;
+        }
+        // Business info exists — show login (PIN)
+        document.getElementById('onboardingScreen').classList.add('hidden');
+        initLoginScreen();
+    }
 
     function initLoginScreen() {
         pinInput = '';
@@ -1414,6 +1644,7 @@
             subtitle.textContent = 'Ingiza PIN yako';
             hint.textContent = '';
         }
+        loadBusinessInfoToUI();
         document.getElementById('loginScreen').classList.remove('hidden');
     }
     function pinPress(digit) {
@@ -1439,9 +1670,7 @@
         }
         if (pinMode === 'setup' || pinMode === 'change') {
             if (!pinTemp) {
-                pinTemp = pinInput;
-                pinInput = '';
-                updatePinDots();
+                pinTemp = pinInput; pinInput = ''; updatePinDots();
                 document.getElementById('loginSubtitle').textContent = 'Rudia PIN yako';
                 document.getElementById('pinError').textContent = '';
             } else {
@@ -1468,6 +1697,7 @@
     function closeLoginScreen() {
         document.getElementById('loginScreen').classList.add('hidden');
         pinMode = 'login'; pinTemp = ''; pinInput = ''; updatePinDots();
+        loadBusinessInfoToUI();
     }
     function changePIN() {
         pinMode = 'change'; pinTemp = ''; pinInput = ''; updatePinDots();
@@ -1475,6 +1705,13 @@
         document.getElementById('loginSubtitle').textContent = 'Weka PIN mpya (tarakimu 4)';
         document.getElementById('pinHint').textContent = 'PIN mpya itatumika kuingia.';
         document.getElementById('pinError').textContent = '';
+    }
+
+    function resetBusinessInfo() {
+        if (!confirm('Reset taarifa za biashara? Utarudi kwenye onboarding.')) return;
+        localStorage.removeItem(BUSINESS_KEY);
+        localStorage.removeItem(PIN_KEY);
+        location.reload();
     }
 
     // ══════════════════════════════════════════════════════════════
@@ -1605,7 +1842,7 @@
     }
 
     // ══════════════════════════════════════════════════════════════
-    // PRODUCTS MASTER
+    // PRODUCTS MASTER (bila Robo/Nusu)
     // ══════════════════════════════════════════════════════════════
     function buildDefaultProducts() {
         let _uid = 0;
@@ -1625,13 +1862,10 @@
         list.push(P('Mchele','Nafaka','','Uzito',['mchele','rice']));
         list.push(P('Maharage','Nafaka','Njano','Uzito',['maharage','beans','njano']));
         list.push(P('Maharage','Nafaka','Mekundu','Uzito',['maharage','beans','mekundu']));
-        list.push(P('Unga wa Dona','Nafaka','Robo','Uzito',['unga','dona','robo']));
-        list.push(P('Unga wa Dona','Nafaka','Nusu','Uzito',['unga','dona','nusu']));
-        list.push(P('Unga wa Dona','Nafaka','Kilo','Uzito',['unga','dona','kilo']));
+        list.push(P('Unga wa Dona','Nafaka','','Uzito',['unga','dona','kilo','flour']));
         list.push(P('Sembe','Nafaka','','Uzito',['sembe','maize']));
-        list.push(P('Maziwa Fresh','Maziwa','Lita 1','Lita',['maziwa','milk','fresh']));
-        list.push(P('Maziwa Fresh','Maziwa','Nusu Lita','Lita',['maziwa','milk','nusu']));
-        list.push(P('Maziwa Mtindi','Maziwa','Lita 1','Lita',['maziwa','mtindi','yogurt']));
+        list.push(P('Maziwa Fresh','Maziwa','','Lita',['maziwa','milk','fresh']));
+        list.push(P('Maziwa Mtindi','Maziwa','','Lita',['maziwa','mtindi','yogurt']));
         list.push(P('Coca-Cola','Vinywaji','','Chupa',['coke','cola','coca','soda']));
         list.push(P('Fanta Orange','Vinywaji','','Chupa',['fanta','orange','soda']));
         list.push(P('Sprite','Vinywaji','','Chupa',['sprite','soda']));
@@ -1677,7 +1911,7 @@
     const STANDARD_CATEGORIES = ['Nafaka','Maziwa','Vinywaji','Usafi','Mboga','Viungo','Vinywaji vya Moto','Mayai','Vitafunwa','Dawa','Vyakula','Stationery','Bidhaa Binafsi','Bidhaa Nyingine'];
 
     // ══════════════════════════════════════════════════════════════
-    // MIGRATION
+    // MIGRATION + CLEANUP
     // ══════════════════════════════════════════════════════════════
     function migrateOldProducts() {
         let changed = 0;
@@ -1699,6 +1933,21 @@
         });
         return changed;
     }
+
+    function cleanupVariantProducts() {
+        const before = products.length;
+        products = products.filter(p => {
+            const v = (p.variant || '').toLowerCase().trim();
+            const n = (p.name || '').toLowerCase();
+            const isRobo = v === 'robo' || n.includes(' – robo') || n.includes('-robo');
+            const isNusu = v === 'nusu' || v === 'nusu lita' || n.includes(' – nusu') || n.includes('-nusu');
+            return !isRobo && !isNusu;
+        });
+        const removed = before - products.length;
+        if (removed > 0) console.log(`[cleanup] Removed ${removed} variant products (Robo/Nusu)`);
+        return removed;
+    }
+
     function seedMasterProductsIfNeeded() {
         const defaults = buildDefaultProducts();
         const existingNames = new Set(products.map(p => (p.name || '').toLowerCase().trim()));
@@ -2137,9 +2386,11 @@
     // ══════════════════════════════════════════════════════════════
     async function shareReceipt(saleId) {
         const sale = saleId ? sales.find(s => s.id === saleId) : null;
+        const bizInfo = getBusinessInfo();
+        const bizName = bizInfo ? bizInfo.name : 'Duka Lite';
         let receiptText;
         if (sale) {
-            receiptText = `🧾 *STAKABADHI — DUKA LITE* 🧾\n\n` +
+            receiptText = `🧾 *STAKABADHI — ${bizName.toUpperCase()}* 🧾\n\n` +
                 `📅 Tarehe: ${sale.date}\n` +
                 `👤 Muuzaji: ${sale.seller || '—'}\n` +
                 `📝 Maelezo: ${sale.payment || '—'}\n\n` +
@@ -2161,7 +2412,7 @@
                 showToast('Jaza bidhaa, kiasi na bei kwanza', 'error');
                 return;
             }
-            receiptText = `🧾 *STAKABADHI — DUKA LITE* 🧾\n\n` +
+            receiptText = `🧾 *STAKABADHI — ${bizName.toUpperCase()}* 🧾\n\n` +
                 `👤 Muuzaji: ${seller}\n` +
                 `📝 Maelezo: ${note}\n\n` +
                 `🛒 *BIDHAA:*\n` +
@@ -2174,7 +2425,7 @@
         }
         if (navigator.share) {
             try {
-                await navigator.share({ title: 'Stakabadhi — Duka Lite', text: receiptText });
+                await navigator.share({ title: 'Stakabadhi — ' + bizName, text: receiptText });
                 return;
             } catch (err) {
                 if (err.name === 'AbortError') return;
@@ -2195,10 +2446,11 @@
         const noteEl = document.getElementById('extraNote');
         const noteVal = noteEl ? noteEl.value.trim() : '—';
         if (!productName) { showToast('Hakuna bidhaa ya kuchapisha', 'error'); return; }
-        const shopNameVal = localStorage.getItem('shopName') || 'DUKA LITE GENIUS';
+        const bizInfo = getBusinessInfo();
+        const shopNameVal = (bizInfo && bizInfo.name) || localStorage.getItem('shopName') || 'DUKA LITE GENIUS';
+        const shopPhoneVal = (bizInfo && bizInfo.phone) || localStorage.getItem('shopPhone') || '';
         const shopAddr = localStorage.getItem('shopAddress') || 'Tanzania';
         const shopTINVal = localStorage.getItem('shopTIN') || '';
-        const shopPhoneVal = localStorage.getItem('shopPhone') || '';
         const vatOn = localStorage.getItem('vatEnabled') === 'true';
         const vatAmt = vatOn ? Math.round(total * 18 / 118) : 0;
         const subtotal = vatOn ? total - vatAmt : total;
@@ -2520,7 +2772,7 @@
     }
 
     function backupData() {
-        const data = { products, sales, dailyTarget, shopName: localStorage.getItem('shopName'), shopAddress: localStorage.getItem('shopAddress'), shopTIN: localStorage.getItem('shopTIN'), shopPhone: localStorage.getItem('shopPhone'), vatEnabled: localStorage.getItem('vatEnabled') };
+        const data = { products, sales, dailyTarget, business: getBusinessInfo(), shopName: localStorage.getItem('shopName'), shopAddress: localStorage.getItem('shopAddress'), shopTIN: localStorage.getItem('shopTIN'), shopPhone: localStorage.getItem('shopPhone'), vatEnabled: localStorage.getItem('vatEnabled') };
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -2542,7 +2794,9 @@
                     if (data.products) { products = data.products; await saveProductsToDB(); }
                     if (data.sales) { sales = data.sales; await saveSalesToDB(); }
                     if (data.dailyTarget) dailyTarget = data.dailyTarget;
+                    if (data.business) saveBusinessInfo(data.business);
                     refreshAllUI();
+                    loadBusinessInfoToUI();
                     showToast('Data imerejeshwa ✅', 'success');
                 } catch (err) { showToast('Hitilafu: faili si sahihi', 'error'); }
             };
@@ -2563,6 +2817,7 @@
 
     async function forceSeedProducts() {
         migrateOldProducts();
+        cleanupVariantProducts();
         const added = seedMasterProductsIfNeeded();
         await saveProductsToDB();
         refreshAllUI();
@@ -2594,6 +2849,7 @@
         dailyTarget = targetSetting || 0;
 
         const migrated = migrateOldProducts();
+        cleanupVariantProducts();
         const added = seedMasterProductsIfNeeded();
         if (migrated > 0 || added > 0) await saveProductsToDB();
 
@@ -2612,6 +2868,8 @@
         document.getElementById('shopPhone').value = localStorage.getItem('shopPhone') || '';
         document.getElementById('vatEnabled').checked = localStorage.getItem('vatEnabled') === 'true';
         document.getElementById('targetInput').value = dailyTarget;
+
+        loadBusinessInfoToUI();
     }
 
     // Event listeners
@@ -2647,8 +2905,8 @@
             document.getElementById('themeIcon').className = 'fas fa-sun';
         }
 
-        initLoginScreen();
         await loadDataFromDB();
+        initApp(); // Onboarding → Login → App
         console.log('🛒 Duka Lite Genius loaded');
     });
 </script>
