@@ -77,6 +77,54 @@
             min-height: 100vh;
         }
 
+        /* ══════════════════════════════════════════════════════════════
+           LOGIN SCREEN — PIN
+           ══════════════════════════════════════════════════════════════ */
+        #loginScreen {
+            position: fixed; inset: 0;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            z-index: 9999; padding: 24px;
+        }
+        #loginScreen.hidden { display: none; }
+        #loginScreen .login-icon { font-size: 52px; margin-bottom: 12px; }
+        #loginScreen h2 { color: white; font-size: 26px; margin-bottom: 6px; font-weight: 800; }
+        #loginScreen p { color: rgba(255,255,255,0.85); font-size: 13px; margin-bottom: 32px; }
+        .pin-dots { display: flex; gap: 14px; margin-bottom: 28px; }
+        .pin-dot {
+            width: 18px; height: 18px; border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: background 0.2s;
+        }
+        .pin-dot.filled { background: white; }
+        .pin-pad {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 12px; width: 260px;
+        }
+        .pin-key {
+            background: rgba(255,255,255,0.15);
+            border: none; border-radius: 50%;
+            width: 72px; height: 72px;
+            font-size: 22px; font-weight: 700;
+            color: white; cursor: pointer;
+            transition: background 0.15s, transform 0.1s;
+            margin: 0 auto;
+            font-family: var(--font-family);
+        }
+        .pin-key:active { background: rgba(255,255,255,0.35); transform: scale(0.93); }
+        .pin-key.del { font-size: 18px; background: rgba(255,100,100,0.25); }
+        .pin-key.ok { font-size: 16px; background: rgba(39,174,96,0.5); }
+        .pin-error {
+            color: #ff6b6b; font-size: 13px; margin-top: 12px;
+            min-height: 18px; text-align: center;
+        }
+        .pin-setup-hint {
+            color: rgba(255,255,255,0.75); font-size: 12px;
+            margin-top: 16px; text-align: center;
+            max-width: 280px; line-height: 1.5;
+        }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg-primary); }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
@@ -542,6 +590,37 @@
 <body>
 
 <!-- ══════════════════════════════════════════════════════════════
+     LOGIN SCREEN — PIN
+     ══════════════════════════════════════════════════════════════ -->
+<div id="loginScreen">
+    <div class="login-icon">🛒</div>
+    <h2>Duka Lite Genius</h2>
+    <p id="loginSubtitle">Ingiza PIN yako</p>
+    <div class="pin-dots" id="pinDots">
+        <div class="pin-dot" id="d0"></div>
+        <div class="pin-dot" id="d1"></div>
+        <div class="pin-dot" id="d2"></div>
+        <div class="pin-dot" id="d3"></div>
+    </div>
+    <div class="pin-pad">
+        <button class="pin-key" onclick="pinPress('1')">1</button>
+        <button class="pin-key" onclick="pinPress('2')">2</button>
+        <button class="pin-key" onclick="pinPress('3')">3</button>
+        <button class="pin-key" onclick="pinPress('4')">4</button>
+        <button class="pin-key" onclick="pinPress('5')">5</button>
+        <button class="pin-key" onclick="pinPress('6')">6</button>
+        <button class="pin-key" onclick="pinPress('7')">7</button>
+        <button class="pin-key" onclick="pinPress('8')">8</button>
+        <button class="pin-key" onclick="pinPress('9')">9</button>
+        <button class="pin-key del" onclick="pinDel()">⌫</button>
+        <button class="pin-key" onclick="pinPress('0')">0</button>
+        <button class="pin-key ok" onclick="pinSubmit()">✓</button>
+    </div>
+    <div class="pin-error" id="pinError"></div>
+    <div class="pin-setup-hint" id="pinHint"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
      HEADER
      ══════════════════════════════════════════════════════════════ -->
 <header class="app-header">
@@ -768,7 +847,8 @@
             <div class="card-title">⚙️ Mipangilio na Usimamizi</div>
             <button onclick="backupData()" class="btn-save w-100" style="background:var(--teal); margin-bottom:8px; padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">💾 Hifadhi Backup</button>
             <button onclick="restoreData()" class="btn-clear w-100" style="margin-bottom:8px; padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">🔄 Rejesha Backup</button>
-            <button onclick="clearAllData()" class="btn-clear w-100" style="background:var(--danger); padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">🗑️ Futa Data Zote</button>
+            <button onclick="clearAllData()" class="btn-clear w-100" style="background:var(--danger); padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer; margin-bottom:8px">🗑️ Futa Data Zote</button>
+            <button onclick="changePIN()" class="btn-save w-100" style="background:var(--purple); padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">🔒 Badilisha PIN</button>
             <div class="text-center mt-2">
                 <span class="badge" id="storageStatus">✓ Offline Ready (IndexedDB)</span>
             </div>
@@ -830,17 +910,129 @@
     let currentProductListCategory = '';
     const LOW_STOCK_THRESHOLD = 5;
 
-    const ALL_UNITS = [
-        { key: 'Idadi',  label: 'Idadi',      icon: '📦', desc: 'Bidhaa kwa idadi' },
-        { key: 'Uzito',  label: 'Uzito (kg)', icon: '⚖️', desc: 'Mchele, sukari, unga' },
-        { key: 'Lita',   label: 'Lita (L)',   icon: '💧', desc: 'Maziwa, mafuta, maji' },
-        { key: 'Fungu',  label: 'Fungu',      icon: '🥬', desc: 'Mboga, mchicha' },
-        { key: 'Pakiti', label: 'Pakiti',     icon: '📦', desc: 'Sabuni, dagaa' },
-        { key: 'Chupa',  label: 'Chupa',      icon: '🥤', desc: 'Soda, maji, juisi' },
-        { key: 'Tray',   label: 'Tray',       icon: '🥚', desc: 'Mayai' },
-        { key: 'Kreti',  label: 'Kreti',      icon: '🧃', desc: 'Soda kwa jumla' },
-        { key: 'Kopo',   label: 'Kopo',       icon: '🥫', desc: 'Bidhaa kwa kopo' }
-    ];
+    // ══════════════════════════════════════════════════════════════
+    // PIN SYSTEM
+    // ══════════════════════════════════════════════════════════════
+    const PIN_KEY = 'duka-pin';
+    const DEFAULT_PIN = '1234';
+    let pinInput = '';
+    let pinMode = 'login'; // 'login' | 'setup' | 'change'
+    let pinTemp = '';
+
+    function getStoredPin() {
+        return localStorage.getItem(PIN_KEY) || DEFAULT_PIN;
+    }
+
+    function hasPin() {
+        return localStorage.getItem(PIN_KEY) !== null;
+    }
+
+    function initLoginScreen() {
+        pinInput = '';
+        updatePinDots();
+        document.getElementById('pinError').textContent = '';
+        const hint = document.getElementById('pinHint');
+        const subtitle = document.getElementById('loginSubtitle');
+
+        if (!hasPin()) {
+            pinMode = 'setup';
+            subtitle.textContent = 'Weka PIN yako mpya (tarakimu 4)';
+            hint.textContent = 'PIN ya kwanza: weka tarakimu 4. Utatumia hii kuingia kila siku.';
+        } else if (pinMode === 'change') {
+            subtitle.textContent = 'Weka PIN mpya (tarakimu 4)';
+            hint.textContent = 'PIN mpya itatumika kuingia.';
+        } else {
+            pinMode = 'login';
+            subtitle.textContent = 'Ingiza PIN yako';
+            hint.textContent = '';
+        }
+        document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    function pinPress(digit) {
+        if (pinInput.length >= 4) return;
+        pinInput += digit;
+        updatePinDots();
+        document.getElementById('pinError').textContent = '';
+    }
+
+    function pinDel() {
+        pinInput = pinInput.slice(0, -1);
+        updatePinDots();
+    }
+
+    function updatePinDots() {
+        for (let i = 0; i < 4; i++) {
+            const dot = document.getElementById('d' + i);
+            if (dot) {
+                if (i < pinInput.length) dot.classList.add('filled');
+                else dot.classList.remove('filled');
+            }
+        }
+    }
+
+    function pinSubmit() {
+        if (pinInput.length !== 4) {
+            document.getElementById('pinError').textContent = 'Weka tarakimu 4';
+            return;
+        }
+
+        if (pinMode === 'setup' || pinMode === 'change') {
+            if (!pinTemp) {
+                // First entry
+                pinTemp = pinInput;
+                pinInput = '';
+                updatePinDots();
+                document.getElementById('loginSubtitle').textContent = 'Rudia PIN yako';
+                document.getElementById('pinError').textContent = '';
+            } else {
+                // Second entry — confirm
+                if (pinTemp !== pinInput) {
+                    document.getElementById('pinError').textContent = 'PIN hazifanani. Jaribu tena.';
+                    pinTemp = '';
+                    pinInput = '';
+                    updatePinDots();
+                    document.getElementById('loginSubtitle').textContent = 'Weka PIN yako mpya (tarakimu 4)';
+                    return;
+                }
+                // Save
+                localStorage.setItem(PIN_KEY, pinInput);
+                pinTemp = '';
+                pinInput = '';
+                updatePinDots();
+                showToast('✅ PIN imehifadhiwa!', 'success');
+                closeLoginScreen();
+            }
+        } else {
+            // Login mode
+            if (pinInput === getStoredPin()) {
+                closeLoginScreen();
+            } else {
+                document.getElementById('pinError').textContent = 'PIN si sahihi. Jaribu tena.';
+                pinInput = '';
+                updatePinDots();
+            }
+        }
+    }
+
+    function closeLoginScreen() {
+        document.getElementById('loginScreen').classList.add('hidden');
+        pinMode = 'login';
+        pinTemp = '';
+        pinInput = '';
+        updatePinDots();
+    }
+
+    function changePIN() {
+        pinMode = 'change';
+        pinTemp = '';
+        pinInput = '';
+        updatePinDots();
+        document.getElementById('loginScreen').classList.remove('hidden');
+        document.getElementById('loginSubtitle').textContent = 'Weka PIN mpya (tarakimu 4)';
+        document.getElementById('pinHint').textContent = 'PIN mpya itatumika kuingia.';
+        document.getElementById('pinError').textContent = '';
+    }
 
     // ══════════════════════════════════════════════════════════════
     // PANEL NAVIGATION
@@ -1290,6 +1482,18 @@
             sel.value = 'Idadi';
         }
     }
+
+    const ALL_UNITS = [
+        { key: 'Idadi',  label: 'Idadi',      icon: '📦', desc: 'Bidhaa kwa idadi' },
+        { key: 'Uzito',  label: 'Uzito (kg)', icon: '⚖️', desc: 'Mchele, sukari, unga' },
+        { key: 'Lita',   label: 'Lita (L)',   icon: '💧', desc: 'Maziwa, mafuta, maji' },
+        { key: 'Fungu',  label: 'Fungu',      icon: '🥬', desc: 'Mboga, mchicha' },
+        { key: 'Pakiti', label: 'Pakiti',     icon: '📦', desc: 'Sabuni, dagaa' },
+        { key: 'Chupa',  label: 'Chupa',      icon: '🥤', desc: 'Soda, maji, juisi' },
+        { key: 'Tray',   label: 'Tray',       icon: '🥚', desc: 'Mayai' },
+        { key: 'Kreti',  label: 'Kreti',      icon: '🧃', desc: 'Soda kwa jumla' },
+        { key: 'Kopo',   label: 'Kopo',       icon: '🥫', desc: 'Bidhaa kwa kopo' }
+    ];
 
     function renderProductList() {
         const container = document.getElementById('productListContainer');
@@ -1780,15 +1984,6 @@
     // ══════════════════════════════════════════════════════════════
     // SETTINGS
     // ══════════════════════════════════════════════════════════════
-    async function setDailyTarget() {
-        const val = parseInt(document.getElementById('targetInput').value) || 0;
-        dailyTarget = val;
-        const tx = db.transaction('settings', 'readwrite');
-        tx.objectStore('settings').put({ key: 'dailyTarget', value: val });
-        await transactionPromise(tx);
-        showToast(val > 0 ? 'Lengo limewekwa!' : 'Lengo limezimwa', 'success');
-    }
-
     function saveShopSettings() {
         localStorage.setItem('shopName', document.getElementById('shopName').value.trim());
         localStorage.setItem('shopAddress', document.getElementById('shopAddress').value.trim());
@@ -1869,7 +2064,6 @@
         document.getElementById('shopTIN').value = localStorage.getItem('shopTIN') || '';
         document.getElementById('shopPhone').value = localStorage.getItem('shopPhone') || '';
         document.getElementById('vatEnabled').checked = localStorage.getItem('vatEnabled') === 'true';
-        document.getElementById('targetInput').value = dailyTarget;
     }
 
     // Event listeners
@@ -1898,6 +2092,10 @@
             document.getElementById('themeIcon').className = 'fas fa-sun';
         }
 
+        // Show PIN screen first
+        initLoginScreen();
+
+        // Load data in background
         await loadDataFromDB();
         console.log('🛒 Duka Lite Genius loaded');
     });
