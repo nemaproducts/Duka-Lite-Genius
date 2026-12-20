@@ -77,9 +77,7 @@
             min-height: 100vh;
         }
 
-        /* ══════════════════════════════════════════════════════════════
-           ONBOARDING SCREEN — First Time Setup
-           ══════════════════════════════════════════════════════════════ */
+        /* ONBOARDING */
         #onboardingScreen {
             position: fixed; inset: 0;
             background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -91,127 +89,53 @@
         #onboardingScreen.hidden { display: none; }
         .onboarding-card {
             background: var(--bg-secondary);
-            border-radius: 20px;
-            padding: 28px 24px;
-            width: 100%;
-            max-width: 400px;
+            border-radius: 20px; padding: 28px 24px;
+            width: 100%; max-width: 400px;
             box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             margin: auto;
         }
-        .onboarding-card .icon-top {
-            font-size: 48px;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-        .onboarding-card h2 {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--primary);
-            text-align: center;
-            margin-bottom: 6px;
-        }
-        .onboarding-card .subtitle {
-            font-size: 13px;
-            color: var(--text-muted);
-            text-align: center;
-            margin-bottom: 24px;
-        }
+        .onboarding-card .icon-top { font-size: 48px; text-align: center; margin-bottom: 12px; }
+        .onboarding-card h2 { font-size: 22px; font-weight: 800; color: var(--primary); text-align: center; margin-bottom: 6px; }
+        .onboarding-card .subtitle { font-size: 13px; color: var(--text-muted); text-align: center; margin-bottom: 24px; }
         .onboarding-field { margin-bottom: 16px; }
-        .onboarding-field label {
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 6px;
-            display: block;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
+        .onboarding-field label { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 6px; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
         .onboarding-field input {
-            width: 100%;
-            padding: 14px 16px;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            font-size: 15px;
-            font-weight: 600;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            font-family: var(--font-family);
-            transition: all 0.15s;
+            width: 100%; padding: 14px 16px;
+            border: 2px solid var(--border-color); border-radius: 12px;
+            font-size: 15px; font-weight: 600;
+            background: var(--bg-primary); color: var(--text-primary);
+            font-family: var(--font-family); transition: all 0.15s;
         }
-        .onboarding-field input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(30,58,95,0.1);
-        }
-        .onboarding-field input.error {
-            border-color: var(--danger);
-            background: #fff5f5;
-        }
+        .onboarding-field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(30,58,95,0.1); }
+        .onboarding-field input.error { border-color: var(--danger); background: #fff5f5; }
         .onboarding-btn {
-            width: 100%;
-            padding: 16px;
-            border: none;
+            width: 100%; padding: 16px; border: none;
             border-radius: 12px;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
-            font-family: var(--font-family);
+            color: white; font-weight: 700; font-size: 16px;
+            cursor: pointer; font-family: var(--font-family);
             margin-top: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
         }
         .onboarding-btn:active { transform: scale(0.98); }
-        .onboarding-error {
-            color: var(--danger);
-            font-size: 12px;
-            text-align: center;
-            margin-top: 10px;
-            min-height: 18px;
-        }
+        .onboarding-error { color: var(--danger); font-size: 12px; text-align: center; margin-top: 10px; min-height: 18px; }
         .onboarding-step { display: none; }
         .onboarding-step.active { display: block; }
-        .pin-input-row {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            margin-bottom: 8px;
-        }
+        .pin-input-row { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; }
         .pin-digit-input {
-            width: 48px;
-            height: 52px;
-            border: 2px solid var(--border-color);
-            border-radius: 12px;
-            font-size: 20px;
-            font-weight: 800;
-            text-align: center;
-            background: var(--bg-primary);
-            color: var(--text-primary);
+            width: 48px; height: 52px;
+            border: 2px solid var(--border-color); border-radius: 12px;
+            font-size: 20px; font-weight: 800; text-align: center;
+            background: var(--bg-primary); color: var(--text-primary);
             font-family: var(--font-family);
             -moz-appearance: textfield;
         }
         .pin-digit-input::-webkit-outer-spin-button,
-        .pin-digit-input::-webkit-inner-spin-button {
-            -webkit-appearance: none;
-            margin: 0;
-        }
-        .pin-digit-input:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(30,58,95,0.1);
-        }
-        .pin-digit-input.filled {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
+        .pin-digit-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .pin-digit-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(30,58,95,0.1); }
+        .pin-digit-input.filled { background: var(--primary); color: white; border-color: var(--primary); }
 
-        /* ══════════════════════════════════════════════════════════════
-           LOGIN SCREEN — PIN
-           ══════════════════════════════════════════════════════════════ */
+        /* LOGIN */
         #loginScreen {
             position: fixed; inset: 0;
             background: linear-gradient(135deg, var(--primary-dark), var(--primary));
@@ -224,35 +148,20 @@
         #loginScreen h2 { color: white; font-size: 26px; margin-bottom: 6px; font-weight: 800; }
         #loginScreen p { color: rgba(255,255,255,0.85); font-size: 13px; margin-bottom: 32px; }
         .pin-dots { display: flex; gap: 14px; margin-bottom: 28px; }
-        .pin-dot {
-            width: 18px; height: 18px; border-radius: 50%;
-            background: rgba(255,255,255,0.3);
-            transition: background 0.2s;
-        }
+        .pin-dot { width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,0.3); transition: background 0.2s; }
         .pin-dot.filled { background: white; }
-        .pin-pad {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 12px; width: 260px;
-        }
+        .pin-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 260px; }
         .pin-key {
-            background: rgba(255,255,255,0.15);
-            border: none; border-radius: 50%;
-            width: 72px; height: 72px;
-            font-size: 22px; font-weight: 700;
-            color: white; cursor: pointer;
-            transition: background 0.15s, transform 0.1s;
-            margin: 0 auto;
-            font-family: var(--font-family);
+            background: rgba(255,255,255,0.15); border: none; border-radius: 50%;
+            width: 72px; height: 72px; font-size: 22px; font-weight: 700;
+            color: white; cursor: pointer; transition: background 0.15s, transform 0.1s;
+            margin: 0 auto; font-family: var(--font-family);
         }
         .pin-key:active { background: rgba(255,255,255,0.35); transform: scale(0.93); }
         .pin-key.del { font-size: 18px; background: rgba(255,100,100,0.25); }
         .pin-key.ok { font-size: 16px; background: rgba(39,174,96,0.5); }
         .pin-error { color: #ff6b6b; font-size: 13px; margin-top: 12px; min-height: 18px; text-align: center; }
-        .pin-setup-hint {
-            color: rgba(255,255,255,0.75); font-size: 12px;
-            margin-top: 16px; text-align: center;
-            max-width: 280px; line-height: 1.5;
-        }
+        .pin-setup-hint { color: rgba(255,255,255,0.75); font-size: 12px; margin-top: 16px; text-align: center; max-width: 280px; line-height: 1.5; }
 
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: var(--bg-primary); }
@@ -265,18 +174,12 @@
         /* HEADER */
         .app-header {
             position: sticky; top: 0; z-index: 100;
-            background: var(--bg-secondary);
-            backdrop-filter: blur(20px);
+            background: var(--bg-secondary); backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-color);
-            padding: 0 16px;
-            height: var(--header-height);
+            padding: 0 16px; height: var(--header-height);
             display: flex; align-items: center; justify-content: space-between;
         }
-        .app-header .logo {
-            display: flex; align-items: center; gap: 10px;
-            font-size: 1.3rem; font-weight: 800;
-            color: var(--primary); text-decoration: none;
-        }
+        .app-header .logo { display: flex; align-items: center; gap: 10px; font-size: 1.3rem; font-weight: 800; color: var(--primary); text-decoration: none; }
         .app-header .logo .logo-icon {
             width: 36px; height: 36px;
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
@@ -299,40 +202,24 @@
         }
         .header-btn:hover { background: var(--primary); color: white; border-color: var(--primary); }
 
-        /* BUSINESS INFO BANNER */
+        /* BUSINESS BANNER */
         .business-banner {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-            color: white;
-            padding: 16px 20px;
-            border-radius: var(--border-radius-lg);
-            margin: 16px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            position: relative;
-            overflow: hidden;
+            color: white; padding: 16px 20px;
+            border-radius: var(--border-radius-lg); margin: 16px 0;
+            display: flex; justify-content: space-between; align-items: center;
+            gap: 12px; position: relative; overflow: hidden;
         }
         .business-banner::before {
-            content: '';
-            position: absolute;
-            top: -50%; right: -30%;
+            content: ''; position: absolute; top: -50%; right: -30%;
             width: 200px; height: 200px;
-            background: rgba(255,255,255,0.08);
-            border-radius: 50%;
+            background: rgba(255,255,255,0.08); border-radius: 50%;
         }
         .business-banner .biz-info { flex: 1; min-width: 0; position: relative; z-index: 2; }
-        .business-banner .biz-name {
-            font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;
-            display: flex; align-items: center; gap: 6px;
-        }
-        .business-banner .biz-phone {
-            font-size: 0.85rem; opacity: 0.9;
-            display: flex; align-items: center; gap: 6px;
-        }
+        .business-banner .biz-name { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
+        .business-banner .biz-phone { font-size: 0.85rem; opacity: 0.9; display: flex; align-items: center; gap: 6px; }
         .business-banner .biz-icon {
-            width: 48px; height: 48px;
-            border-radius: 50%;
+            width: 48px; height: 48px; border-radius: 50%;
             background: rgba(255,255,255,0.15);
             display: flex; align-items: center; justify-content: center;
             font-size: 1.5rem; flex-shrink: 0;
@@ -340,17 +227,10 @@
         }
 
         /* HERO STATS */
-        .hero-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-bottom: 16px;
-        }
+        .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
         .hero-stat {
-            background: var(--bg-secondary);
-            padding: 12px 8px;
-            border-radius: var(--border-radius-md);
-            text-align: center;
+            background: var(--bg-secondary); padding: 12px 8px;
+            border-radius: var(--border-radius-md); text-align: center;
             border: 1px solid var(--border-color);
             box-shadow: 0 2px 6px rgba(0,0,0,0.04);
         }
@@ -359,24 +239,15 @@
 
         /* CARDS */
         .card {
-            background: var(--bg-secondary);
-            border-radius: var(--border-radius-lg);
-            padding: 16px;
-            margin-bottom: 16px;
+            background: var(--bg-secondary); border-radius: var(--border-radius-lg);
+            padding: 16px; margin-bottom: 16px;
             border: 1px solid var(--border-color);
             box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
-        .card-title {
-            font-size: 1rem; font-weight: 700; margin-bottom: 14px;
-            display: flex; align-items: center; gap: 8px;
-            color: var(--text-primary);
-        }
+        .card-title { font-size: 1rem; font-weight: 700; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; color: var(--text-primary); }
 
         /* STATS */
-        .stats-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr);
-            gap: 10px; margin-bottom: 16px;
-        }
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
         .stat-card {
             background: var(--bg-secondary); padding: 14px;
             border-radius: var(--border-radius-md); text-align: center;
@@ -399,51 +270,32 @@
             outline: none; border-color: var(--primary);
             box-shadow: 0 0 0 4px rgba(30,58,95,0.1);
         }
-        .seller-label {
-            font-size: 0.85rem; font-weight: 600;
-            color: var(--primary); margin-bottom: 6px; display: block;
-        }
+        .seller-label { font-size: 0.85rem; font-weight: 600; color: var(--primary); margin-bottom: 6px; display: block; }
         .field-group { display: flex; flex-direction: column; }
-        .field-group label {
-            font-size: 0.8rem; font-weight: 600;
-            color: var(--primary); margin-bottom: 6px;
-            display: flex; align-items: center; gap: 4px;
-        }
+        .field-group label { font-size: 0.8rem; font-weight: 600; color: var(--primary); margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
 
         /* QTY-PRICE ROW */
-        .qty-price-row {
-            display: grid; grid-template-columns: 1fr 2fr;
-            gap: 10px; margin-bottom: 12px; align-items: stretch;
-        }
+        .qty-price-row { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-bottom: 12px; align-items: stretch; }
         .field-group-qty { min-width: 0; }
         .field-group-price { min-width: 0; }
-        .field-group-price .field-input {
-            font-size: 1.1rem; font-weight: 800;
-            text-align: center; padding: 12px 10px;
-        }
+        .field-group-price .field-input { font-size: 1.1rem; font-weight: 800; text-align: center; padding: 12px 10px; }
         .qty-stepper {
             display: flex; align-items: stretch;
             border: 2px solid var(--border-color);
             border-radius: var(--border-radius-md);
             overflow: hidden; background: var(--bg-primary);
         }
-        .qty-stepper:focus-within {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(30,58,95,0.1);
-        }
+        .qty-stepper:focus-within { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(30,58,95,0.1); }
         .qty-stepper button {
-            width: 36px; border: none;
-            background: var(--bg-secondary);
-            color: var(--primary);
-            font-size: 1.1rem; font-weight: 700;
+            width: 36px; border: none; background: var(--bg-secondary);
+            color: var(--primary); font-size: 1.1rem; font-weight: 700;
             cursor: pointer; flex-shrink: 0;
         }
         .qty-stepper button:active { background: var(--primary); color: white; }
         .qty-stepper input {
             flex: 1; min-width: 0; border: none;
-            padding: 12px 2px; font-size: 0.95rem;
-            font-weight: 700; text-align: center;
-            color: var(--text-primary); background: transparent;
+            padding: 12px 2px; font-size: 0.95rem; font-weight: 700;
+            text-align: center; color: var(--text-primary); background: transparent;
         }
         .qty-stepper input:focus { outline: none; }
 
@@ -453,18 +305,14 @@
             flex: 1 1 auto; min-width: 65px;
             padding: 8px 10px;
             border: 2px solid var(--border-color);
-            background: var(--bg-secondary);
-            border-radius: var(--border-radius-full);
+            background: var(--bg-secondary); border-radius: var(--border-radius-full);
             font-size: 0.75rem; font-weight: 600;
             color: var(--text-primary); cursor: pointer;
             transition: all 0.15s; font-family: var(--font-family);
         }
         .quick-qty-btn:hover { border-color: var(--primary); color: var(--primary); }
-        .quick-qty-btn:active {
-            transform: scale(0.95);
-            background: var(--primary); color: white;
-            border-color: var(--primary);
-        }
+        .quick-qty-btn:active { transform: scale(0.95); background: var(--primary); color: white; border-color: var(--primary); }
+        .quick-qty-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
         /* UNIT BUTTONS */
         .unit-buttons { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -472,8 +320,7 @@
             flex: 1 1 auto; min-width: 70px;
             padding: 8px 10px;
             border: 2px solid var(--border-color);
-            background: var(--bg-secondary);
-            border-radius: var(--border-radius-full);
+            background: var(--bg-secondary); border-radius: var(--border-radius-full);
             font-weight: 600; font-size: 0.75rem;
             cursor: pointer; transition: all 0.15s;
             color: var(--text-primary); font-family: var(--font-family);
@@ -486,8 +333,7 @@
         .cat-pill {
             flex-shrink: 0; padding: 6px 12px;
             border: 1px solid var(--border-color);
-            background: var(--bg-secondary);
-            border-radius: var(--border-radius-full);
+            background: var(--bg-secondary); border-radius: var(--border-radius-full);
             font-size: 0.75rem; font-weight: 600;
             cursor: pointer; white-space: nowrap;
             color: var(--text-primary); font-family: var(--font-family);
@@ -518,6 +364,27 @@
         .btn-clear { background: var(--gray); color: white; }
         .btn-print { background: var(--warning); color: white; }
         .btn-share { background: linear-gradient(135deg, #25D366, #1da851); color: white; }
+        .btn-next { background: var(--info); color: white; }
+        .btn-next:hover { background: #2980b9; }
+
+        /* CART ITEM */
+        .cart-item {
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 10px 12px;
+            background: var(--bg-primary);
+            border-radius: var(--border-radius-md);
+            margin-bottom: 8px; gap: 8px;
+            border-left: 3px solid var(--success);
+        }
+        .cart-item .cart-info { flex: 1; min-width: 0; }
+        .cart-item .cart-name { font-weight: 600; font-size: 0.85rem; color: var(--text-primary); }
+        .cart-item .cart-meta { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+        .cart-item .cart-price { font-weight: 700; color: var(--primary); font-size: 0.9rem; white-space: nowrap; }
+        .cart-item .cart-remove {
+            background: var(--danger); color: white; border: none;
+            width: 28px; height: 28px; border-radius: 50%;
+            font-size: 0.7rem; cursor: pointer; flex-shrink: 0;
+        }
 
         /* PRODUCT ITEM */
         .product-item {
@@ -532,8 +399,7 @@
             background: var(--bg-secondary) !important;
             border-radius: var(--border-radius-md);
             margin-top: 4px; max-height: 260px;
-            overflow-y: auto;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            overflow-y: auto; box-shadow: 0 8px 20px rgba(0,0,0,0.15);
         }
         .suggestion-item {
             padding: 12px; border-bottom: 1px solid var(--border-color);
@@ -567,17 +433,15 @@
         .recent-sale-item .meta { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
         .recent-sale-item .amount { font-weight: 700; color: var(--success); white-space: nowrap; }
         .recent-sale-item .share-btn {
-            background: var(--whatsapp); color: white;
-            border: none; width: 32px; height: 32px;
-            border-radius: 50%; font-size: 0.8rem;
-            cursor: pointer; flex-shrink: 0;
+            background: var(--whatsapp); color: white; border: none;
+            width: 32px; height: 32px; border-radius: 50%;
+            font-size: 0.8rem; cursor: pointer; flex-shrink: 0;
         }
 
         /* BOTTOM NAV */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
-            background: var(--bg-secondary);
-            backdrop-filter: blur(20px);
+            background: var(--bg-secondary); backdrop-filter: blur(20px);
             border-top: 1px solid var(--border-color);
             display: flex; justify-content: space-around; align-items: center;
             height: calc(var(--nav-height) + var(--safe-bottom));
@@ -595,8 +459,7 @@
             background: none; border: none; color: var(--text-muted);
             font-size: 0.6rem; font-weight: 500; cursor: pointer;
             padding: 4px 8px; transition: all 0.15s;
-            font-family: var(--font-family);
-            text-decoration: none; min-width: 56px;
+            font-family: var(--font-family); text-decoration: none; min-width: 56px;
         }
         .nav-item .nav-icon { font-size: 1.3rem; transition: all 0.15s; }
         .nav-item .nav-label { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.3px; }
@@ -616,14 +479,12 @@
         .toast {
             position: fixed; top: 80px; left: 50%;
             transform: translateX(-50%); z-index: 400;
-            padding: 14px 24px;
-            border-radius: var(--border-radius-md);
+            padding: 14px 24px; border-radius: var(--border-radius-md);
             font-weight: 500; font-size: 0.9rem;
             box-shadow: 0 10px 30px rgba(0,0,0,0.2);
             animation: toastIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
             max-width: 90%; text-align: center;
-            color: white; background: var(--dark);
-            display: none;
+            color: white; background: var(--dark); display: none;
         }
         .toast-success { background: var(--success); }
         .toast-error { background: var(--danger); }
@@ -670,20 +531,14 @@
         .mt-2 { margin-top: 10px; }
 
         /* CALCULATOR */
-        .calc-display {
-            background: var(--primary-dark); color: white;
-            border-radius: 12px; padding: 14px;
-            text-align: right; margin-bottom: 12px; min-height: 76px;
-        }
+        .calc-display { background: var(--primary-dark); color: white; border-radius: 12px; padding: 14px; text-align: right; margin-bottom: 12px; min-height: 76px; }
         .calc-expression { font-size: 0.8rem; opacity: 0.7; min-height: 18px; word-break: break-all; }
         .calc-result { font-size: 1.8rem; font-weight: 700; word-break: break-all; }
         .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
         .calc-key {
-            padding: 14px 4px; border: none;
-            border-radius: 12px; background: var(--bg-primary);
-            font-size: 1.1rem; font-weight: 700;
-            color: var(--text-primary); cursor: pointer;
-            font-family: var(--font-family);
+            padding: 14px 4px; border: none; border-radius: 12px;
+            background: var(--bg-primary); font-size: 1.1rem; font-weight: 700;
+            color: var(--text-primary); cursor: pointer; font-family: var(--font-family);
         }
         .calc-key:active { transform: scale(0.95); }
         .calc-key.op { background: var(--primary); color: white; }
@@ -701,73 +556,45 @@
 
         /* CHANGE CALCULATOR */
         .change-field { margin-bottom: 12px; }
-        .change-field label {
-            font-size: 0.8rem; font-weight: 700;
-            color: var(--primary); display: block; margin-bottom: 6px;
-        }
+        .change-field label { font-size: 0.8rem; font-weight: 700; color: var(--primary); display: block; margin-bottom: 6px; }
         .change-field input, .change-field select {
             width: 100%; padding: 12px;
-            border: 2px solid var(--border-color);
-            border-radius: 12px; font-size: 1rem; font-weight: 700;
+            border: 2px solid var(--border-color); border-radius: 12px;
+            font-size: 1rem; font-weight: 700;
             background: var(--bg-primary); color: var(--text-primary);
             font-family: var(--font-family);
         }
-        .change-field input:focus {
-            outline: none; border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(30,58,95,0.1);
-        }
+        .change-field input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(30,58,95,0.1); }
         .change-result-box {
             background: linear-gradient(135deg, var(--success), #219a52);
-            color: white; border-radius: 12px;
-            padding: 14px; text-align: center; margin-bottom: 12px;
+            color: white; border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px;
         }
         .change-result-box.balance { background: linear-gradient(135deg, var(--danger), #c0392b); }
         .change-result-box .lbl { font-size: 0.75rem; opacity: 0.9; }
         .change-result-box .val { font-size: 1.5rem; font-weight: 800; margin-top: 4px; }
-        .change-reset {
-            width: 100%; padding: 12px; border: none; border-radius: 12px;
-            background: var(--gray); color: white; font-weight: 700; cursor: pointer;
-            font-family: var(--font-family);
-        }
+        .change-reset { width: 100%; padding: 12px; border: none; border-radius: 12px; background: var(--gray); color: white; font-weight: 700; cursor: pointer; font-family: var(--font-family); }
 
         /* SWITCHES */
-        .switch-row {
-            display: flex; justify-content: space-between;
-            align-items: center; padding: 10px 12px;
-            border-bottom: 1px solid var(--border-color); gap: 10px;
-        }
+        .switch-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--border-color); gap: 10px; }
         .switch-row:last-child { border-bottom: none; }
         .switch-info { flex: 1; min-width: 0; }
         .switch-title { font-weight: 700; font-size: 0.85rem; color: var(--text-primary); }
         .switch-desc { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
-        .toggle {
-            position: relative; width: 46px; height: 26px;
-            flex-shrink: 0; border-radius: 20px;
-            background: #ccc; border: none; cursor: pointer;
-            transition: background 0.2s;
-        }
+        .toggle { position: relative; width: 46px; height: 26px; flex-shrink: 0; border-radius: 20px; background: #ccc; border: none; cursor: pointer; transition: background 0.2s; }
         .toggle.on { background: var(--success); }
-        .toggle::after {
-            content: ''; position: absolute; top: 3px; left: 3px;
-            width: 20px; height: 20px; border-radius: 50%; background: white;
-            transition: transform 0.2s;
-        }
+        .toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: white; transition: transform 0.2s; }
         .toggle.on::after { transform: translateX(20px); }
-        .settings-subhead {
-            font-size: 0.75rem; font-weight: 700; color: var(--primary);
-            margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.5px;
-        }
+        .settings-subhead { font-size: 0.75rem; font-weight: 700; color: var(--primary); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
 
         /* TOOL BUTTONS */
         .tools-row { display: flex; gap: 8px; margin-bottom: 12px; }
         .tool-icon-btn {
             flex: 1; padding: 10px 8px;
             border: 2px solid var(--border-color);
-            background: var(--bg-secondary);
-            border-radius: 12px; font-size: 0.8rem;
-            font-weight: 600; color: var(--primary);
-            cursor: pointer; display: flex;
-            align-items: center; justify-content: center; gap: 6px;
+            background: var(--bg-secondary); border-radius: 12px;
+            font-size: 0.8rem; font-weight: 600;
+            color: var(--primary); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
             font-family: var(--font-family);
         }
         .tool-icon-btn:active { transform: scale(0.97); }
@@ -779,10 +606,29 @@
             font-size: 0.75rem; padding: 8px 12px;
             border-radius: 12px; margin-bottom: 12px; line-height: 1.4;
         }
-        [data-theme="dark"] .unit-hidden-notice {
-            background: #422006; border-color: #92400e; color: #fbbf24;
-        }
+        [data-theme="dark"] .unit-hidden-notice { background: #422006; border-color: #92400e; color: #fbbf24; }
         .unit-hidden-notice.show { display: block; }
+
+        /* PRICE HINT */
+        .price-hint {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .price-hint strong { color: var(--primary); }
+
+        /* CART TOTAL */
+        .cart-total-box {
+            background: linear-gradient(135deg, var(--success), #219a52);
+            color: white; padding: 14px;
+            border-radius: var(--border-radius-md);
+            text-align: center; margin-bottom: 12px;
+        }
+        .cart-total-box .lbl { font-size: 0.7rem; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.5px; }
+        .cart-total-box .amt { font-size: 1.5rem; font-weight: 800; margin-top: 4px; }
+        .cart-total-box .cnt { font-size: 0.75rem; opacity: 0.9; margin-top: 4px; }
 
         @media (max-width: 380px) {
             .hero-stat .number { font-size: 0.95rem; }
@@ -797,16 +643,13 @@
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════════════════════════
-     ONBOARDING SCREEN — First Time Setup
-     ══════════════════════════════════════════════════════════════ -->
+<!-- ONBOARDING -->
 <div id="onboardingScreen" class="hidden">
     <div class="onboarding-card">
         <div class="icon-top">🛒</div>
         <h2>Karibu Duka Lite</h2>
         <p class="subtitle">Weka taarifa za biashara yako kuanza</p>
 
-        <!-- STEP 1: Business Info -->
         <div id="step1" class="onboarding-step active">
             <div class="onboarding-field">
                 <label for="obBizName">🏪 Jina la Biashara</label>
@@ -823,7 +666,6 @@
             <div class="onboarding-error" id="obError1"></div>
         </div>
 
-        <!-- STEP 2: PIN Setup -->
         <div id="step2" class="onboarding-step">
             <div class="onboarding-field">
                 <label>🔒 Weka PIN (tarakimu 4)</label>
@@ -852,9 +694,7 @@
     </div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════
-     LOGIN SCREEN — PIN
-     ══════════════════════════════════════════════════════════════ -->
+<!-- LOGIN -->
 <div id="loginScreen" class="hidden">
     <div class="login-icon">🛒</div>
     <h2 id="loginBizName">Duka Lite</h2>
@@ -883,9 +723,7 @@
     <div class="pin-setup-hint" id="pinHint"></div>
 </div>
 
-<!-- ══════════════════════════════════════════════════════════════
-     HEADER
-     ══════════════════════════════════════════════════════════════ -->
+<!-- HEADER -->
 <header class="app-header">
     <a href="#" class="logo">
         <div class="logo-icon"><i class="fas fa-shopping-cart"></i></div>
@@ -931,9 +769,7 @@
         </div>
     </div>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         PANEL: MAUZO
-         ══════════════════════════════════════════════════════════════ -->
+    <!-- SALE PANEL -->
     <div id="salePanel" class="panel active">
         <div class="card">
             <div class="card-title">👤 Muuzaji</div>
@@ -977,6 +813,9 @@
                 <button type="button" class="quick-qty-btn" onclick="setQty(5)">5 kg</button>
             </div>
 
+            <!-- PRICE HINT -->
+            <div class="price-hint" id="priceHint" style="margin-bottom:12px"></div>
+
             <div style="margin-bottom:12px">
                 <label class="seller-label" for="extraNote">📝 Maelezo ya Ziada</label>
                 <input type="text" id="extraNote" class="seller-input" placeholder="Mfano: wadaiwa, ameahidi kulipa Ijumaa..." autocomplete="off">
@@ -987,7 +826,22 @@
                 <div class="amount" id="saleTotalAmount">0 TZS</div>
             </div>
 
+            <!-- CART (Next Sale) -->
+            <div id="cartSection" style="display:none; margin-bottom:12px">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px">
+                    <span style="font-weight:700; font-size:0.85rem; color:var(--primary)">🛒 Cart (Mteja Huyu)</span>
+                    <span style="font-size:0.7rem; color:var(--text-muted)" id="cartCount">0 items</span>
+                </div>
+                <div id="cartList"></div>
+                <div class="cart-total-box">
+                    <div class="lbl">JUMLA YA CART</div>
+                    <div class="amt" id="cartTotalAmount">0 TZS</div>
+                    <div class="cnt" id="cartTotalCount">0 items</div>
+                </div>
+            </div>
+
             <div class="action-buttons">
+                <button class="btn-next" onclick="addToCart()">➕ Ongeza Cart</button>
                 <button class="btn-save" onclick="saveSale()">✅ Hifadhi</button>
                 <button class="btn-clear" onclick="clearSaleForm()">🗑️ Angaza</button>
                 <button class="btn-print" onclick="printReceipt()">🖨️ Chapisha</button>
@@ -1018,9 +872,7 @@
         </div>
     </div>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         PANEL: BIDHAA
-         ══════════════════════════════════════════════════════════════ -->
+    <!-- PRODUCTS PANEL -->
     <div id="productsPanel" class="panel">
         <div class="card">
             <div class="card-title">➕ Ongeza Bidhaa Mpya</div>
@@ -1045,9 +897,7 @@
         </div>
     </div>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         PANEL: HISTORIA
-         ══════════════════════════════════════════════════════════════ -->
+    <!-- HISTORY PANEL -->
     <div id="historyPanel" class="panel">
         <div class="card">
             <div class="card-title">📊 Historia ya Mauzo</div>
@@ -1080,9 +930,7 @@
         </div>
     </div>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         PANEL: RIPOTI
-         ══════════════════════════════════════════════════════════════ -->
+    <!-- REPORTS PANEL -->
     <div id="reportsPanel" class="panel">
         <div class="card">
             <div class="card-title">💰 Muhtasari wa Fedha</div>
@@ -1113,9 +961,7 @@
         </div>
     </div>
 
-    <!-- ══════════════════════════════════════════════════════════════
-         PANEL: SETTINGS
-         ══════════════════════════════════════════════════════════════ -->
+    <!-- SETTINGS PANEL -->
     <div id="settingsPanel" class="panel">
         <div class="card">
             <div class="card-title">🏪 Taarifa za Duka</div>
@@ -1130,7 +976,6 @@
             <button onclick="saveShopSettings()" class="btn-save w-100" style="background:var(--teal); padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">💾 Hifadhi</button>
         </div>
 
-        <!-- TARGET -->
         <div class="card">
             <div class="card-title">🎯 Lengo la Mauzo</div>
             <label class="seller-label" for="targetInput">Lengo la Leo (TZS) — weka 0 kuzima</label>
@@ -1140,17 +985,14 @@
             </div>
         </div>
 
-        <!-- DASHBOARD CUSTOMIZATION -->
         <div class="card">
             <div class="card-title">🎛️ Dashboard Customization</div>
-
             <div class="settings-subhead">📏 Sales Unit Visibility</div>
             <div id="unitSwitchesContainer"></div>
             <div class="flex" style="margin-top:10px; gap:8px;">
                 <button onclick="enableAllUnits()" class="btn-save" style="flex:1; padding:10px; border:none; border-radius:12px; font-weight:700; cursor:pointer">✅ Enable All</button>
                 <button onclick="disableAllUnits()" class="btn-clear" style="flex:1; padding:10px; border:none; border-radius:12px; font-weight:700; cursor:pointer; background:var(--danger)">⛔ Disable All</button>
             </div>
-
             <div class="settings-subhead">🧰 Tools</div>
             <div class="switch-row">
                 <div class="switch-info">
@@ -1166,7 +1008,6 @@
                 </div>
                 <button class="toggle" id="toggleChange" onclick="togglePref('showChangeCalculator')"></button>
             </div>
-
             <div class="settings-subhead">📊 Dashboard Sections</div>
             <div class="switch-row">
                 <div class="switch-info">
@@ -1189,21 +1030,18 @@
                 </div>
                 <button class="toggle" id="toggleRecentSales" onclick="togglePref('showRecentSales')"></button>
             </div>
-
             <div class="flex" style="margin-top:14px;">
                 <button onclick="restoreDefaultPrefs()" class="btn-save" style="flex:1; padding:10px; border:none; border-radius:12px; font-weight:700; cursor:pointer; background:var(--warning); color:var(--dark)">🔄 Restore Defaults</button>
             </div>
             <p style="font-size:0.7rem; color:var(--text-muted); margin-top:8px; text-align:center">Mipangilio hii huhifadhiwa kiotomatiki.</p>
         </div>
 
-        <!-- TOOLS ZA BIDHAA -->
         <div class="card">
             <div class="card-title">🔧 Zana za Bidhaa</div>
             <button onclick="forceSeedProducts()" class="btn-save w-100" style="background:var(--info); margin-bottom:8px; padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">🔄 Ingiza Bidhaa Master Mpya</button>
             <button onclick="debugProducts()" class="btn-clear w-100" style="background:var(--purple); padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">🐛 Chunguza Bidhaa (Console)</button>
         </div>
 
-        <!-- MIPANGILIO -->
         <div class="card">
             <div class="card-title">⚙️ Mipangilio na Usimamizi</div>
             <button onclick="backupData()" class="btn-save w-100" style="background:var(--teal); margin-bottom:8px; padding:12px; border:none; border-radius:12px; font-weight:700; cursor:pointer">💾 Hifadhi Backup</button>
@@ -1216,7 +1054,6 @@
             </div>
         </div>
 
-        <!-- CONTACT SUPPORT -->
         <div class="card">
             <div class="card-title">📞 Contact Support</div>
             <div style="background:var(--bg-primary); border-radius:12px; padding:12px 14px; font-size:1rem; font-weight:700; color:var(--primary); text-align:center; letter-spacing:0.5px">📱 +255 610 222 824</div>
@@ -1229,9 +1066,7 @@
 
 </main>
 
-<!-- ══════════════════════════════════════════════════════════════
-     BOTTOM NAVIGATION
-     ══════════════════════════════════════════════════════════════ -->
+<!-- BOTTOM NAV -->
 <nav class="bottom-nav">
     <button class="nav-item active" data-panel="sale" onclick="switchPanel('sale')">
         <span class="nav-icon"><i class="fas fa-cash-register"></i></span>
@@ -1255,11 +1090,7 @@
     </button>
 </nav>
 
-<!-- ══════════════════════════════════════════════════════════════
-     MODALS
-     ══════════════════════════════════════════════════════════════ -->
-
-<!-- CALCULATOR MODAL -->
+<!-- MODALS -->
 <div class="modal-overlay" id="calcModal">
     <div class="modal-box">
         <div class="modal-head">
@@ -1298,7 +1129,6 @@
     </div>
 </div>
 
-<!-- CHANGE CALCULATOR MODAL -->
 <div class="modal-overlay" id="changeModal">
     <div class="modal-box">
         <div class="modal-head">
@@ -1321,7 +1151,6 @@
     </div>
 </div>
 
-<!-- EDIT PRODUCT MODAL -->
 <div class="modal-overlay" id="editProductModal">
     <div class="modal-box">
         <div class="modal-head">
@@ -1368,15 +1197,19 @@
     const DB_VERSION = 2;
     let products = [], sales = [], dailyTarget = 0;
     let currentSelectedProduct = null, currentUnit = 'Idadi', currentPayment = '';
-    let currentLang = 'sw';
     let currentSeller = '';
     let knownSellers = [];
     let currentSaleCategory = '';
     let currentProductListCategory = '';
     const LOW_STOCK_THRESHOLD = 5;
 
+    // CART (Next Sale) — Mteja mmoja, bidhaa nyingi
+    let cart = [];
+    let cartSeller = '';
+    let cartNote = '';
+
     // ══════════════════════════════════════════════════════════════
-    // BUSINESS INFO (Chrome cache — localStorage)
+    // BUSINESS INFO
     // ══════════════════════════════════════════════════════════════
     const BUSINESS_KEY = 'duka-business-info';
 
@@ -1384,28 +1217,32 @@
         try { return JSON.parse(localStorage.getItem(BUSINESS_KEY) || 'null'); }
         catch (e) { return null; }
     }
-
     function saveBusinessInfo(info) {
         try { localStorage.setItem(BUSINESS_KEY, JSON.stringify(info)); } catch (e) {}
     }
-
     function hasBusinessInfo() {
         const info = getBusinessInfo();
         return info && info.name && info.phone;
     }
-
     function loadBusinessInfoToUI() {
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadBusinessInfoToUI);
+            return;
+        }
         const info = getBusinessInfo();
         if (info) {
             const nameEl = document.getElementById('bizNameDisplay');
-            const phoneEl = document.getElementById('bizPhoneDisplay');
             if (nameEl) nameEl.textContent = info.name;
+            const phoneEl = document.getElementById('bizPhoneDisplay');
             if (phoneEl) phoneEl.textContent = info.phone;
             const loginName = document.getElementById('loginBizName');
             if (loginName) loginName.textContent = info.name;
         }
     }
 
+    // ══════════════════════════════════════════════════════════════
+    // ALL UNITS
+    // ══════════════════════════════════════════════════════════════
     const ALL_UNITS = [
         { key: 'Idadi',  label: 'Idadi',      icon: '📦', desc: 'Bidhaa kwa idadi' },
         { key: 'Uzito',  label: 'Uzito (kg)', icon: '⚖️', desc: 'Mchele, sukari, unga' },
@@ -1462,7 +1299,6 @@
         saveDashboardPrefs(); applyDashboardPrefs();
         showToast('Mipangilio imerejeshwa 🔄', 'success');
     }
-
     function applyDashboardPrefs() {
         renderUnitButtons();
         renderToolsRow();
@@ -1470,7 +1306,6 @@
         updateSectionVisibility();
         updateUnitHiddenNotice();
     }
-
     function updateSectionVisibility() {
         const lowStock = document.getElementById('lowStockSection');
         if (lowStock) lowStock.style.display = dashboardPrefs.showLowStock ? 'block' : 'none';
@@ -1479,7 +1314,6 @@
         const recentSales = document.getElementById('recentSalesSection');
         if (recentSales) recentSales.style.display = dashboardPrefs.showRecentSales ? 'block' : 'none';
     }
-
     function updateSwitchesUI() {
         const unitContainer = document.getElementById('unitSwitchesContainer');
         if (unitContainer) {
@@ -1504,7 +1338,6 @@
         const trs = document.getElementById('toggleRecentSales');
         if (trs) trs.className = 'toggle' + (dashboardPrefs.showRecentSales ? ' on' : '');
     }
-
     function renderToolsRow() {
         const container = document.getElementById('toolsRow');
         if (!container) return;
@@ -1514,7 +1347,6 @@
         container.innerHTML = buttons.join('');
         container.style.display = buttons.length ? 'flex' : 'none';
     }
-
     function updateUnitHiddenNotice() {
         const notice = document.getElementById('unitHiddenNotice');
         if (!notice) return;
@@ -1526,7 +1358,7 @@
     }
 
     // ══════════════════════════════════════════════════════════════
-    // ONBOARDING (First Time Setup)
+    // ONBOARDING
     // ══════════════════════════════════════════════════════════════
     function goToStep2() {
         const bizName = document.getElementById('obBizName').value.trim();
@@ -1548,7 +1380,6 @@
         document.getElementById('step1').classList.remove('active');
         document.getElementById('step2').classList.add('active');
     }
-
     function obPinNext(index) {
         const el = document.getElementById('obPin' + index);
         if (el.value.length > 0) {
@@ -1579,7 +1410,6 @@
             document.getElementById('obPinConfirm' + (index - 1)).focus();
         }
     }
-
     function finishOnboarding() {
         const err = document.getElementById('obError2');
         const pin = [0,1,2,3].map(i => document.getElementById('obPin' + i).value).join('');
@@ -1598,8 +1428,8 @@
         localStorage.setItem(PIN_KEY, pin);
         showToast('✅ Karibu! Biashara yako ipo tayari.', 'success');
         document.getElementById('onboardingScreen').classList.add('hidden');
-        loadBusinessInfoToUI();
         closeLoginScreen();
+        loadBusinessInfoToUI();
     }
 
     // ══════════════════════════════════════════════════════════════
@@ -1615,17 +1445,14 @@
     function hasPin() { return localStorage.getItem(PIN_KEY) !== null; }
 
     function initApp() {
-        // Check onboarding first
         if (!hasBusinessInfo()) {
             document.getElementById('onboardingScreen').classList.remove('hidden');
             document.getElementById('loginScreen').classList.add('hidden');
             return;
         }
-        // Business info exists — show login (PIN)
         document.getElementById('onboardingScreen').classList.add('hidden');
         initLoginScreen();
     }
-
     function initLoginScreen() {
         pinInput = '';
         updatePinDots();
@@ -1706,7 +1533,6 @@
         document.getElementById('pinHint').textContent = 'PIN mpya itatumika kuingia.';
         document.getElementById('pinError').textContent = '';
     }
-
     function resetBusinessInfo() {
         if (!confirm('Reset taarifa za biashara? Utarudi kwenye onboarding.')) return;
         localStorage.removeItem(BUSINESS_KEY);
@@ -1753,7 +1579,6 @@
         toast.style.display = 'block';
         setTimeout(() => { toast.style.display = 'none'; }, 2500);
     }
-
     function escapeHtml(str) {
         if (str === null || str === undefined) return '';
         return String(str).replace(/[&<>"]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
@@ -1770,10 +1595,32 @@
         val = Math.round(val * 100) / 100;
         el.value = val;
         calculateTotal();
+        updatePriceHint();
     }
     function setQty(value) {
         document.getElementById('saleQuantity').value = value;
         calculateTotal();
+        updatePriceHint();
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // PRICE HINT (Error 14) — Onyesha bei ya Nusu na Robo
+    // ══════════════════════════════════════════════════════════════
+    function updatePriceHint() {
+        const hint = document.getElementById('priceHint');
+        if (!hint) return;
+        const qty = parseFloat(document.getElementById('saleQuantity').value) || 0;
+        const price = parseFloat(document.getElementById('salePrice').value) || 0;
+        if (!price || price <= 0) { hint.innerHTML = ''; return; }
+        if (qty === 0.5) {
+            hint.innerHTML = `💡 Nusu (½) = <strong>TZS ${Math.round(price * 0.5).toLocaleString()}</strong> (auto)`;
+        } else if (qty === 0.25) {
+            hint.innerHTML = `💡 Robo (¼) = <strong>TZS ${Math.round(price * 0.25).toLocaleString()}</strong> (auto)`;
+        } else if (qty === 1) {
+            hint.innerHTML = `💡 1 kg = <strong>TZS ${price.toLocaleString()}</strong>`;
+        } else {
+            hint.innerHTML = '';
+        }
     }
 
     // ══════════════════════════════════════════════════════════════
@@ -1933,21 +1780,19 @@
         });
         return changed;
     }
-
     function cleanupVariantProducts() {
         const before = products.length;
         products = products.filter(p => {
             const v = (p.variant || '').toLowerCase().trim();
             const n = (p.name || '').toLowerCase();
-            const isRobo = v === 'robo' || n.includes(' – robo') || n.includes('-robo');
-            const isNusu = v === 'nusu' || v === 'nusu lita' || n.includes(' – nusu') || n.includes('-nusu');
+            const isRobo = v === 'robo' || n.endsWith(' – robo') || n.endsWith('-robo');
+            const isNusu = v === 'nusu' || v === 'nusu lita' || n.endsWith(' – nusu') || n.endsWith('-nusu');
             return !isRobo && !isNusu;
         });
         const removed = before - products.length;
         if (removed > 0) console.log(`[cleanup] Removed ${removed} variant products (Robo/Nusu)`);
         return removed;
     }
-
     function seedMasterProductsIfNeeded() {
         const defaults = buildDefaultProducts();
         const existingNames = new Set(products.map(p => (p.name || '').toLowerCase().trim()));
@@ -2027,6 +1872,7 @@
         renderRecentSales();
         refreshLowStock();
         refreshSellerToday();
+        renderCart();
     }
 
     function updateDashboard() {
@@ -2098,7 +1944,7 @@
                     <div class="meta">${s.qty} ${s.unit || ''} · ${s.seller || '—'}</div>
                 </div>
                 <div class="amount">${s.total.toLocaleString()}</div>
-                <button class="share-btn" onclick="shareReceipt(${s.id})" title="Share">📤</button>
+                <button class="share-btn" onclick="shareReceipt(${s.id || 'null'})" title="Share">📤</button>
             </div>
         `).join('');
     }
@@ -2269,6 +2115,7 @@
         updateUnitHiddenNotice();
         document.getElementById('suggestions').style.display = 'none';
         calculateTotal();
+        updatePriceHint();
         showToast(`${p.name} imechaguliwa`, 'success');
     }
 
@@ -2287,6 +2134,7 @@
         updateUnitButtonsActive();
         updateUnitHiddenNotice();
         calculateTotal();
+        updatePriceHint();
     }
 
     function updateUnitButtonsActive() {
@@ -2305,7 +2153,87 @@
     }
 
     // ══════════════════════════════════════════════════════════════
-    // SAVE SALE
+    // CART — Next Sale (Error 15)
+    // ══════════════════════════════════════════════════════════════
+    function addToCart() {
+        const productName = document.getElementById('productSearch').value.trim();
+        const qty = parseFloat(document.getElementById('saleQuantity').value);
+        const price = parseFloat(document.getElementById('salePrice').value);
+        if (!productName || !qty || qty <= 0 || !price || price <= 0) {
+            showToast('Jaza bidhaa, kiasi na bei kwanza', 'error');
+            return;
+        }
+        const seller = document.getElementById('sellerName').value.trim();
+        if (!seller) {
+            showToast('Weka jina la muuzaji kwanza', 'error');
+            document.getElementById('sellerName').focus();
+            return;
+        }
+        const note = document.getElementById('extraNote').value.trim();
+        // Resolve product
+        let product = null;
+        if (currentSelectedProduct && currentSelectedProduct.name === productName) product = currentSelectedProduct;
+        else {
+            product = products.find(p => p.name.toLowerCase() === productName.toLowerCase()) || null;
+            if (!product) product = products.find(p => (p.baseName || '').toLowerCase() === productName.toLowerCase()) || null;
+            if (!product) product = products.find(p => productMatches(p, productName)) || null;
+        }
+        const total = qty * price;
+        cart.push({
+            productName, qty, unit: currentUnit || 'Idadi', price, total,
+            productId: product ? product.id : null,
+            cost: product ? (product.cost || 0) * qty : 0
+        });
+        // Save seller & note for cart
+        cartSeller = seller;
+        cartNote = note;
+        // Clear form (but keep seller name)
+        document.getElementById('productSearch').value = '';
+        document.getElementById('saleQuantity').value = '1';
+        document.getElementById('salePrice').value = '0';
+        currentSelectedProduct = null;
+        const badge = document.getElementById('selectedProductBadge');
+        badge.innerHTML = 'Hakuna bidhaa iliyochaguliwa';
+        badge.style.background = 'var(--warning)';
+        calculateTotal();
+        updatePriceHint();
+        renderCart();
+        showToast(`✅ ${productName} imeongezwa kwenye cart`, 'success');
+    }
+
+    function renderCart() {
+        const section = document.getElementById('cartSection');
+        const list = document.getElementById('cartList');
+        const count = document.getElementById('cartCount');
+        const totalEl = document.getElementById('cartTotalAmount');
+        const countEl = document.getElementById('cartTotalCount');
+        if (!section || !list) return;
+        if (cart.length === 0) { section.style.display = 'none'; return; }
+        section.style.display = 'block';
+        const total = cart.reduce((s, item) => s + item.total, 0);
+        count.textContent = `${cart.length} item${cart.length > 1 ? 's' : ''}`;
+        totalEl.textContent = total.toLocaleString() + ' TZS';
+        countEl.textContent = `${cart.length} item${cart.length > 1 ? 's' : ''}`;
+        list.innerHTML = cart.map((item, idx) => `
+            <div class="cart-item">
+                <div class="cart-info">
+                    <div class="cart-name">${escapeHtml(item.productName)}</div>
+                    <div class="cart-meta">${item.qty} ${item.unit} × TZS ${item.price.toLocaleString()}</div>
+                </div>
+                <div class="cart-price">${item.total.toLocaleString()}</div>
+                <button class="cart-remove" onclick="removeFromCart(${idx})">✕</button>
+            </div>
+        `).join('');
+    }
+
+    function removeFromCart(index) {
+        cart.splice(index, 1);
+        renderCart();
+        showToast('Imeondolewa kwenye cart', 'info');
+    }
+
+    // ══════════════════════════════════════════════════════════════
+    // SAVE SALE — Inahifadhi cart (kama ipo) AU product moja
     // ══════════════════════════════════════════════════════════════
     async function saveSale() {
         const sellerInput = document.getElementById('sellerName');
@@ -2315,6 +2243,14 @@
             showToast('Tafadhali weka jina la muuzaji', 'error');
             return;
         }
+
+        // Kama cart ina bidhaa — hifadhi cart
+        if (cart.length > 0) {
+            await saveCartAsSale(seller);
+            return;
+        }
+
+        // Kama cart ni tupu — hifadhi product moja
         const productName = document.getElementById('productSearch').value.trim();
         const qty = parseFloat(document.getElementById('saleQuantity').value);
         const price = parseFloat(document.getElementById('salePrice').value);
@@ -2327,22 +2263,26 @@
         const saleUnit = currentUnit || 'Idadi';
         let product = null;
         if (currentSelectedProduct && currentSelectedProduct.name === productName) product = currentSelectedProduct;
-        else product = products.find(p => p.name.toLowerCase() === productName.toLowerCase()) || null;
-        const productCost = product ? (product.cost || 0) : 0;
+        else {
+            product = products.find(p => p.name.toLowerCase() === productName.toLowerCase()) || null;
+            if (!product) product = products.find(p => (p.baseName || '').toLowerCase() === productName.toLowerCase()) || null;
+            if (!product) product = products.find(p => productMatches(p, productName)) || null;
+        }
+        const productCost = product && typeof product.cost === 'number' && !isNaN(product.cost) ? product.cost : 0;
         if (product && (product.price || 0) > 0 && (product.stock || 0) > 0 && (product.stock || 0) < qty) {
             showToast(`Mkia haitoshi! Ipo: ${product.stock || 0}`, 'error');
             return;
         }
         const total = qty * price;
         const today = new Date().toISOString().slice(0, 10);
-        const saleId = Date.now();
+        const saleId = Date.now() + Math.floor(Math.random() * 1000);
         const saleRecord = {
             id: saleId, seller, productName, qty, unit: saleUnit, price, total,
             cost: productCost * qty, payment: noteVal || '—', date: today,
             time: new Date().toLocaleTimeString()
         };
         let productForTx = null;
-        if (product && (product.stock || 0) > 0) {
+        if (product && (product.stock || 0) > 0 && (product.stock || 0) >= qty) {
             productForTx = Object.assign({}, product, { stock: (product.stock || 0) - qty });
         }
         try {
@@ -2367,6 +2307,73 @@
         showToast(`✅ Mauzo ya ${productName} yamehifadhiwa!`, 'success');
     }
 
+    // ══════════════════════════════════════════════════════════════
+    // SAVE CART AS ONE SALE (Error 15)
+    // ══════════════════════════════════════════════════════════════
+    async function saveCartAsSale(seller) {
+        const today = new Date().toISOString().slice(0, 10);
+        const saleId = Date.now() + Math.floor(Math.random() * 1000);
+        const cartTotal = cart.reduce((s, i) => s + i.total, 0);
+        const cartCost = cart.reduce((s, i) => s + (i.cost || 0), 0);
+        // Build sale record with items array
+        const saleRecord = {
+            id: saleId,
+            seller: seller,
+            productName: cart.map(i => i.productName).join(', '),
+            qty: cart.reduce((s, i) => s + i.qty, 0),
+            unit: 'Multiple',
+            price: cartTotal,
+            total: cartTotal,
+            cost: cartCost,
+            payment: cartNote || '—',
+            date: today,
+            time: new Date().toLocaleTimeString(),
+            items: cart.map(i => ({
+                productName: i.productName,
+                qty: i.qty,
+                unit: i.unit,
+                price: i.price,
+                total: i.total,
+                cost: i.cost
+            }))
+        };
+        // Update stock for each product
+        const productsToUpdate = [];
+        cart.forEach(item => {
+            if (item.productId) {
+                const prod = products.find(p => p.id === item.productId);
+                if (prod && (prod.stock || 0) >= item.qty) {
+                    const updated = Object.assign({}, prod, { stock: (prod.stock || 0) - item.qty });
+                    productsToUpdate.push(updated);
+                }
+            }
+        });
+        try {
+            const tx = db.transaction(['products', 'sales'], 'readwrite');
+            productsToUpdate.forEach(p => tx.objectStore('products').put(p));
+            tx.objectStore('sales').put(saleRecord);
+            await transactionPromise(tx);
+        } catch (e) {
+            showToast('Hitilafu: cart haikuhifadhiwa', 'error');
+            return;
+        }
+        // Update memory
+        productsToUpdate.forEach(p => {
+            const idx = products.findIndex(x => x.id === p.id);
+            if (idx >= 0) products[idx].stock = p.stock;
+        });
+        sales.push(saleRecord);
+        cart = [];
+        cartSeller = '';
+        cartNote = '';
+        renderCart();
+        clearSaleForm();
+        refreshKnownSellers();
+        refreshAllUI();
+        renderSalesHistory();
+        showToast(`✅ Cart (${saleRecord.items.length} items) imehifadhiwa!`, 'success');
+    }
+
     function clearSaleForm() {
         document.getElementById('productSearch').value = '';
         document.getElementById('saleQuantity').value = '1';
@@ -2378,14 +2385,16 @@
         const badge = document.getElementById('selectedProductBadge');
         badge.innerHTML = 'Hakuna bidhaa iliyochaguliwa';
         badge.style.background = 'var(--warning)';
+        updateUnitHiddenNotice();
         calculateTotal();
+        updatePriceHint();
     }
 
     // ══════════════════════════════════════════════════════════════
     // SHARE RECEIPT
     // ══════════════════════════════════════════════════════════════
     async function shareReceipt(saleId) {
-        const sale = saleId ? sales.find(s => s.id === saleId) : null;
+        const sale = saleId && saleId !== 'null' ? sales.find(s => s.id === saleId) : null;
         const bizInfo = getBusinessInfo();
         const bizName = bizInfo ? bizInfo.name : 'Duka Lite';
         let receiptText;
@@ -2395,10 +2404,21 @@
                 `👤 Muuzaji: ${sale.seller || '—'}\n` +
                 `📝 Maelezo: ${sale.payment || '—'}\n\n` +
                 `🛒 *BIDHAA:*\n` +
-                `• ${sale.productName}\n` +
-                `• ${sale.qty} ${sale.unit || ''} × TZS ${sale.price.toLocaleString()}\n\n` +
-                `━━━━━━━━━━━━━━━━\n` +
+                (sale.items ? sale.items.map(i => `• ${i.productName}: ${i.qty} ${i.unit} × TZS ${i.price.toLocaleString()} = TZS ${i.total.toLocaleString()}`).join('\n') : `• ${sale.productName}\n• ${sale.qty} ${sale.unit || ''} × TZS ${sale.price.toLocaleString()}`) +
+                `\n\n━━━━━━━━━━━━━━━━\n` +
                 `💰 *JUMLA: TZS ${sale.total.toLocaleString()}* \n` +
+                `━━━━━━━━━━━━━━━━\n\n` +
+                `Asante kwa kununua! 🙏`;
+        } else if (cart.length > 0) {
+            // Share cart
+            const total = cart.reduce((s, i) => s + i.total, 0);
+            receiptText = `🧾 *STAKABADHI — ${bizName.toUpperCase()}* 🧾\n\n` +
+                `👤 Muuzaji: ${cartSeller || '—'}\n` +
+                `📝 Maelezo: ${cartNote || '—'}\n\n` +
+                `🛒 *BIDHAA:*\n` +
+                cart.map(i => `• ${i.productName}: ${i.qty} ${i.unit} × TZS ${i.price.toLocaleString()} = TZS ${i.total.toLocaleString()}`).join('\n') +
+                `\n\n━━━━━━━━━━━━━━━━\n` +
+                `💰 *JUMLA: TZS ${total.toLocaleString()}* \n` +
                 `━━━━━━━━━━━━━━━━\n\n` +
                 `Asante kwa kununua! 🙏`;
         } else {
@@ -2438,25 +2458,33 @@
     // PRINT RECEIPT
     // ══════════════════════════════════════════════════════════════
     function printReceipt() {
-        const productName = document.getElementById('productSearch').value.trim();
-        const qty = document.getElementById('saleQuantity').value;
-        const priceVal = parseFloat(document.getElementById('salePrice').value) || 0;
-        const total = qty * priceVal;
-        const seller = document.getElementById('sellerName').value.trim() || '—';
-        const noteEl = document.getElementById('extraNote');
-        const noteVal = noteEl ? noteEl.value.trim() : '—';
-        if (!productName) { showToast('Hakuna bidhaa ya kuchapisha', 'error'); return; }
         const bizInfo = getBusinessInfo();
         const shopNameVal = (bizInfo && bizInfo.name) || localStorage.getItem('shopName') || 'DUKA LITE GENIUS';
         const shopPhoneVal = (bizInfo && bizInfo.phone) || localStorage.getItem('shopPhone') || '';
         const shopAddr = localStorage.getItem('shopAddress') || 'Tanzania';
         const shopTINVal = localStorage.getItem('shopTIN') || '';
         const vatOn = localStorage.getItem('vatEnabled') === 'true';
+        const receiptNo = 'REC-' + Date.now().toString().slice(-6);
+        let itemsHtml = '';
+        let total = 0;
+        if (cart.length > 0) {
+            itemsHtml = cart.map(i => `<div class="row"><span>${i.productName} (${i.unit})</span><span>${i.qty} × ${i.price.toLocaleString()} = ${i.total.toLocaleString()}</span></div>`).join('');
+            total = cart.reduce((s, i) => s + i.total, 0);
+        } else {
+            const productName = document.getElementById('productSearch').value.trim();
+            const qty = document.getElementById('saleQuantity').value;
+            const priceVal = parseFloat(document.getElementById('salePrice').value) || 0;
+            if (!productName) { showToast('Hakuna bidhaa ya kuchapisha', 'error'); return; }
+            total = qty * priceVal;
+            itemsHtml = `<div class="row"><span>${productName} (${currentUnit})</span><span>${qty} × ${priceVal.toLocaleString()} = ${total.toLocaleString()}</span></div>`;
+        }
         const vatAmt = vatOn ? Math.round(total * 18 / 118) : 0;
         const subtotal = vatOn ? total - vatAmt : total;
-        const receiptNo = 'REC-' + Date.now().toString().slice(-6);
+        const seller = document.getElementById('sellerName').value.trim() || '—';
+        const noteEl = document.getElementById('extraNote');
+        const noteVal = noteEl ? noteEl.value.trim() : '—';
         const w = window.open('', '_blank', 'width=400,height=600');
-        w.document.write(`<html><head><title>Stakabadhi</title><style>body{font-family:monospace;text-align:center;padding:20px;font-size:13px}hr{border:1px dashed #ccc}.row{display:flex;justify-content:space-between}</style></head><body><h2>${shopNameVal}</h2><p>${shopAddr}</p>${shopPhoneVal ? '<p>Simu: ' + shopPhoneVal + '</p>' : ''}${shopTINVal ? '<p>TIN: ' + shopTINVal + '</p>' : ''}<hr><p><strong>STAKABADHI #${receiptNo}</strong></p><p>Tarehe: ${new Date().toLocaleString('sw-TZ')}</p><p>Muuzaji: ${seller}</p>${noteVal && noteVal !== '—' ? '<p>Maelezo: ' + noteVal + '</p>' : ''}<hr><div class="row"><span>${productName} (${currentUnit})</span><span></span></div><div class="row"><span>${qty} x ${priceVal.toLocaleString()} TZS</span><span>${total.toLocaleString()} TZS</span></div><hr>${vatOn ? '<div class="row"><span>Subtotal</span><span>' + subtotal.toLocaleString() + ' TZS</span></div><div class="row"><span>VAT 18% (TRA)</span><span>' + vatAmt.toLocaleString() + ' TZS</span></div><hr>' : ''}<div class="row"><strong><span>JUMLA</span><span>${total.toLocaleString()} TZS</span></strong></div><hr><p>Asante kwa kununua!</p></body></html>`);
+        w.document.write(`<html><head><title>Stakabadhi</title><style>body{font-family:monospace;text-align:center;padding:20px;font-size:13px}hr{border:1px dashed #ccc}.row{display:flex;justify-content:space-between}</style></head><body><h2>${shopNameVal}</h2><p>${shopAddr}</p>${shopPhoneVal ? '<p>Simu: ' + shopPhoneVal + '</p>' : ''}${shopTINVal ? '<p>TIN: ' + shopTINVal + '</p>' : ''}<hr><p><strong>STAKABADHI #${receiptNo}</strong></p><p>Tarehe: ${new Date().toLocaleString('sw-TZ')}</p><p>Muuzaji: ${seller}</p>${noteVal && noteVal !== '—' ? '<p>Maelezo: ' + noteVal + '</p>' : ''}<hr>${itemsHtml}<hr>${vatOn ? '<div class="row"><span>Subtotal</span><span>' + subtotal.toLocaleString() + ' TZS</span></div><div class="row"><span>VAT 18% (TRA)</span><span>' + vatAmt.toLocaleString() + ' TZS</span></div><hr>' : ''}<div class="row"><strong><span>JUMLA</span><span>${total.toLocaleString()} TZS</span></strong></div><hr><p>Asante kwa kununua!</p></body></html>`);
         w.print();
     }
 
@@ -2464,14 +2492,14 @@
     // PRODUCTS
     // ══════════════════════════════════════════════════════════════
     async function addProduct() {
-        const name = document.getElementById('newProductName').value.trim();
+        const name = document.getElementById('newProductName').value.trim().replace(/\s+/g, ' ');
         const price = parseFloat(document.getElementById('newProductPrice').value) || 0;
         const cost = parseFloat(document.getElementById('newProductCost').value) || 0;
         const stock = parseFloat(document.getElementById('newProductStock').value) || 0;
         const unit = document.getElementById('newProductUnit').value;
         const category = (document.getElementById('newProductCategory') || {}).value || '';
         if (!name) { showToast('Jaza jina la bidhaa', 'error'); return; }
-        const existing = products.find(p => p.name.toLowerCase() === name.toLowerCase());
+        const existing = products.find(p => (p.name || '').toLowerCase().replace(/\s+/g, ' ') === name.toLowerCase());
         if (existing) {
             if (confirm('Bidhaa ipo. Unataka kuibadilisha?')) {
                 existing.price = price; existing.cost = cost; existing.stock = stock; existing.unit = unit;
@@ -2546,7 +2574,7 @@
         const id = document.getElementById('editProductId').value;
         const p = products.find(x => x.id === id);
         if (!p) { closeEditProduct(); return; }
-        const newName = document.getElementById('editProductName').value.trim();
+        const newName = document.getElementById('editProductName').value.trim().replace(/\s+/g, ' ');
         if (!newName) { showToast('Jina haliwezi kuwa tupu', 'error'); return; }
         const updated = Object.assign({}, p, {
             name: newName, baseName: newName,
@@ -2570,20 +2598,20 @@
     // ══════════════════════════════════════════════════════════════
     // HISTORY
     // ══════════════════════════════════════════════════════════════
-    function renderSalesHistory(filterDate = null) {
+    function renderSalesHistory(filterDate = null, filterSeller = null) {
         const tbody = document.getElementById('salesHistoryBody');
         if (!tbody) return;
         tbody.innerHTML = '';
-        const filterSellerVal = (document.getElementById('filterSeller') || {}).value || '';
         let filtered = [...sales];
         if (filterDate) filtered = filtered.filter(s => s.date === filterDate);
-        if (filterSellerVal) filtered = filtered.filter(s => (s.seller || '') === filterSellerVal);
+        if (filterSeller) filtered = filtered.filter(s => (s.seller || '') === filterSeller);
         filtered.reverse().slice(0, 100).forEach(s => {
             const sellerDisplay = (s.seller && s.seller.trim()) ? escapeHtml(s.seller) : '—';
+            const productDisplay = s.items ? `📦 ${s.items.length} items` : escapeHtml(s.productName);
             tbody.innerHTML += `<tr>
                 <td>${s.date}</td>
                 <td><strong>${sellerDisplay}</strong></td>
-                <td>${escapeHtml(s.productName)}</td>
+                <td>${productDisplay}</td>
                 <td>${s.qty} ${s.unit || ''}</td>
                 <td>${s.total.toLocaleString()}</td>
                 <td>${escapeHtml(s.payment || '—')}</td>
@@ -2593,7 +2621,8 @@
     }
     function filterSalesHistory() {
         const dateVal = document.getElementById('filterDate').value;
-        renderSalesHistory(dateVal);
+        const sellerVal = document.getElementById('filterSeller').value;
+        renderSalesHistory(dateVal || null, sellerVal || null);
     }
     function clearHistoryFilter() {
         document.getElementById('filterDate').value = '';
@@ -2635,9 +2664,10 @@
             y += 8;
             if (y > 270) { doc.addPage(); y = 20; }
             const seller = (s.seller && s.seller.trim()) ? s.seller.substring(0, 12) : '—';
+            const prod = s.items ? `${s.items.length} items` : s.productName.substring(0, 15);
             doc.text(s.date, 14, y);
             doc.text(seller, 40, y);
-            doc.text(s.productName.substring(0, 15), 75, y);
+            doc.text(prod, 75, y);
             doc.text(`${s.qty}`, 115, y);
             doc.text(`${s.total.toLocaleString()}`, 140, y);
             totalAll += s.total;
@@ -2714,7 +2744,9 @@
         if (isNaN(val)) { showToast('Namba si sahihi', 'error'); return; }
         if (field === 'qty') document.getElementById('saleQuantity').value = val;
         else if (field === 'price') document.getElementById('salePrice').value = val;
-        calculateTotal(); closeCalculator();
+        calculateTotal();
+        updatePriceHint();
+        closeCalculator();
         showToast('Imehamishiwa ✅', 'success');
     }
 
@@ -2772,7 +2804,8 @@
     }
 
     function backupData() {
-        const data = { products, sales, dailyTarget, business: getBusinessInfo(), shopName: localStorage.getItem('shopName'), shopAddress: localStorage.getItem('shopAddress'), shopTIN: localStorage.getItem('shopTIN'), shopPhone: localStorage.getItem('shopPhone'), vatEnabled: localStorage.getItem('vatEnabled') };
+        const biz = getBusinessInfo() || {};
+        const data = { products, sales, dailyTarget, business: biz, shopName: localStorage.getItem('shopName'), shopAddress: localStorage.getItem('shopAddress'), shopTIN: localStorage.getItem('shopTIN'), shopPhone: localStorage.getItem('shopPhone'), vatEnabled: localStorage.getItem('vatEnabled') };
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -2849,9 +2882,12 @@
         dailyTarget = targetSetting || 0;
 
         const migrated = migrateOldProducts();
-        cleanupVariantProducts();
+        const cleaned = cleanupVariantProducts();
         const added = seedMasterProductsIfNeeded();
-        if (migrated > 0 || added > 0) await saveProductsToDB();
+        if (migrated > 0 || cleaned > 0 || added > 0) {
+            console.log(`[loadDataFromDB] Migrated: ${migrated}, Cleaned: ${cleaned}, Added: ${added}`);
+            await saveProductsToDB();
+        }
 
         refreshKnownSellers();
         refreshAllUI();
@@ -2875,10 +2911,9 @@
     // Event listeners
     document.getElementById('productSearch').addEventListener('input', updateSuggestionsList);
     document.getElementById('productListSearch').addEventListener('input', renderProductList);
-    document.getElementById('saleQuantity').addEventListener('input', calculateTotal);
-    document.getElementById('salePrice').addEventListener('input', calculateTotal);
+    document.getElementById('saleQuantity').addEventListener('input', function() { calculateTotal(); updatePriceHint(); });
+    document.getElementById('salePrice').addEventListener('input', function() { calculateTotal(); updatePriceHint(); });
 
-    // Click outside suggestions
     document.addEventListener('click', function(e) {
         const suggestions = document.getElementById('suggestions');
         const searchInput = document.getElementById('productSearch');
@@ -2887,14 +2922,12 @@
         }
     });
 
-    // Modal backdrop click
     document.querySelectorAll('.modal-overlay').forEach(modal => {
         modal.addEventListener('click', function(e) {
             if (e.target === this) this.classList.remove('show');
         });
     });
 
-    // Init
     document.addEventListener('DOMContentLoaded', async function() {
         const savedTheme = localStorage.getItem('duka-theme');
         if (savedTheme === 'dark') {
@@ -2906,7 +2939,7 @@
         }
 
         await loadDataFromDB();
-        initApp(); // Onboarding → Login → App
+        initApp();
         console.log('🛒 Duka Lite Genius loaded');
     });
 </script>
