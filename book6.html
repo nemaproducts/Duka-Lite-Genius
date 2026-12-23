@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+<meta name="theme-color" content="#1e3a5f" />
+<meta name="description" content="Duka Lite — Kitabu 6: Tathmini ya Mwisho na Vyeti. Mafunzo ya mwingiliano na maswali." />
+<title>Kitabu 6: Tathmini ya Mwisho na Vyeti — Duka Lite</title>
+<link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --primary:#1e3a5f;--primary-dark:#0f2a45;--primary-light:#2c5a8c;
+  --secondary:#e67e22;--success:#27ae60;--danger:#e74c3c;
+  --warning:#f39c12;--info:#3498db;--purple:#8e44ad;--teal:#1abc9c;--gold:#f1c40f;
+  --bg-primary:#f5f7fa;--bg-secondary:#ffffff;
+  --text-primary:#2c3e50;--text-secondary:#5d6d7e;--text-muted:#7f8c8d;
+  --border-color:#e0e0e0;
+  --border-radius-sm:8px;--border-radius-md:12px;--border-radius-lg:16px;--border-radius-full:9999px;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,.1);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);
+  --shadow-xl:0 20px 25px -5px rgba(0,0,0,.1);
+  --font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+  --header-height:64px;
+}
+[data-theme="dark"]{
+  --bg-primary:#0f172a;--bg-secondary:#1e293b;
+  --text-primary:#f1f5f9;--text-secondary:#cbd5e1;--text-muted:#94a3b8;
+  --border-color:#334155;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--font-family);background:var(--bg-primary);color:var(--text-primary);
+  line-height:1.7;overflow-x:hidden;padding-bottom:40px;
+  transition:background .25s ease,color .25s ease;
+}
+.container{max-width:800px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+.app-header{
+  position:sticky;top:0;z-index:100;background:var(--bg-secondary);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);
+  padding:0 16px;height:var(--header-height);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.app-header .back-link{
+  display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;
+  color:var(--primary);padding:8px 12px;border-radius:var(--border-radius-full);
+  transition:background .15s;white-space:nowrap;
+}
+[data-theme="dark"] .app-header .back-link{color:var(--gold)}
+.app-header .back-link:hover{background:var(--bg-primary)}
+.app-header .back-link i{font-size:.8rem}
+.app-header .book-title-mini{
+  font-size:.85rem;font-weight:700;color:var(--text-primary);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center;
+}
+.app-header .header-actions{display:flex;align-items:center;gap:8px}
+.header-btn{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--border-color);
+  background:var(--bg-secondary);color:var(--text-primary);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s;font-size:1rem;
+}
+.header-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+#langBtn{font-size:.72rem;font-weight:800;letter-spacing:.5px}
+
+/* COVER */
+.book-cover{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;padding:48px 24px 40px;text-align:center;
+  position:relative;overflow:hidden;border-radius:0 0 32px 32px;margin-bottom:24px;
+}
+.book-cover::before{
+  content:'';position:absolute;top:-50%;right:-30%;width:300px;height:300px;
+  background:rgba(255,255,255,.08);border-radius:50%;
+}
+.book-cover::after{
+  content:'';position:absolute;bottom:-30%;left:-20%;width:200px;height:200px;
+  background:rgba(255,255,255,.05);border-radius:50%;
+}
+.book-cover .cover-icon{font-size:4.5rem;margin-bottom:14px;position:relative;z-index:2}
+.book-cover .book-number{
+  display:inline-block;background:rgba(255,255,255,.2);padding:6px 20px;
+  border-radius:9999px;font-size:.8rem;font-weight:700;letter-spacing:2px;
+  margin-bottom:12px;position:relative;z-index:2;
+}
+.book-cover h1{font-size:2.2rem;font-weight:800;margin-bottom:10px;position:relative;z-index:2;line-height:1.2}
+.book-cover .book-subtitle{font-size:.95rem;opacity:.9;margin-bottom:20px;position:relative;z-index:2}
+.book-cover .book-meta{
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+  position:relative;z-index:2;margin-top:20px;
+}
+.book-cover .book-meta .meta-item{
+  background:rgba(255,255,255,.15);padding:8px 16px;border-radius:12px;
+  font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px;
+}
+
+/* BOOK PURPOSE */
+.book-purpose{
+  background:var(--bg-secondary);border-radius:var(--border-radius-lg);
+  padding:20px;margin-bottom:24px;border-left:6px solid var(--gold);
+  box-shadow:var(--shadow-md);
+}
+.book-purpose h3{
+  font-size:.95rem;font-weight:800;color:var(--primary);margin-bottom:8px;
+  display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.5px;
+}
+[data-theme="dark"] .book-purpose h3{color:var(--gold)}
+.book-purpose p{font-size:.95rem;color:var(--text-secondary);line-height:1.7}
+
+/* CHAPTER */
+.chapter{
+  background:var(--bg-secondary);border-radius:var(--border-radius-lg);
+  margin-bottom:24px;overflow:hidden;box-shadow:var(--shadow-md);
+  border:1px solid var(--border-color);
+}
+.chapter-header{
+  background:linear-gradient(135deg,var(--primary-light),var(--primary));
+  color:#fff;padding:20px;position:relative;overflow:hidden;
+}
+.chapter-header::before{
+  content:'';position:absolute;top:-50%;right:-20%;width:150px;height:150px;
+  background:rgba(255,255,255,.1);border-radius:50%;
+}
+.chapter-header .chapter-number{
+  display:inline-block;background:rgba(255,255,255,.25);padding:4px 14px;
+  border-radius:9999px;font-size:.72rem;font-weight:700;letter-spacing:1.5px;
+  margin-bottom:8px;position:relative;z-index:2;
+}
+.chapter-header h2{font-size:1.35rem;font-weight:800;position:relative;z-index:2;line-height:1.3}
+.chapter-body{padding:20px}
+
+/* SECTIONS */
+.section-block{margin-bottom:20px}
+.section-block:last-child{margin-bottom:0}
+.section-block h3{
+  font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;padding-bottom:8px;
+  border-bottom:2px solid var(--border-color);
+}
+[data-theme="dark"] .section-block h3{color:var(--gold)}
+.section-block h3 .icon{font-size:1.1rem}
+.section-block p{font-size:.92rem;color:var(--text-secondary);line-height:1.8}
+
+.objectives-list{list-style:none;padding:0}
+.objectives-list li{
+  padding:10px 14px;background:var(--bg-primary);border-radius:var(--border-radius-md);
+  margin-bottom:8px;font-size:.88rem;display:flex;align-items:flex-start;gap:10px;
+  border-left:4px solid var(--success);
+}
+.objectives-list li .check{color:var(--success);font-weight:700;flex-shrink:0}
+
+.key-points-list{list-style:none;padding:0}
+.key-points-list li{
+  padding:8px 14px;margin-bottom:6px;font-size:.88rem;display:flex;
+  align-items:flex-start;gap:10px;color:var(--text-secondary);
+}
+.key-points-list li::before{content:'▸';color:var(--primary);font-weight:700;flex-shrink:0}
+[data-theme="dark"] .key-points-list li::before{color:var(--gold)}
+
+.example-box{
+  background:linear-gradient(135deg,rgba(26,188,156,.08),rgba(39,174,96,.08));
+  border-left:5px solid var(--teal);padding:14px 18px;
+  border-radius:var(--border-radius-md);margin:10px 0;
+}
+.example-box .example-label{
+  font-size:.72rem;font-weight:800;color:var(--teal);text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.example-box p{font-size:.88rem;color:var(--text-secondary);line-height:1.7}
+.example-box p strong{color:var(--primary);font-weight:700}
+[data-theme="dark"] .example-box p strong{color:var(--gold)}
+
+.activities-box{
+  background:linear-gradient(135deg,rgba(52,152,219,.08),rgba(26,115,232,.08));
+  border-left:5px solid var(--info);padding:14px 18px;
+  border-radius:var(--border-radius-md);margin:10px 0;
+}
+.activities-box .activities-label{
+  font-size:.72rem;font-weight:800;color:var(--info);text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.activities-box ol{padding-left:20px;font-size:.88rem;color:var(--text-secondary);line-height:1.8}
+.activities-box ol li{margin-bottom:6px}
+
+/* QUIZ */
+.quiz-section{
+  background:linear-gradient(135deg,rgba(142,68,173,.05),rgba(155,89,182,.05));
+  border-radius:var(--border-radius-lg);padding:20px;margin-top:20px;
+  border:2px dashed var(--purple);
+}
+.quiz-section .quiz-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:16px;flex-wrap:wrap;gap:10px;
+}
+.quiz-section .quiz-header h4{
+  font-size:1rem;font-weight:800;color:var(--purple);
+  display:flex;align-items:center;gap:8px;
+}
+.quiz-section .quiz-header .quiz-count{
+  background:var(--purple);color:#fff;padding:4px 12px;
+  border-radius:9999px;font-size:.72rem;font-weight:700;
+}
+.question-block{
+  background:var(--bg-secondary);border-radius:var(--border-radius-md);
+  padding:16px;margin-bottom:14px;border:1px solid var(--border-color);
+  box-shadow:var(--shadow-sm);
+}
+.question-block .question-number{
+  display:inline-block;background:var(--primary);color:#fff;
+  width:26px;height:26px;border-radius:50%;text-align:center;
+  line-height:26px;font-size:.78rem;font-weight:700;margin-right:8px;
+}
+.question-block .question-text{
+  font-size:.92rem;font-weight:600;color:var(--text-primary);
+  margin-bottom:12px;line-height:1.5;
+}
+.option{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:8px;
+  background:var(--bg-primary);border-radius:var(--border-radius-md);
+  border:2px solid transparent;cursor:pointer;transition:all .2s;font-size:.88rem;
+}
+.option:hover{border-color:var(--primary-light);background:rgba(30,58,95,.05)}
+.option.selected{border-color:var(--primary);background:rgba(30,58,95,.08)}
+.option.correct{border-color:var(--success);background:rgba(39,174,96,.1)}
+.option.wrong{border-color:var(--danger);background:rgba(231,76,60,.1)}
+.option input[type="radio"]{
+  width:18px;height:18px;accent-color:var(--primary);cursor:pointer;flex-shrink:0;
+}
+.option .option-letter{font-weight:800;color:var(--primary);min-width:20px;flex-shrink:0}
+[data-theme="dark"] .option .option-letter{color:var(--gold)}
+.option .option-text{color:var(--text-secondary);flex:1}
+
+.quiz-result{
+  margin-top:16px;padding:18px;border-radius:var(--border-radius-md);
+  text-align:center;font-weight:600;display:none;
+}
+.quiz-result.show{display:block}
+.quiz-result.pass{background:linear-gradient(135deg,var(--success),#219a52);color:#fff}
+.quiz-result.fail{background:linear-gradient(135deg,var(--danger),#c0392b);color:#fff}
+.quiz-result .result-icon{font-size:2.5rem;margin-bottom:8px}
+.quiz-result .result-score{font-size:1.8rem;font-weight:800;margin-bottom:4px}
+.quiz-result .result-text{font-size:.95rem;opacity:.95}
+
+.quiz-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{
+  padding:11px 22px;border:none;border-radius:9999px;font-weight:700;font-size:.88rem;
+  cursor:pointer;transition:all .2s;font-family:var(--font-family);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-success{background:linear-gradient(135deg,var(--success),#219a52);color:#fff}
+.btn-success:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-warning{background:var(--warning);color:#fff}
+.btn-warning:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+
+/* FINAL EXAM */
+.final-exam{
+  background:linear-gradient(135deg,var(--gold),#d4a017);
+  border-radius:var(--border-radius-lg);padding:24px;margin-top:24px;
+  box-shadow:var(--shadow-xl);position:relative;overflow:hidden;
+}
+.final-exam::before{
+  content:'';position:absolute;top:-50%;right:-30%;width:250px;height:250px;
+  background:rgba(255,255,255,.15);border-radius:50%;
+}
+.final-exam .final-header{text-align:center;margin-bottom:20px;position:relative;z-index:2}
+.final-exam .final-header .trophy{font-size:3.5rem;margin-bottom:8px}
+.final-exam .final-header h2{
+  font-size:1.6rem;font-weight:800;color:var(--primary-dark);margin-bottom:8px;
+}
+.final-exam .final-header .final-meta{
+  display:inline-block;background:rgba(0,0,0,.1);padding:8px 20px;
+  border-radius:9999px;font-size:.82rem;font-weight:700;color:var(--primary-dark);
+}
+
+/* WINNER */
+.winner-banner{
+  background:linear-gradient(135deg,var(--gold),var(--secondary));
+  border-radius:var(--border-radius-lg);padding:36px 24px;text-align:center;
+  margin:24px 0;box-shadow:var(--shadow-xl);position:relative;overflow:hidden;
+  display:none;animation:winnerIn .6s cubic-bezier(.16,1,.3,1);
+}
+.winner-banner.show{display:block}
+@keyframes winnerIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.winner-banner .winner-trophy{
+  font-size:4.5rem;margin-bottom:12px;animation:bounce 1.5s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.winner-banner h2{font-size:1.8rem;font-weight:800;color:var(--primary-dark);margin-bottom:8px}
+.winner-banner p{font-size:1rem;color:var(--primary-dark);opacity:.9;font-weight:600}
+
+/* NEXT BOOK */
+.next-book-box{display:none}
+.next-book-box.show{display:block}
+.next-book-card{
+  text-align:center;padding:20px;background:var(--bg-secondary);
+  border-radius:var(--border-radius-lg);border:2px solid var(--success);
+  box-shadow:var(--shadow-md);margin:20px 0;
+}
+.next-book-card .nb-icon{font-size:2.5rem;margin-bottom:8px}
+.next-book-card h3{
+  font-size:1.1rem;font-weight:800;color:var(--primary);margin-bottom:8px;
+}
+[data-theme="dark"] .next-book-card h3{color:var(--gold)}
+.next-book-card p{font-size:.9rem;color:var(--text-secondary);margin-bottom:14px}
+.next-book-card .nb-back{
+  display:block;margin-top:12px;font-size:.85rem;color:var(--text-muted);
+  text-decoration:underline;
+}
+
+@media(max-width:480px){
+  .book-cover h1{font-size:1.7rem}
+  .book-cover .cover-icon{font-size:3.8rem}
+  .chapter-header h2{font-size:1.15rem}
+  .chapter-body{padding:16px}
+  .final-exam{padding:18px}
+  .final-exam .final-header h2{font-size:1.3rem}
+  .option{padding:9px 11px;font-size:.82rem}
+  .app-header .book-title-mini{display:none}
+}
+</style>
+</head>
+<body data-page="book6">
+
+<!-- HEADER -->
+<header class="app-header">
+  <a class="back-link" href="library.html">
+    <i class="fas fa-arrow-left"></i> <span data-i18n="nav.library">Maktaba</span>
+  </a>
+  <span class="book-title-mini" data-i18n="nav.bookTitle">Kitabu 6: Tathmini ya Mwisho na Vyeti</span>
+  <div class="header-actions">
+    <button class="header-btn" id="langBtn" onclick="toggleLang()" aria-label="Language">
+      <span id="langLabel">SW</span>
+    </button>
+    <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Badilisha mwonekano">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+  </div>
+</header>
+
+<!-- COVER -->
+<div class="book-cover">
+  <div class="cover-icon">🎓</div>
+  <div class="book-number" data-i18n="cover.number">KITABU 6</div>
+  <h1 data-i18n="cover.title">Tathmini ya Mwisho na Vyeti</h1>
+  <p class="book-subtitle" data-i18n="cover.subtitle">Duka Lite Sales Agent Program</p>
+  <div class="book-meta">
+    <div class="meta-item"><i class="fas fa-clock"></i> <span data-i18n="cover.meta1">Dakika 30</span></div>
+    <div class="meta-item"><i class="fas fa-book-open"></i> <span data-i18n="cover.meta2">Sura 2</span></div>
+    <div class="meta-item"><i class="fas fa-clipboard-check"></i> <span data-i18n="cover.meta3">Maswali 10 ya Mwisho</span></div>
+    <div class="meta-item"><i class="fas fa-trophy"></i> <span data-i18n="cover.meta4">Alama ya Kupita: 70%</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- BOOK PURPOSE -->
+  <div class="book-purpose">
+    <h3 data-i18n="purpose.title">🎯 Madhumuni ya Kitabu</h3>
+    <p data-i18n="purpose.text">Kuwaandaa wanafunzi kwa vyeti, kutathmini uelewa wao wa programu, na kuelezea jinsi ya kutumia cheti chao cha mafunzo kitaalamu.</p>
+  </div>
+
+  <!-- CHAPTER 1 -->
+  <div class="chapter" id="chapter1">
+    <div class="chapter-header">
+      <span class="chapter-number" data-i18n="ch1.number">SURA 1</span>
+      <h2 data-i18n="ch1.title">Understanding the Duka Lite Sales Agent Certificate</h2>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section-block">
+        <h3><span class="icon">🎯</span> <span data-i18n="ch1.obj.title">Learning Objectives</span></h3>
+        <ul class="objectives-list">
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj1">Understand the purpose of the certificate.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj2">Identify the requirements for earning it.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj3">Understand how to include it in a CV.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj4">Explain the skills gained through the program.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj5">Understand the difference between program certification and national accreditation.</span></li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📖</span> <span data-i18n="ch1.content.title">Content</span></h3>
+        <p data-i18n="ch1.content.p1">The Duka Lite Sales Agent Certificate is intended to recognize learners who successfully complete the Sales Agent Training Program. It demonstrates that a learner has studied business mathematics, POS operations, sales skills, customer care and business ethics.</p>
+        <p data-i18n="ch1.content.p2">Learners who meet the program's assessment requirements can receive a certificate issued by the Duka Lite Sales Academy. The certificate can be included in a CV as evidence of training. However, it should not be presented as a nationally accredited qualification unless the program obtains the appropriate recognition or accreditation.</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">🔑</span> <span data-i18n="ch1.keys.title">Key Points</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch1.key1">Complete all required training chapters.</li>
+          <li data-i18n="ch1.key2">Pass the required assessments.</li>
+          <li data-i18n="ch1.key3">Achieve at least 70% in the final examination.</li>
+          <li data-i18n="ch1.key4">Keep a copy of your certificate.</li>
+          <li data-i18n="ch1.key5">Add the certificate to your CV.</li>
+          <li data-i18n="ch1.key6">Describe the skills you have learned honestly.</li>
+          <li data-i18n="ch1.key7">Do not claim government accreditation without official approval.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">💡</span> <span data-i18n="ch1.example.title">Real-Life Example</span></h3>
+        <div class="example-box">
+          <div class="example-label" data-i18n="ch1.example.label">📌 Example</div>
+          <p data-i18n="ch1.example.p1">A learner from <strong>Morogoro</strong> completes the Duka Lite Sales Agent Program and passes the final examination with 85%.</p>
+          <p data-i18n="ch1.example.p2">They receive a Duka Lite Sales Agent Certificate and include it in their CV when applying for a retail sales position.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">✏️</span> <span data-i18n="ch1.act.title">Practical Activities</span></h3>
+        <div class="activities-box">
+          <div class="activities-label" data-i18n="ch1.act.label">📝 Practice</div>
+          <ol>
+            <li data-i18n="ch1.act1">Write two sentences explaining what you learned from the program.</li>
+            <li data-i18n="ch1.act2">Practise adding the Duka Lite certificate to a sample CV.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- QUIZ 1 -->
+      <div class="quiz-section" id="quiz1">
+        <div class="quiz-header">
+          <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
+          <span class="quiz-count" data-i18n="quiz.count">Maswali 5</span>
+        </div>
+
+        <div class="question-block" data-question="1">
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q1.q1">What is the purpose of the Duka Lite Sales Agent Certificate?</span></div>
+          <label class="option"><input type="radio" name="q1_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q1.a">To recognize successful program completion</span></label>
+          <label class="option"><input type="radio" name="q1_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q1.b">To replace national examinations</span></label>
+          <label class="option"><input type="radio" name="q1_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q1.c">To guarantee government employment</span></label>
+          <label class="option"><input type="radio" name="q1_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q1.d">To provide university admission automatically</span></label>
+        </div>
+
+        <div class="question-block" data-question="2">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q1.q2">What is the minimum final examination pass mark?</span></div>
+          <label class="option"><input type="radio" name="q1_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q2.a">40%</span></label>
+          <label class="option"><input type="radio" name="q1_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q2.b">50%</span></label>
+          <label class="option"><input type="radio" name="q1_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q2.c">60%</span></label>
+          <label class="option"><input type="radio" name="q1_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q2.d">70%</span></label>
+        </div>
+
+        <div class="question-block" data-question="3">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q1.q3">Where can you include your training certificate?</span></div>
+          <label class="option"><input type="radio" name="q1_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q3.a">Your CV</span></label>
+          <label class="option"><input type="radio" name="q1_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q3.b">Your shopping list</span></label>
+          <label class="option"><input type="radio" name="q1_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q3.c">A customer receipt</span></label>
+          <label class="option"><input type="radio" name="q1_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q3.d">A product label</span></label>
+        </div>
+
+        <div class="question-block" data-question="4">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q1.q4">Can you claim that the certificate is government-accredited without official approval?</span></div>
+          <label class="option"><input type="radio" name="q1_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q4.a">Yes</span></label>
+          <label class="option"><input type="radio" name="q1_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q4.b">No</span></label>
+          <label class="option"><input type="radio" name="q1_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q4.c">Only when applying for work</span></label>
+          <label class="option"><input type="radio" name="q1_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q4.d">Only when you pass with 100%</span></label>
+        </div>
+
+        <div class="question-block" data-question="5">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q1.q5">Which skill can you mention after completing the training?</span></div>
+          <label class="option"><input type="radio" name="q1_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q5.a">POS operation</span></label>
+          <label class="option"><input type="radio" name="q1_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q5.b">Medical surgery</span></label>
+          <label class="option"><input type="radio" name="q1_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q5.c">Aircraft engineering</span></label>
+          <label class="option"><input type="radio" name="q1_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q5.d">Civil engineering</span></label>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-success" onclick="checkQuiz(1)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
+          <button class="btn btn-warning" onclick="resetQuiz(1)"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+        </div>
+        <div class="quiz-result" id="result1"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CHAPTER 2 -->
+  <div class="chapter" id="chapter2">
+    <div class="chapter-header">
+      <span class="chapter-number" data-i18n="ch2.number">SURA 2</span>
+      <h2 data-i18n="ch2.title">Final Examination and Certification Requirements</h2>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section-block">
+        <h3><span class="icon">🎯</span> <span data-i18n="ch2.obj.title">Learning Objectives</span></h3>
+        <ul class="objectives-list">
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj1">Understand the final examination structure.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj2">Prepare for the final assessment.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj3">Understand the 70% pass requirement.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj4">Know what happens after passing or failing.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj5">Demonstrate professional readiness.</span></li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📖</span> <span data-i18n="ch2.content.title">Content</span></h3>
+        <p data-i18n="ch2.content.p1">The final examination checks whether learners understand the important skills covered throughout the training program. It includes questions on mathematics, Duka Lite operations, customer service, business ethics and practical sales activities.</p>
+        <p data-i18n="ch2.content.p2">Learners must achieve at least 70% to pass. Anyone who does not achieve the required score should review the lessons and follow the program's retake procedure. The aim is not simply to pass an examination but to ensure that every agent understands how to work responsibly.</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">🔑</span> <span data-i18n="ch2.keys.title">Key Points</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch2.key1">Revise all seven books.</li>
+          <li data-i18n="ch2.key2">Understand practical calculations.</li>
+          <li data-i18n="ch2.key3">Review the Duka Lite sales process.</li>
+          <li data-i18n="ch2.key4">Understand the 5% commission arrangement.</li>
+          <li data-i18n="ch2.key5">Pass the final examination with at least 70%.</li>
+          <li data-i18n="ch2.key6">Follow the approved retake procedure if unsuccessful.</li>
+          <li data-i18n="ch2.key7">Complete any required practical verification.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">💡</span> <span data-i18n="ch2.example.title">Real-Life Example</span></h3>
+        <div class="example-box">
+          <div class="example-label" data-i18n="ch2.example.label">📌 Example</div>
+          <p data-i18n="ch2.example.p1">Two learners sit for the final examination.</p>
+          <p data-i18n="ch2.example.p2">• Learner A scores <strong>85%</strong> and passes.</p>
+          <p data-i18n="ch2.example.p3">• Learner B scores <strong>55%</strong> and does not pass.</p>
+          <p data-i18n="ch2.example.p4">Learner B reviews the lessons and attempts the examination again according to the program's retake rules.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">✏️</span> <span data-i18n="ch2.act.title">Practical Activities</span></h3>
+        <div class="activities-box">
+          <div class="activities-label" data-i18n="ch2.act.label">📝 Practice</div>
+          <ol>
+            <li data-i18n="ch2.act1">Complete a mock final examination.</li>
+            <li data-i18n="ch2.act2">Explain the steps required to earn the Duka Lite certificate.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- QUIZ 2 -->
+      <div class="quiz-section" id="quiz2">
+        <div class="quiz-header">
+          <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
+          <span class="quiz-count" data-i18n="quiz.count">Maswali 5</span>
+        </div>
+
+        <div class="question-block" data-question="1">
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q2.q1">What is the minimum passing score?</span></div>
+          <label class="option"><input type="radio" name="q2_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q1.a">30%</span></label>
+          <label class="option"><input type="radio" name="q2_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q1.b">50%</span></label>
+          <label class="option"><input type="radio" name="q2_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q1.c">70%</span></label>
+          <label class="option"><input type="radio" name="q2_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q1.d">100%</span></label>
+        </div>
+
+        <div class="question-block" data-question="2">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q2.q2">A learner scores 60%. What happens?</span></div>
+          <label class="option"><input type="radio" name="q2_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q2.a">They automatically pass</span></label>
+          <label class="option"><input type="radio" name="q2_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q2.b">They do not meet the 70% requirement</span></label>
+          <label class="option"><input type="radio" name="q2_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q2.c">They receive full certification</span></label>
+          <label class="option"><input type="radio" name="q2_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q2.d">They become a trainer</span></label>
+        </div>
+
+        <div class="question-block" data-question="3">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q2.q3">What should a learner do after failing?</span></div>
+          <label class="option"><input type="radio" name="q2_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q3.a">Give up immediately</span></label>
+          <label class="option"><input type="radio" name="q2_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q3.b">Review the lessons and follow the retake procedure</span></label>
+          <label class="option"><input type="radio" name="q2_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q3.c">Change their results</span></label>
+          <label class="option"><input type="radio" name="q2_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q3.d">Ask someone to take the examination</span></label>
+        </div>
+
+        <div class="question-block" data-question="4">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q2.q4">Why is the final examination important?</span></div>
+          <label class="option"><input type="radio" name="q2_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q4.a">To assess understanding and readiness</span></label>
+          <label class="option"><input type="radio" name="q2_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q4.b">To increase product prices</span></label>
+          <label class="option"><input type="radio" name="q2_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q4.c">To calculate shop rent</span></label>
+          <label class="option"><input type="radio" name="q2_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q4.d">To replace practical training</span></label>
+        </div>
+
+        <div class="question-block" data-question="5">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q2.q5">What should a successful learner do after certification?</span></div>
+          <label class="option"><input type="radio" name="q2_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q5.a">Continue developing their skills</span></label>
+          <label class="option"><input type="radio" name="q2_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q5.b">Stop learning</span></label>
+          <label class="option"><input type="radio" name="q2_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q5.c">Ignore business ethics</span></label>
+          <label class="option"><input type="radio" name="q2_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q5.d">Stop improving customer service</span></label>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-success" onclick="checkQuiz(2)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
+          <button class="btn btn-warning" onclick="resetQuiz(2)"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+        </div>
+        <div class="quiz-result" id="result2"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FINAL EXAM -->
+  <div class="final-exam" id="finalExam">
+    <div class="final-header">
+      <div class="trophy">🏆</div>
+      <h2 data-i18n="final.title">Mtihani wa Mwisho</h2>
+      <div class="final-meta" data-i18n="final.meta">Maswali 10 | Alama ya Kupita: 70%</div>
+    </div>
+
+    <div class="quiz-section" style="background:rgba(255,255,255,.9);border:2px dashed var(--primary)">
+
+      <div class="question-block" data-question="1">
+        <div class="question-text"><span class="question-number">1</span> <span data-i18n="q5.q1">What does the Duka Lite Sales Agent Certificate recognize?</span></div>
+        <label class="option"><input type="radio" name="q5_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q1.a">Successful completion of the training program</span></label>
+        <label class="option"><input type="radio" name="q5_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q1.b">University graduation</span></label>
+        <label class="option"><input type="radio" name="q5_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q1.c">Government employment</span></label>
+        <label class="option"><input type="radio" name="q5_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q1.d">Business ownership</span></label>
+      </div>
+
+      <div class="question-block" data-question="2">
+        <div class="question-text"><span class="question-number">2</span> <span data-i18n="q5.q2">What is the minimum passing score?</span></div>
+        <label class="option"><input type="radio" name="q5_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q2.a">40%</span></label>
+        <label class="option"><input type="radio" name="q5_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q2.b">50%</span></label>
+        <label class="option"><input type="radio" name="q5_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q2.c">60%</span></label>
+        <label class="option"><input type="radio" name="q5_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q2.d">70%</span></label>
+      </div>
+
+      <div class="question-block" data-question="3">
+        <div class="question-text"><span class="question-number">3</span> <span data-i18n="q5.q3">A learner scores 80%. What is the result?</span></div>
+        <label class="option"><input type="radio" name="q5_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q3.a">Fail</span></label>
+        <label class="option"><input type="radio" name="q5_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q3.b">Pass</span></label>
+        <label class="option"><input type="radio" name="q5_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q3.c">Disqualified</span></label>
+        <label class="option"><input type="radio" name="q5_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q3.d">Incomplete</span></label>
+      </div>
+
+      <div class="question-block" data-question="4">
+        <div class="question-text"><span class="question-number">4</span> <span data-i18n="q5.q4">What should a learner do if they fail?</span></div>
+        <label class="option"><input type="radio" name="q5_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q4.a">Review and retake according to program rules</span></label>
+        <label class="option"><input type="radio" name="q5_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q4.b">Change their marks</span></label>
+        <label class="option"><input type="radio" name="q5_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q4.c">Stop studying permanently</span></label>
+        <label class="option"><input type="radio" name="q5_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q4.d">Request a false certificate</span></label>
+      </div>
+
+      <div class="question-block" data-question="5">
+        <div class="question-text"><span class="question-number">5</span> <span data-i18n="q5.q5">Where can the certificate be used professionally?</span></div>
+        <label class="option"><input type="radio" name="q5_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q5.a">In a CV</span></label>
+        <label class="option"><input type="radio" name="q5_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q5.b">As a national identity card</span></label>
+        <label class="option"><input type="radio" name="q5_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q5.c">As a driving licence</span></label>
+        <label class="option"><input type="radio" name="q5_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q5.d">As a bank account</span></label>
+      </div>
+
+      <div class="question-block" data-question="6">
+        <div class="question-text"><span class="question-number">6</span> <span data-i18n="q5.q6">Which skill is covered in the program?</span></div>
+        <label class="option"><input type="radio" name="q5_6" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q6.a">Business mathematics</span></label>
+        <label class="option"><input type="radio" name="q5_6" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q6.b">Aircraft maintenance</span></label>
+        <label class="option"><input type="radio" name="q5_6" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q6.c">Medical surgery</span></label>
+        <label class="option"><input type="radio" name="q5_6" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q6.d">Road construction</span></label>
+      </div>
+
+      <div class="question-block" data-question="7">
+        <div class="question-text"><span class="question-number">7</span> <span data-i18n="q5.q7">What is the purpose of the final examination?</span></div>
+        <label class="option"><input type="radio" name="q5_7" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q7.a">Assess learner understanding</span></label>
+        <label class="option"><input type="radio" name="q5_7" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q7.b">Sell products to learners</span></label>
+        <label class="option"><input type="radio" name="q5_7" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q7.c">Increase commission automatically</span></label>
+        <label class="option"><input type="radio" name="q5_7" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q7.d">Replace all practical activities</span></label>
+      </div>
+
+      <div class="question-block" data-question="8">
+        <div class="question-text"><span class="question-number">8</span> <span data-i18n="q5.q8">Can a learner claim national accreditation without official recognition?</span></div>
+        <label class="option"><input type="radio" name="q5_8" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q8.a">Yes</span></label>
+        <label class="option"><input type="radio" name="q5_8" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q8.b">No</span></label>
+        <label class="option"><input type="radio" name="q5_8" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q8.c">Only with 100%</span></label>
+        <label class="option"><input type="radio" name="q5_8" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q8.d">Only after finding a job</span></label>
+      </div>
+
+      <div class="question-block" data-question="9">
+        <div class="question-text"><span class="question-number">9</span> <span data-i18n="q5.q9">What should a learner do after passing?</span></div>
+        <label class="option"><input type="radio" name="q5_9" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q9.a">Continue developing professional skills</span></label>
+        <label class="option"><input type="radio" name="q5_9" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q9.b">Stop learning</span></label>
+        <label class="option"><input type="radio" name="q5_9" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q9.c">Ignore customers</span></label>
+        <label class="option"><input type="radio" name="q5_9" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q9.d">Avoid work experience</span></label>
+      </div>
+
+      <div class="question-block" data-question="10">
+        <div class="question-text"><span class="question-number">10</span> <span data-i18n="q5.q10">Which statement best describes certification?</span></div>
+        <label class="option"><input type="radio" name="q5_10" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q10.a">It proves that a learner has completed specified training requirements</span></label>
+        <label class="option"><input type="radio" name="q5_10" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q10.b">It guarantees employment everywhere</span></label>
+        <label class="option"><input type="radio" name="q5_10" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q10.c">It automatically creates a business</span></label>
+        <label class="option"><input type="radio" name="q5_10" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q10.d">It replaces every academic qualification</span></label>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-success" onclick="checkFinalExam()"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
+        <button class="btn btn-warning" onclick="resetFinalExam()"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+      </div>
+      <div class="quiz-result" id="finalResult"></div>
+    </div>
+  </div>
+
+  <!-- WINNER -->
+  <div class="winner-banner" id="winnerBanner">
+    <div class="winner-trophy">🏆</div>
+    <h2 data-i18n="winner.title">HONGERA!</h2>
+    <p data-i18n="winner.p1">Umefaulu mtihani wa mwisho! Sasa wewe ni mtaalamu wa Tathmini ya Mwisho na Vyeti.</p>
+    <p style="margin-top:10px;font-size:.9rem" data-i18n="winner.p2">🎉 Unaweza kuendelea na Kitabu 7: Maendeleo ya Taaluma!</p>
+  </div>
+
+  <!-- NEXT BOOK -->
+  <div id="nextBookBox" class="next-book-box">
+    <div class="next-book-card">
+      <div class="nb-icon">📚</div>
+      <h3 data-i18n="nb.title">Umemaliza Kitabu 6!</h3>
+      <p data-i18n="nb.p1">Sasa unaweza kuendelea na kitabu kinachofuata.</p>
+      <a href="book7.html" class="btn btn-success" style="display:inline-block">
+        <i class="fas fa-arrow-right"></i> <span data-i18n="nb.btn">Kitabu 7: Maendeleo ya Taaluma</span>
+      </a>
+      <a href="library.html" class="nb-back" data-i18n="nb.back">← Rudi kwenye Maktaba</a>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   LANGUAGE — EN + SW
+   ══════════════════════════════════════════════════════════════ */
+const LS_LANG='duka-lang';
+const TRANSLATIONS={
+  sw:{
+    'nav.library':'Maktaba',
+    'nav.bookTitle':'Kitabu 6: Tathmini ya Mwisho na Vyeti',
+    'cover.number':'KITABU 6',
+    'cover.title':'Tathmini ya Mwisho na Vyeti',
+    'cover.subtitle':'Duka Lite Sales Agent Program',
+    'cover.meta1':'Dakika 30',
+    'cover.meta2':'Sura 2',
+    'cover.meta3':'Maswali 10 ya Mwisho',
+    'cover.meta4':'Alama ya Kupita: 70%',
+    'purpose.title':'🎯 Madhumuni ya Kitabu',
+    'purpose.text':'Kuwaandaa wanafunzi kwa vyeti, kutathmini uelewa wao wa programu, na kuelezea jinsi ya kutumia cheti chao cha mafunzo kitaalamu.',
+    'quiz.title':'Maswali ya Sura',
+    'quiz.count':'Maswali 5',
+    'btn.check':'Angalia Majibu',
+    'btn.retry':'Jaribu Tena',
+
+    /* Chapter 1 */
+    'ch1.number':'SURA 1',
+    'ch1.title':'Kuelewa Cheti cha Wakala wa Mauzo cha Duka Lite',
+    'ch1.obj.title':'Malengo ya Kujifunza',
+    'ch1.obj1':'Elewa madhumuni ya cheti.',
+    'ch1.obj2':'Tambua mahitaji ya kukipata.',
+    'ch1.obj3':'Elewa jinsi ya kukiweka kwenye CV.',
+    'ch1.obj4':'Eleza ujuzi uliopatikana kupitia programu.',
+    'ch1.obj5':'Elewa tofauti kati ya vyeti vya programu na uidhinishaji wa kitaifa.',
+    'ch1.content.title':'Maudhui',
+    'ch1.content.p1':'Cheti cha Wakala wa Mauzo cha Duka Lite kimekusudiwa kuwatambua wanafunzi wanaokamilisha kwa mafanikio Programu ya Mafunzo ya Wakala wa Mauzo. Kinadhihirisha kwamba mwanafunzi amesoma hisabati ya biashara, uendeshaji wa POS, ujuzi wa mauzo, huduma kwa wateja na maadili ya biashara.',
+    'ch1.content.p2':'Wanafunzi wanaokidhi mahitaji ya tathmini ya programu wanaweza kupokea cheti kinachotolewa na Duka Lite Sales Academy. Cheti kinaweza kuwekwa kwenye CV kama uthibitisho wa mafunzo. Hata hivyo, hakipaswi kuwasilishwa kama sifa iliyoidhinishwa kitaifa isipokuwa programu ipate utambuzi au uidhinishaji unaofaa.',
+    'ch1.keys.title':'Mambo Muhimu',
+    'ch1.key1':'Kamilisha sura zote za mafunzo zinazohitajika.',
+    'ch1.key2':'Pita tathmini zinazohitajika.',
+    'ch1.key3':'Pata angalau 70% katika mtihani wa mwisho.',
+    'ch1.key4':'Weka nakala ya cheti chako.',
+    'ch1.key5':'Ongeza cheti kwenye CV yako.',
+    'ch1.key6':'Eleza ujuzi uliojifunza kwa uaminifu.',
+    'ch1.key7':'Usidai uidhinishaji wa serikali bila idhini rasmi.',
+    'ch1.example.title':'Mfano wa Maisha Halisi',
+    'ch1.example.label':'📌 Mfano',
+    'ch1.example.p1':'Mwanafunzi kutoka <strong>Morogoro</strong> anakamilisha Programu ya Wakala wa Mauzo ya Duka Lite na kupita mtihani wa mwisho kwa 85%.',
+    'ch1.example.p2':'Anapokea Cheti cha Wakala wa Mauzo cha Duka Lite na kukiweka kwenye CV yake anapoomba nafasi ya mauzo ya rejareja.',
+    'ch1.act.title':'Shughuli za Vitendo',
+    'ch1.act.label':'📝 Mazoezi',
+    'ch1.act1':'Andika sentensi mbili kuelezea ulichojifunza kutoka programu.',
+    'ch1.act2':'Fanya mazoezi ya kuongeza cheti cha Duka Lite kwenye CV ya mfano.',
+
+    /* Q1 */
+    'q1.q1':'Madhumuni ya Cheti cha Wakala wa Mauzo cha Duka Lite ni nini?',
+    'q1.q1.a':'Kutambua kukamilisha programu kwa mafanikio','q1.q1.b':'Kuchukua nafasi ya mitihani ya kitaifa','q1.q1.c':'Kuhakikisha ajira ya serikali','q1.q1.d':'Kutoa udahili wa chuo kikuu moja kwa moja',
+    'q1.q2':'Alama ya chini ya kupita mtihani wa mwisho ni ipi?',
+    'q1.q2.a':'40%','q1.q2.b':'50%','q1.q2.c':'60%','q1.q2.d':'70%',
+    'q1.q3':'Unaweza kukiweka wapi cheti chako cha mafunzo?',
+    'q1.q3.a':'Kwenye CV yako','q1.q3.b':'Kwenye orodha yako ya ununuzi','q1.q3.c':'Kwenye risiti ya mteja','q1.q3.d':'Kwenye lebo ya bidhaa',
+    'q1.q4':'Unaweza kudai kwamba cheti kimethibitishwa na serikali bila idhini rasmi?',
+    'q1.q4.a':'Ndiyo','q1.q4.b':'Hapana','q1.q4.c':'Wakati wa kuomba kazi tu','q1.q4.d':'Wakati unapopita kwa 100% tu',
+    'q1.q5':'Ni ujuzi upi unaoweza kutaja baada ya kukamilisha mafunzo?',
+    'q1.q5.a':'Uendeshaji wa POS','q1.q5.b':'Upasuaji wa matibabu','q1.q5.c':'Uhandisi wa ndege','q1.q5.d':'Uhandisi wa ujenzi',
+
+    /* Chapter 2 */
+    'ch2.number':'SURA 2',
+    'ch2.title':'Mtihani wa Mwisho na Mahitaji ya Vyeti',
+    'ch2.obj.title':'Malengo ya Kujifunza',
+    'ch2.obj1':'Elewa muundo wa mtihani wa mwisho.',
+    'ch2.obj2':'Jiandae kwa tathmini ya mwisho.',
+    'ch2.obj3':'Elewa hitaji la kupita la 70%.',
+    'ch2.obj4':'Jua kinachotokea baada ya kupita au kushindwa.',
+    'ch2.obj5':'Onyesha utayari wa kitaalamu.',
+    'ch2.content.title':'Maudhui',
+    'ch2.content.p1':'Mtihani wa mwisho hukagua kama wanafunzi wanaelewa ujuzi muhimu uliofunzwa katika programu yote ya mafunzo. Unajumuisha maswali kuhusu hisabati, uendeshaji wa Duka Lite, huduma kwa wateja, maadili ya biashara na shughuli za vitendo za mauzo.',
+    'ch2.content.p2':'Wanafunzi lazima wapate angalau 70% kupita. Yeyote asiyepata alama inayohitajika anapaswa kupitia masomo tena na kufuata utaratibu wa kurudia mtihani wa programu. Lengo si kupita mtihani tu bali kuhakikisha kwamba kila wakala anaelewa jinsi ya kufanya kazi kwa uwajibikaji.',
+    'ch2.keys.title':'Mambo Muhimu',
+    'ch2.key1':'Pitia vitabu vyote saba.',
+    'ch2.key2':'Elewa hesabu za vitendo.',
+    'ch2.key3':'Pitia mchakato wa mauzo wa Duka Lite.',
+    'ch2.key4':'Elewa mpangilio wa kamisheni ya 5%.',
+    'ch2.key5':'Pita mtihani wa mwisho kwa angalau 70%.',
+    'ch2.key6':'Fuata utaratibu ulioidhinishwa wa kurudia mtihani ikiwa hukufaulu.',
+    'ch2.key7':'Kamilisha uthibitisho wowote wa vitendo unaohitajika.',
+    'ch2.example.title':'Mfano wa Maisha Halisi',
+    'ch2.example.label':'📌 Mfano',
+    'ch2.example.p1':'Wanafunzi wawili wanakaa mtihani wa mwisho.',
+    'ch2.example.p2':'• Mwanafunzi A anapata <strong>85%</strong> na anapita.',
+    'ch2.example.p3':'• Mwanafunzi B anapata <strong>55%</strong> na hapiti.',
+    'ch2.example.p4':'Mwanafunzi B anapitia masomo tena na kujaribu mtihani tena kulingana na sheria za kurudia za programu.',
+    'ch2.act.title':'Shughuli za Vitendo',
+    'ch2.act.label':'📝 Mazoezi',
+    'ch2.act1':'Kamilisha mtihani wa mwisho wa mfano.',
+    'ch2.act2':'Eleza hatua zinazohitajika kupata cheti cha Duka Lite.',
+
+    /* Q2 */
+    'q2.q1':'Alama ya chini ya kupita ni ipi?',
+    'q2.q1.a':'30%','q2.q1.b':'50%','q2.q1.c':'70%','q2.q1.d':'100%',
+    'q2.q2':'Mwanafunzi anapata 60%. Nini kinatokea?',
+    'q2.q2.a':'Anapita moja kwa moja','q2.q2.b':'Hakidhi hitaji la 70%','q2.q2.c':'Anapokea cheti kamili','q2.q2.d':'Anakuwa mwalimu',
+    'q2.q3':'Mwanafunzi anapaswa kufanya nini baada ya kushindwa?',
+    'q2.q3.a':'Aache mara moja','q2.q3.b':'Pitia masomo na fuata utaratibu wa kurudia','q2.q3.c':'Badilisha matokeo yake','q2.q3.d':'Mwombe mtu mwingine afanye mtihani',
+    'q2.q4':'Kwa nini mtihani wa mwisho ni muhimu?',
+    'q2.q4.a':'Kutathmini uelewa na utayari','q2.q4.b':'Kuongeza bei za bidhaa','q2.q4.c':'Kuhesabu kodi ya duka','q2.q4.d':'Kuchukua nafasi ya mafunzo ya vitendo',
+    'q2.q5':'Mwanafunzi aliyefaulu anapaswa kufanya nini baada ya kupata cheti?',
+    'q2.q5.a':'Kuendelea kukuza ujuzi wao','q2.q5.b':'Kuacha kujifunza','q2.q5.c':'Kupuuza maadili ya biashara','q2.q5.d':'Kuacha kuboresha huduma kwa wateja',
+
+    /* Final */
+    'final.title':'Mtihani wa Mwisho',
+    'final.meta':'Maswali 10 | Alama ya Kupita: 70%',
+    'q5.q1':'Cheti cha Wakala wa Mauzo cha Duka Lite kinatambua nini?',
+    'q5.q1.a':'Kukamilisha programu ya mafunzo kwa mafanikio','q5.q1.b':'Kuhitimu chuo kikuu','q5.q1.c':'Ajira ya serikali','q5.q1.d':'Umiliki wa biashara',
+    'q5.q2':'Alama ya chini ya kupita ni ipi?',
+    'q5.q2.a':'40%','q5.q2.b':'50%','q5.q2.c':'60%','q5.q2.d':'70%',
+    'q5.q3':'Mwanafunzi anapata 80%. Matokeo ni yapi?',
+    'q5.q3.a':'Kushindwa','q5.q3.b':'Kupita','q5.q3.c':'Kutohitimu','q5.q3.d':'Kutokamilika',
+    'q5.q4':'Mwanafunzi anapaswa kufanya nini ikiwa anashindwa?',
+    'q5.q4.a':'Pitia na kurudia kulingana na sheria za programu','q5.q4.b':'Badilisha alama zake','q5.q4.c':'Aache kusoma kabisa','q5.q4.d':'Omba cheti cha uongo',
+    'q5.q5':'Cheti kinaweza kutumika wapi kitaalamu?',
+    'q5.q5.a':'Kwenye CV','q5.q5.b':'Kama kitambulisho cha taifa','q5.q5.c':'Kama leseni ya udereva','q5.q5.d':'Kama akaunti ya benki',
+    'q5.q6':'Ni ujuzi upi unaofunzwa katika programu?',
+    'q5.q6.a':'Hisabati ya biashara','q5.q6.b':'Matengenezo ya ndege','q5.q6.c':'Upasuaji wa matibabu','q5.q6.d':'Ujenzi wa barabara',
+    'q5.q7':'Madhumuni ya mtihani wa mwisho ni nini?',
+    'q5.q7.a':'Kutathmini uelewa wa mwanafunzi','q5.q7.b':'Kuuza bidhaa kwa wanafunzi','q5.q7.c':'Kuongeza kamisheni moja kwa moja','q5.q7.d':'Kuchukua nafasi ya shughuli zote za vitendo',
+    'q5.q8':'Mwanafunzi anaweza kudai uidhinishaji wa kitaifa bila utambuzi rasmi?',
+    'q5.q8.a':'Ndiyo','q5.q8.b':'Hapana','q5.q8.c':'Kwa 100% tu','q5.q8.d':'Baada ya kupata kazi tu',
+    'q5.q9':'Mwanafunzi anapaswa kufanya nini baada ya kupita?',
+    'q5.q9.a':'Kuendelea kukuza ujuzi wa kitaalamu','q5.q9.b':'Kuacha kujifunza','q5.q9.c':'Kupuuza wateja','q5.q9.d':'Kuepuka uzoefu wa kazi',
+    'q5.q10':'Ni kauli ipi inaelezea vyeti vizuri zaidi?',
+    'q5.q10.a':'Kinathibitisha kwamba mwanafunzi amekamilisha mahitaji maalum ya mafunzo','q5.q10.b':'Kinahakikisha ajira kila mahali','q5.q10.c':'Kinaunda biashara moja kwa moja','q5.q10.d':'Kinachukua nafasi ya kila sifa ya kitaaluma',
+
+    /* Winner */
+    'winner.title':'HONGERA!',
+    'winner.p1':'Umefaulu mtihani wa mwisho! Sasa wewe ni mtaalamu wa Tathmini ya Mwisho na Vyeti.',
+    'winner.p2':'🎉 Unaweza kuendelea na Kitabu 7: Maendeleo ya Taaluma!',
+
+    /* Next book */
+    'nb.title':'Umemaliza Kitabu 6!',
+    'nb.p1':'Sasa unaweza kuendelea na kitabu kinachofuata.',
+    'nb.btn':'Kitabu 7: Maendeleo ya Taaluma',
+    'nb.back':'← Rudi kwenye Maktaba'
+  },
+  en:{
+    'nav.library':'Library',
+    'nav.bookTitle':'Book 6: Certification and Final Assessment',
+    'cover.number':'BOOK 6',
+    'cover.title':'Certification and Final Assessment',
+    'cover.subtitle':'Duka Lite Sales Agent Program',
+    'cover.meta1':'30 Minutes',
+    'cover.meta2':'2 Chapters',
+    'cover.meta3':'10 Final Questions',
+    'cover.meta4':'Pass Mark: 70%',
+    'purpose.title':'🎯 Book Purpose',
+    'purpose.text':'Prepare learners for certification, assess their understanding of the program, and explain how to use their training certificate professionally.',
+    'quiz.title':'Chapter Quiz',
+    'quiz.count':'5 Questions',
+    'btn.check':'Check Answers',
+    'btn.retry':'Try Again',
+
+    /* Chapter 1 */
+    'ch1.number':'CHAPTER 1',
+    'ch1.title':'Understanding the Duka Lite Sales Agent Certificate',
+    'ch1.obj.title':'Learning Objectives',
+    'ch1.obj1':'Understand the purpose of the certificate.',
+    'ch1.obj2':'Identify the requirements for earning it.',
+    'ch1.obj3':'Understand how to include it in a CV.',
+    'ch1.obj4':'Explain the skills gained through the program.',
+    'ch1.obj5':'Understand the difference between program certification and national accreditation.',
+    'ch1.content.title':'Content',
+    'ch1.content.p1':'The Duka Lite Sales Agent Certificate is intended to recognize learners who successfully complete the Sales Agent Training Program. It demonstrates that a learner has studied business mathematics, POS operations, sales skills, customer care and business ethics.',
+    'ch1.content.p2':'Learners who meet the program\'s assessment requirements can receive a certificate issued by the Duka Lite Sales Academy. The certificate can be included in a CV as evidence of training. However, it should not be presented as a nationally accredited qualification unless the program obtains the appropriate recognition or accreditation.',
+    'ch1.keys.title':'Key Points',
+    'ch1.key1':'Complete all required training chapters.',
+    'ch1.key2':'Pass the required assessments.',
+    'ch1.key3':'Achieve at least 70% in the final examination.',
+    'ch1.key4':'Keep a copy of your certificate.',
+    'ch1.key5':'Add the certificate to your CV.',
+    'ch1.key6':'Describe the skills you have learned honestly.',
+    'ch1.key7':'Do not claim government accreditation without official approval.',
+    'ch1.example.title':'Real-Life Example',
+    'ch1.example.label':'📌 Example',
+    'ch1.example.p1':'A learner from <strong>Morogoro</strong> completes the Duka Lite Sales Agent Program and passes the final examination with 85%.',
+    'ch1.example.p2':'They receive a Duka Lite Sales Agent Certificate and include it in their CV when applying for a retail sales position.',
+    'ch1.act.title':'Practical Activities',
+    'ch1.act.label':'📝 Practice',
+    'ch1.act1':'Write two sentences explaining what you learned from the program.',
+    'ch1.act2':'Practise adding the Duka Lite certificate to a sample CV.',
+
+    /* Q1 */
+    'q1.q1':'What is the purpose of the Duka Lite Sales Agent Certificate?',
+    'q1.q1.a':'To recognize successful program completion','q1.q1.b':'To replace national examinations','q1.q1.c':'To guarantee government employment','q1.q1.d':'To provide university admission automatically',
+    'q1.q2':'What is the minimum final examination pass mark?',
+    'q1.q2.a':'40%','q1.q2.b':'50%','q1.q2.c':'60%','q1.q2.d':'70%',
+    'q1.q3':'Where can you include your training certificate?',
+    'q1.q3.a':'Your CV','q1.q3.b':'Your shopping list','q1.q3.c':'A customer receipt','q1.q3.d':'A product label',
+    'q1.q4':'Can you claim that the certificate is government-accredited without official approval?',
+    'q1.q4.a':'Yes','q1.q4.b':'No','q1.q4.c':'Only when applying for work','q1.q4.d':'Only when you pass with 100%',
+    'q1.q5':'Which skill can you mention after completing the training?',
+    'q1.q5.a':'POS operation','q1.q5.b':'Medical surgery','q1.q5.c':'Aircraft engineering','q1.q5.d':'Civil engineering',
+
+    /* Chapter 2 */
+    'ch2.number':'CHAPTER 2',
+    'ch2.title':'Final Examination and Certification Requirements',
+    'ch2.obj.title':'Learning Objectives',
+    'ch2.obj1':'Understand the final examination structure.',
+    'ch2.obj2':'Prepare for the final assessment.',
+    'ch2.obj3':'Understand the 70% pass requirement.',
+    'ch2.obj4':'Know what happens after passing or failing.',
+    'ch2.obj5':'Demonstrate professional readiness.',
+    'ch2.content.title':'Content',
+    'ch2.content.p1':'The final examination checks whether learners understand the important skills covered throughout the training program. It includes questions on mathematics, Duka Lite operations, customer service, business ethics and practical sales activities.',
+    'ch2.content.p2':'Learners must achieve at least 70% to pass. Anyone who does not achieve the required score should review the lessons and follow the program\'s retake procedure. The aim is not simply to pass an examination but to ensure that every agent understands how to work responsibly.',
+    'ch2.keys.title':'Key Points',
+    'ch2.key1':'Revise all seven books.',
+    'ch2.key2':'Understand practical calculations.',
+    'ch2.key3':'Review the Duka Lite sales process.',
+    'ch2.key4':'Understand the 5% commission arrangement.',
+    'ch2.key5':'Pass the final examination with at least 70%.',
+    'ch2.key6':'Follow the approved retake procedure if unsuccessful.',
+    'ch2.key7':'Complete any required practical verification.',
+    'ch2.example.title':'Real-Life Example',
+    'ch2.example.label':'📌 Example',
+    'ch2.example.p1':'Two learners sit for the final examination.',
+    'ch2.example.p2':'• Learner A scores <strong>85%</strong> and passes.',
+    'ch2.example.p3':'• Learner B scores <strong>55%</strong> and does not pass.',
+    'ch2.example.p4':'Learner B reviews the lessons and attempts the examination again according to the program\'s retake rules.',
+    'ch2.act.title':'Practical Activities',
+    'ch2.act.label':'📝 Practice',
+    'ch2.act1':'Complete a mock final examination.',
+    'ch2.act2':'Explain the steps required to earn the Duka Lite certificate.',
+
+    /* Q2 */
+    'q2.q1':'What is the minimum passing score?',
+    'q2.q1.a':'30%','q2.q1.b':'50%','q2.q1.c':'70%','q2.q1.d':'100%',
+    'q2.q2':'A learner scores 60%. What happens?',
+    'q2.q2.a':'They automatically pass','q2.q2.b':'They do not meet the 70% requirement','q2.q2.c':'They receive full certification','q2.q2.d':'They become a trainer',
+    'q2.q3':'What should a learner do after failing?',
+    'q2.q3.a':'Give up immediately','q2.q3.b':'Review the lessons and follow the retake procedure','q2.q3.c':'Change their results','q2.q3.d':'Ask someone to take the examination',
+    'q2.q4':'Why is the final examination important?',
+    'q2.q4.a':'To assess understanding and readiness','q2.q4.b':'To increase product prices','q2.q4.c':'To calculate shop rent','q2.q4.d':'To replace practical training',
+    'q2.q5':'What should a successful learner do after certification?',
+    'q2.q5.a':'Continue developing their skills','q2.q5.b':'Stop learning','q2.q5.c':'Ignore business ethics','q2.q5.d':'Stop improving customer service',
+
+    /* Final */
+    'final.title':'Final Examination',
+    'final.meta':'10 Questions | Pass Mark: 70%',
+    'q5.q1':'What does the Duka Lite Sales Agent Certificate recognize?',
+    'q5.q1.a':'Successful completion of the training program','q5.q1.b':'University graduation','q5.q1.c':'Government employment','q5.q1.d':'Business ownership',
+    'q5.q2':'What is the minimum passing score?',
+    'q5.q2.a':'40%','q5.q2.b':'50%','q5.q2.c':'60%','q5.q2.d':'70%',
+    'q5.q3':'A learner scores 80%. What is the result?',
+    'q5.q3.a':'Fail','q5.q3.b':'Pass','q5.q3.c':'Disqualified','q5.q3.d':'Incomplete',
+    'q5.q4':'What should a learner do if they fail?',
+    'q5.q4.a':'Review and retake according to program rules','q5.q4.b':'Change their marks','q5.q4.c':'Stop studying permanently','q5.q4.d':'Request a false certificate',
+    'q5.q5':'Where can the certificate be used professionally?',
+    'q5.q5.a':'In a CV','q5.q5.b':'As a national identity card','q5.q5.c':'As a driving licence','q5.q5.d':'As a bank account',
+    'q5.q6':'Which skill is covered in the program?',
+    'q5.q6.a':'Business mathematics','q5.q6.b':'Aircraft maintenance','q5.q6.c':'Medical surgery','q5.q6.d':'Road construction',
+    'q5.q7':'What is the purpose of the final examination?',
+    'q5.q7.a':'Assess learner understanding','q5.q7.b':'Sell products to learners','q5.q7.c':'Increase commission automatically','q5.q7.d':'Replace all practical activities',
+    'q5.q8':'Can a learner claim national accreditation without official recognition?',
+    'q5.q8.a':'Yes','q5.q8.b':'No','q5.q8.c':'Only with 100%','q5.q8.d':'Only after finding a job',
+    'q5.q9':'What should a learner do after passing?',
+    'q5.q9.a':'Continue developing professional skills','q5.q9.b':'Stop learning','q5.q9.c':'Ignore customers','q5.q9.d':'Avoid work experience',
+    'q5.q10':'Which statement best describes certification?',
+    'q5.q10.a':'It proves that a learner has completed specified training requirements','q5.q10.b':'It guarantees employment everywhere','q5.q10.c':'It automatically creates a business','q5.q10.d':'It replaces every academic qualification',
+
+    /* Winner */
+    'winner.title':'CONGRATULATIONS!',
+    'winner.p1':'You passed the final exam! You are now a Certification and Final Assessment expert.',
+    'winner.p2':'🎉 You can now move to Book 7: Career Development!',
+
+    /* Next book */
+    'nb.title':'You finished Book 6!',
+    'nb.p1':'You can now continue to the next book.',
+    'nb.btn':'Book 7: Career Development',
+    'nb.back':'← Back to Library'
+  }
+};
+
+function getLang(){return localStorage.getItem(LS_LANG)||'sw'}
+function setLang(lang){
+  localStorage.setItem(LS_LANG,lang);
+  applyLang(lang);
+}
+function toggleLang(){
+  const cur=getLang();
+  setLang(cur==='sw'?'en':'sw');
+}
+function applyLang(lang){
+  const t=TRANSLATIONS[lang]||TRANSLATIONS.sw;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(t[key]!==undefined)el.innerHTML=t[key];
+  });
+  const lbl=document.getElementById('langLabel');
+  if(lbl)lbl.textContent=lang==='sw'?'SW':'EN';
+  document.documentElement.setAttribute('lang',lang==='sw'?'sw':'en');
+  if(lang==='en'){
+    document.title='Book 6: Certification and Final Assessment — Duka Lite';
+  }else{
+    document.title='Kitabu 6: Tathmini ya Mwisho na Vyeti — Duka Lite';
+  }
+}
+applyLang(getLang());
+
+/* THEME */
+const LS_THEME='duka-theme';
+function applyTheme(t){
+  if(t==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    const ic=document.getElementById('themeIcon');
+    if(ic)ic.className='fas fa-sun';
+  }else{
+    document.documentElement.removeAttribute('data-theme');
+    const ic=document.getElementById('themeIcon');
+    if(ic)ic.className='fas fa-moon';
+  }
+}
+function toggleTheme(){
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const n=isDark?'light':'dark';
+  localStorage.setItem(LS_THEME,n);
+  applyTheme(n);
+}
+applyTheme(localStorage.getItem(LS_THEME)||'light');
+
+/* PROGRESS */
+const LS_PROGRESS='dla_progress';
+const BOOK_ID='book-6';
+function getProgress(){try{return JSON.parse(localStorage.getItem(LS_PROGRESS)||'{}')}catch{return {}}}
+function saveProgress(p){try{localStorage.setItem(LS_PROGRESS,JSON.stringify(p))}catch(e){}}
+function getBookProgress(){const p=getProgress();return p[BOOK_ID]||{chaptersDone:[],finalExam:null}}
+function markChapterDone(chapterNum){
+  const p=getProgress();
+  if(!p[BOOK_ID])p[BOOK_ID]={chaptersDone:[],finalExam:null};
+  if(!Array.isArray(p[BOOK_ID].chaptersDone))p[BOOK_ID].chaptersDone=[];
+  if(!p[BOOK_ID].chaptersDone.includes(chapterNum)){
+    p[BOOK_ID].chaptersDone.push(chapterNum);
+    p[BOOK_ID].chaptersDone.sort((a,b)=>a-b);
+    saveProgress(p);
+  }
+}
+function markFinalExam(passed,score){
+  const p=getProgress();
+  if(!p[BOOK_ID])p[BOOK_ID]={chaptersDone:[],finalExam:null};
+  p[BOOK_ID].finalExam={passed,score,date:new Date().toISOString()};
+  saveProgress(p);
+}
+
+/* ANSWERS */
+const QUIZ_ANSWERS={
+  1:['A','D','A','B','A'],
+  2:['C','B','B','A','A'],
+  5:['A','D','B','A','A','A','A','B','A','A']
+};
+
+/* CHECK QUIZ */
+function checkQuiz(chapterNum){
+  const answers=QUIZ_ANSWERS[chapterNum];
+  let correct=0;
+  const total=answers.length;
+  answers.forEach((correctAnswer,index)=>{
+    const questionNum=index+1;
+    const selected=document.querySelector(`input[name="q${chapterNum}_${questionNum}"]:checked`);
+    const questionBlock=document.querySelector(`#quiz${chapterNum} .question-block[data-question="${questionNum}"]`);
+    if(!questionBlock)return;
+    questionBlock.querySelectorAll('.option').forEach(opt=>opt.classList.remove('correct','wrong','selected'));
+    questionBlock.querySelectorAll('.option').forEach(opt=>{
+      const input=opt.querySelector('input');
+      if(input.value===correctAnswer)opt.classList.add('correct');
+    });
+    if(selected){
+      const selectedOption=selected.closest('.option');
+      if(selected.value===correctAnswer){correct++}else{selectedOption.classList.add('wrong')}
+    }
+  });
+  const percentage=Math.round((correct/total)*100);
+  const resultDiv=document.getElementById(`result${chapterNum}`);
+  const passed=percentage>=70;
+  const lang=getLang();
+  const passTxt=lang==='en'?'PASSED! You are a winner! 🏆':'UMEFAULU! Wewe ni mshindi! 🏆';
+  const failTxt=lang==='en'?'FAILED. Try again! You can do it! 💪':'UMESHINDWA. Jaribu tena! Unaweza! 💪';
+  resultDiv.className=`quiz-result show ${passed?'pass':'fail'}`;
+  resultDiv.innerHTML=`
+    <div class="result-icon">${passed?'🎉':'😔'}</div>
+    <div class="result-score">${correct}/${total} (${percentage}%)</div>
+    <div class="result-text">${passed?passTxt:failTxt}</div>
+  `;
+  if(passed){
+    markChapterDone(chapterNum);
+    resultDiv.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+function resetQuiz(chapterNum){
+  const quizSection=document.getElementById(`quiz${chapterNum}`);
+  if(!quizSection)return;
+  quizSection.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+  quizSection.querySelectorAll('.option').forEach(o=>o.classList.remove('correct','wrong','selected'));
+  const resultDiv=document.getElementById(`result${chapterNum}`);
+  resultDiv.className='quiz-result';
+  resultDiv.innerHTML='';
+}
+
+/* FINAL EXAM */
+function checkFinalExam(){
+  const answers=QUIZ_ANSWERS[5];
+  let correct=0;
+  const total=answers.length;
+  answers.forEach((correctAnswer,index)=>{
+    const questionNum=index+1;
+    const selected=document.querySelector(`input[name="q5_${questionNum}"]:checked`);
+    const questionBlock=document.querySelector(`#finalExam .question-block[data-question="${questionNum}"]`);
+    if(!questionBlock)return;
+    questionBlock.querySelectorAll('.option').forEach(opt=>opt.classList.remove('correct','wrong','selected'));
+    questionBlock.querySelectorAll('.option').forEach(opt=>{
+      const input=opt.querySelector('input');
+      if(input.value===correctAnswer)opt.classList.add('correct');
+    });
+    if(selected){
+      const selectedOption=selected.closest('.option');
+      if(selected.value===correctAnswer){correct++}else{selectedOption.classList.add('wrong')}
+    }
+  });
+  const percentage=Math.round((correct/total)*100);
+  const resultDiv=document.getElementById('finalResult');
+  const passed=percentage>=70;
+  const lang=getLang();
+  const passTxt=lang==='en'?'PASSED! You are a winner! 🎉':'UMEFAULU! Wewe ni mshindi! 🎉';
+  const failTxt=lang==='en'?'FAILED. Try again! You can do it! 💪':'UMESHINDWA. Jaribu tena! Unaweza! 💪';
+  resultDiv.className=`quiz-result show ${passed?'pass':'fail'}`;
+  resultDiv.innerHTML=`
+    <div class="result-icon">${passed?'🏆':'😔'}</div>
+    <div class="result-score">${correct}/${total} (${percentage}%)</div>
+    <div class="result-text">${passed?passTxt:failTxt}</div>
+  `;
+  if(passed){
+    document.getElementById('winnerBanner').classList.add('show');
+    document.getElementById('nextBookBox').classList.add('show');
+    setTimeout(()=>{
+      document.getElementById('winnerBanner').scrollIntoView({behavior:'smooth',block:'center'});
+    },300);
+    markFinalExam(true,percentage);
+  }
+}
+function resetFinalExam(){
+  const finalExam=document.getElementById('finalExam');
+  if(!finalExam)return;
+  finalExam.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+  finalExam.querySelectorAll('.option').forEach(o=>o.classList.remove('correct','wrong','selected'));
+  const resultDiv=document.getElementById('finalResult');
+  resultDiv.className='quiz-result';
+  resultDiv.innerHTML='';
+  document.getElementById('winnerBanner').classList.remove('show');
+  document.getElementById('nextBookBox').classList.remove('show');
+}
+
+/* OPTION HIGHLIGHT */
+document.querySelectorAll('.option input[type="radio"]').forEach(input=>{
+  input.addEventListener('change',function(){
+    const parent=this.closest('.question-block');
+    parent.querySelectorAll('.option').forEach(opt=>opt.classList.remove('selected'));
+    this.closest('.option').classList.add('selected');
+  });
+});
+
+/* INIT */
+document.addEventListener('DOMContentLoaded',function(){
+  const bp=getBookProgress();
+  if(bp.finalExam&&bp.finalExam.passed){
+    document.getElementById('winnerBanner').classList.add('show');
+    document.getElementById('nextBookBox').classList.add('show');
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+<meta name="theme-color" content="#1e3a5f" />
+<meta name="description" content="Duka Lite — Kitabu 1: Hisabati ya Biashara. Mafunzo ya mwingiliano na maswali." />
+<title>Kitabu 1: Hisabati ya Biashara — Duka Lite</title>
+<link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --primary:#1e3a5f;--primary-dark:#0f2a45;--primary-light:#2c5a8c;
+  --secondary:#e67e22;--success:#27ae60;--danger:#e74c3c;
+  --warning:#f39c12;--info:#3498db;--purple:#8e44ad;--teal:#1abc9c;--gold:#f1c40f;
+  --bg-primary:#f5f7fa;--bg-secondary:#ffffff;
+  --text-primary:#2c3e50;--text-secondary:#5d6d7e;--text-muted:#7f8c8d;
+  --border-color:#e0e0e0;
+  --border-radius-sm:8px;--border-radius-md:12px;--border-radius-lg:16px;--border-radius-full:9999px;
+  --shadow-sm:0 1px 2px 0 rgba(0,0,0,.05);
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,.1);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);
+  --shadow-xl:0 20px 25px -5px rgba(0,0,0,.1);
+  --font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+  --header-height:64px;
+}
+[data-theme="dark"]{
+  --bg-primary:#0f172a;--bg-secondary:#1e293b;
+  --text-primary:#f1f5f9;--text-secondary:#cbd5e1;--text-muted:#94a3b8;
+  --border-color:#334155;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--font-family);background:var(--bg-primary);color:var(--text-primary);
+  line-height:1.7;overflow-x:hidden;padding-bottom:40px;
+  transition:background .25s ease,color .25s ease;
+}
+.container{max-width:800px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+.app-header{
+  position:sticky;top:0;z-index:100;background:var(--bg-secondary);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);
+  padding:0 16px;height:var(--header-height);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.app-header .back-link{
+  display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;
+  color:var(--primary);padding:8px 12px;border-radius:var(--border-radius-full);
+  transition:background .15s;white-space:nowrap;
+}
+[data-theme="dark"] .app-header .back-link{color:var(--gold)}
+.app-header .back-link:hover{background:var(--bg-primary)}
+.app-header .back-link i{font-size:.8rem}
+.app-header .book-title-mini{
+  font-size:.85rem;font-weight:700;color:var(--text-primary);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center;
+}
+.app-header .header-actions{display:flex;align-items:center;gap:8px}
+.header-btn{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--border-color);
+  background:var(--bg-secondary);color:var(--text-primary);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s;font-size:1rem;
+}
+.header-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+#langBtn{font-size:.72rem;font-weight:800;letter-spacing:.5px}
+
+/* COVER */
+.book-cover{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;padding:48px 24px 40px;text-align:center;
+  position:relative;overflow:hidden;border-radius:0 0 32px 32px;margin-bottom:24px;
+}
+.book-cover::before{
+  content:'';position:absolute;top:-50%;right:-30%;width:300px;height:300px;
+  background:rgba(255,255,255,.08);border-radius:50%;
+}
+.book-cover::after{
+  content:'';position:absolute;bottom:-30%;left:-20%;width:200px;height:200px;
+  background:rgba(255,255,255,.05);border-radius:50%;
+}
+.book-cover .cover-icon{font-size:4.5rem;margin-bottom:14px;position:relative;z-index:2}
+.book-cover .book-number{
+  display:inline-block;background:rgba(255,255,255,.2);padding:6px 20px;
+  border-radius:9999px;font-size:.8rem;font-weight:700;letter-spacing:2px;
+  margin-bottom:12px;position:relative;z-index:2;
+}
+.book-cover h1{font-size:2.2rem;font-weight:800;margin-bottom:10px;position:relative;z-index:2;line-height:1.2}
+.book-cover .book-subtitle{font-size:.95rem;opacity:.9;margin-bottom:20px;position:relative;z-index:2}
+.book-cover .book-meta{
+  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+  position:relative;z-index:2;margin-top:20px;
+}
+.book-cover .book-meta .meta-item{
+  background:rgba(255,255,255,.15);padding:8px 16px;border-radius:12px;
+  font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px;
+}
+
+/* BOOK PURPOSE */
+.book-purpose{
+  background:var(--bg-secondary);border-radius:var(--border-radius-lg);
+  padding:20px;margin-bottom:24px;border-left:6px solid var(--gold);
+  box-shadow:var(--shadow-md);
+}
+.book-purpose h3{
+  font-size:.95rem;font-weight:800;color:var(--primary);margin-bottom:8px;
+  display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.5px;
+}
+[data-theme="dark"] .book-purpose h3{color:var(--gold)}
+.book-purpose p{font-size:.95rem;color:var(--text-secondary);line-height:1.7}
+
+/* CHAPTER */
+.chapter{
+  background:var(--bg-secondary);border-radius:var(--border-radius-lg);
+  margin-bottom:24px;overflow:hidden;box-shadow:var(--shadow-md);
+  border:1px solid var(--border-color);
+}
+.chapter-header{
+  background:linear-gradient(135deg,var(--primary-light),var(--primary));
+  color:#fff;padding:20px;position:relative;overflow:hidden;
+}
+.chapter-header::before{
+  content:'';position:absolute;top:-50%;right:-20%;width:150px;height:150px;
+  background:rgba(255,255,255,.1);border-radius:50%;
+}
+.chapter-header .chapter-number{
+  display:inline-block;background:rgba(255,255,255,.25);padding:4px 14px;
+  border-radius:9999px;font-size:.72rem;font-weight:700;letter-spacing:1.5px;
+  margin-bottom:8px;position:relative;z-index:2;
+}
+.chapter-header h2{font-size:1.35rem;font-weight:800;position:relative;z-index:2;line-height:1.3}
+.chapter-body{padding:20px}
+
+/* SECTIONS */
+.section-block{margin-bottom:20px}
+.section-block:last-child{margin-bottom:0}
+.section-block h3{
+  font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;padding-bottom:8px;
+  border-bottom:2px solid var(--border-color);
+}
+[data-theme="dark"] .section-block h3{color:var(--gold)}
+.section-block h3 .icon{font-size:1.1rem}
+.section-block p{font-size:.92rem;color:var(--text-secondary);line-height:1.8}
+
+.objectives-list{list-style:none;padding:0}
+.objectives-list li{
+  padding:10px 14px;background:var(--bg-primary);border-radius:var(--border-radius-md);
+  margin-bottom:8px;font-size:.88rem;display:flex;align-items:flex-start;gap:10px;
+  border-left:4px solid var(--success);
+}
+.objectives-list li .check{color:var(--success);font-weight:700;flex-shrink:0}
+
+.key-points-list{list-style:none;padding:0}
+.key-points-list li{
+  padding:8px 14px;margin-bottom:6px;font-size:.88rem;display:flex;
+  align-items:flex-start;gap:10px;color:var(--text-secondary);
+}
+.key-points-list li::before{content:'▸';color:var(--primary);font-weight:700;flex-shrink:0}
+[data-theme="dark"] .key-points-list li::before{color:var(--gold)}
+
+.example-box{
+  background:linear-gradient(135deg,rgba(26,188,156,.08),rgba(39,174,96,.08));
+  border-left:5px solid var(--teal);padding:14px 18px;
+  border-radius:var(--border-radius-md);margin:10px 0;
+}
+.example-box .example-label{
+  font-size:.72rem;font-weight:800;color:var(--teal);text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.example-box p{font-size:.88rem;color:var(--text-secondary);line-height:1.7}
+.example-box p strong{color:var(--primary);font-weight:700}
+[data-theme="dark"] .example-box p strong{color:var(--gold)}
+
+.activities-box{
+  background:linear-gradient(135deg,rgba(52,152,219,.08),rgba(26,115,232,.08));
+  border-left:5px solid var(--info);padding:14px 18px;
+  border-radius:var(--border-radius-md);margin:10px 0;
+}
+.activities-box .activities-label{
+  font-size:.72rem;font-weight:800;color:var(--info);text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.activities-box ol{padding-left:20px;font-size:.88rem;color:var(--text-secondary);line-height:1.8}
+.activities-box ol li{margin-bottom:6px}
+
+/* QUIZ */
+.quiz-section{
+  background:linear-gradient(135deg,rgba(142,68,173,.05),rgba(155,89,182,.05));
+  border-radius:var(--border-radius-lg);padding:20px;margin-top:20px;
+  border:2px dashed var(--purple);
+}
+.quiz-section .quiz-header{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:16px;flex-wrap:wrap;gap:10px;
+}
+.quiz-section .quiz-header h4{
+  font-size:1rem;font-weight:800;color:var(--purple);
+  display:flex;align-items:center;gap:8px;
+}
+.quiz-section .quiz-header .quiz-count{
+  background:var(--purple);color:#fff;padding:4px 12px;
+  border-radius:9999px;font-size:.72rem;font-weight:700;
+}
+.question-block{
+  background:var(--bg-secondary);border-radius:var(--border-radius-md);
+  padding:16px;margin-bottom:14px;border:1px solid var(--border-color);
+  box-shadow:var(--shadow-sm);
+}
+.question-block .question-number{
+  display:inline-block;background:var(--primary);color:#fff;
+  width:26px;height:26px;border-radius:50%;text-align:center;
+  line-height:26px;font-size:.78rem;font-weight:700;margin-right:8px;
+}
+.question-block .question-text{
+  font-size:.92rem;font-weight:600;color:var(--text-primary);
+  margin-bottom:12px;line-height:1.5;
+}
+.option{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:8px;
+  background:var(--bg-primary);border-radius:var(--border-radius-md);
+  border:2px solid transparent;cursor:pointer;transition:all .2s;font-size:.88rem;
+}
+.option:hover{border-color:var(--primary-light);background:rgba(30,58,95,.05)}
+.option.selected{border-color:var(--primary);background:rgba(30,58,95,.08)}
+.option.correct{border-color:var(--success);background:rgba(39,174,96,.1)}
+.option.wrong{border-color:var(--danger);background:rgba(231,76,60,.1)}
+.option input[type="radio"]{
+  width:18px;height:18px;accent-color:var(--primary);cursor:pointer;flex-shrink:0;
+}
+.option .option-letter{font-weight:800;color:var(--primary);min-width:20px;flex-shrink:0}
+[data-theme="dark"] .option .option-letter{color:var(--gold)}
+.option .option-text{color:var(--text-secondary);flex:1}
+
+.quiz-result{
+  margin-top:16px;padding:18px;border-radius:var(--border-radius-md);
+  text-align:center;font-weight:600;display:none;
+}
+.quiz-result.show{display:block}
+.quiz-result.pass{background:linear-gradient(135deg,var(--success),#219a52);color:#fff}
+.quiz-result.fail{background:linear-gradient(135deg,var(--danger),#c0392b);color:#fff}
+.quiz-result .result-icon{font-size:2.5rem;margin-bottom:8px}
+.quiz-result .result-score{font-size:1.8rem;font-weight:800;margin-bottom:4px}
+.quiz-result .result-text{font-size:.95rem;opacity:.95}
+
+.quiz-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{
+  padding:11px 22px;border:none;border-radius:9999px;font-weight:700;font-size:.88rem;
+  cursor:pointer;transition:all .2s;font-family:var(--font-family);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-success{background:linear-gradient(135deg,var(--success),#219a52);color:#fff}
+.btn-success:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-warning{background:var(--warning);color:#fff}
+.btn-warning:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+
+/* FINAL EXAM */
+.final-exam{
+  background:linear-gradient(135deg,var(--gold),#d4a017);
+  border-radius:var(--border-radius-lg);padding:24px;margin-top:24px;
+  box-shadow:var(--shadow-xl);position:relative;overflow:hidden;
+}
+.final-exam::before{
+  content:'';position:absolute;top:-50%;right:-30%;width:250px;height:250px;
+  background:rgba(255,255,255,.15);border-radius:50%;
+}
+.final-exam .final-header{text-align:center;margin-bottom:20px;position:relative;z-index:2}
+.final-exam .final-header .trophy{font-size:3.5rem;margin-bottom:8px}
+.final-exam .final-header h2{
+  font-size:1.6rem;font-weight:800;color:var(--primary-dark);margin-bottom:8px;
+}
+.final-exam .final-header .final-meta{
+  display:inline-block;background:rgba(0,0,0,.1);padding:8px 20px;
+  border-radius:9999px;font-size:.82rem;font-weight:700;color:var(--primary-dark);
+}
+
+/* WINNER */
+.winner-banner{
+  background:linear-gradient(135deg,var(--gold),var(--secondary));
+  border-radius:var(--border-radius-lg);padding:36px 24px;text-align:center;
+  margin:24px 0;box-shadow:var(--shadow-xl);position:relative;overflow:hidden;
+  display:none;animation:winnerIn .6s cubic-bezier(.16,1,.3,1);
+}
+.winner-banner.show{display:block}
+@keyframes winnerIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.winner-banner .winner-trophy{
+  font-size:4.5rem;margin-bottom:12px;animation:bounce 1.5s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.winner-banner h2{font-size:1.8rem;font-weight:800;color:var(--primary-dark);margin-bottom:8px}
+.winner-banner p{font-size:1rem;color:var(--primary-dark);opacity:.9;font-weight:600}
+
+@media(max-width:480px){
+  .book-cover h1{font-size:1.7rem}
+  .book-cover .cover-icon{font-size:3.8rem}
+  .chapter-header h2{font-size:1.15rem}
+  .chapter-body{padding:16px}
+  .final-exam{padding:18px}
+  .final-exam .final-header h2{font-size:1.3rem}
+  .option{padding:9px 11px;font-size:.82rem}
+  .app-header .book-title-mini{display:none}
+}
+</style>
+</head>
+<body data-page="book1">
+
+<!-- HEADER -->
+<header class="app-header">
+  <a class="back-link" href="library.html">
+    <i class="fas fa-arrow-left"></i> <span data-i18n="nav.library">Maktaba</span>
+  </a>
+  <span class="book-title-mini" data-i18n="nav.bookTitle">Kitabu 1: Hisabati ya Biashara</span>
+  <div class="header-actions">
+    <button class="header-btn" id="langBtn" onclick="toggleLang()" aria-label="Language">
+      <span id="langLabel">SW</span>
+    </button>
+    <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Badilisha mwonekano">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+  </div>
+</header>
+
+<!-- COVER -->
+<div class="book-cover">
+  <div class="cover-icon">📘</div>
+  <div class="book-number" data-i18n="cover.number">KITABU 1</div>
+  <h1 data-i18n="cover.title">Hisabati ya Biashara</h1>
+  <p class="book-subtitle" data-i18n="cover.subtitle">Duka Lite Sales Agent Program</p>
+  <div class="book-meta">
+    <div class="meta-item"><i class="fas fa-clock"></i> <span data-i18n="cover.meta1">Saa 2</span></div>
+    <div class="meta-item"><i class="fas fa-book-open"></i> <span data-i18n="cover.meta2">Sura 4</span></div>
+    <div class="meta-item"><i class="fas fa-clipboard-check"></i> <span data-i18n="cover.meta3">Maswali 10 ya Mwisho</span></div>
+    <div class="meta-item"><i class="fas fa-trophy"></i> <span data-i18n="cover.meta4">Alama ya Kupita: 70%</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- BOOK PURPOSE -->
+  <div class="book-purpose">
+    <h3 data-i18n="purpose.title">🎯 Madhumuni ya Kitabu</h3>
+    <p data-i18n="purpose.text">Kufundisha wanafunzi jinsi ya kuhesabu bei, kiasi, faida, hasara, kamisheni na VAT katika biashara za kila siku za Tanzania.</p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CHAPTER 1
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="chapter1">
+    <div class="chapter-header">
+      <span class="chapter-number" data-i18n="ch1.number">SURA 1</span>
+      <h2 data-i18n="ch1.title">Basic Arithmetic</h2>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section-block">
+        <h3><span class="icon">🎯</span> <span data-i18n="ch1.obj.title">Learning Objectives</span></h3>
+        <ul class="objectives-list">
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj1">Add and subtract money correctly.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj2">Multiply prices by quantities.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj3">Divide amounts into equal parts.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj4">Use a calculator to check answers.</span></li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📖</span> <span data-i18n="ch1.content.title">Content</span></h3>
+        <p data-i18n="ch1.content.text">Basic arithmetic is important in every shop. Sales agents must add prices, calculate totals, and give customers the correct change. The four basic operations are addition, subtraction, multiplication, and division. A small mistake can cause a business to lose money, so always check calculations before completing a sale.</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">🔑</span> <span data-i18n="ch1.keys.title">Key Points</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch1.key1">Addition (+): Combining amounts.</li>
+          <li data-i18n="ch1.key2">Subtraction (−): Finding the difference.</li>
+          <li data-i18n="ch1.key3">Multiplication (×): Finding the cost of several items.</li>
+          <li data-i18n="ch1.key4">Division (÷): Sharing an amount equally.</li>
+          <li data-i18n="ch1.key5">Always confirm calculations.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">💡</span> <span data-i18n="ch1.example.title">Real-Life Example</span></h3>
+        <div class="example-box">
+          <div class="example-label" data-i18n="ch1.example.label">📌 Example</div>
+          <p data-i18n="ch1.example.p1">A customer buys <strong>2 packets of sugar at TZS 3,000 each</strong> and <strong>1 packet of salt at TZS 1,000</strong>.</p>
+          <p data-i18n="ch1.example.p2">Total = (2 × 3,000) + 1,000 = <strong>TZS 7,000</strong>.</p>
+          <p data-i18n="ch1.example.p3">Customer pays TZS 10,000. Change = 10,000 − 7,000 = <strong>TZS 3,000</strong>.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">✏️</span> <span data-i18n="ch1.act.title">Practical Activities</span></h3>
+        <div class="activities-box">
+          <div class="activities-label" data-i18n="ch1.act.label">📝 Practice</div>
+          <ol>
+            <li data-i18n="ch1.act1">Calculate the total cost of 3 packets of rice at TZS 2,500 each.</li>
+            <li data-i18n="ch1.act2">A customer pays TZS 20,000 for goods worth TZS 16,500. Calculate the change.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- QUIZ 1 -->
+      <div class="quiz-section" id="quiz1">
+        <div class="quiz-header">
+          <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
+          <span class="quiz-count" data-i18n="quiz.count">Maswali 5</span>
+        </div>
+
+        <div class="question-block" data-question="1">
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q1.q1">You sell 2 packets of sugar at TZS 3,000 each. What is the total?</span></div>
+          <label class="option"><input type="radio" name="q1_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q1.a">TZS 3,000</span></label>
+          <label class="option"><input type="radio" name="q1_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q1.b">TZS 5,000</span></label>
+          <label class="option"><input type="radio" name="q1_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q1.c">TZS 6,000</span></label>
+          <label class="option"><input type="radio" name="q1_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q1.d">TZS 9,000</span></label>
+        </div>
+
+        <div class="question-block" data-question="2">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q1.q2">A customer buys goods worth TZS 7,500 and pays TZS 10,000. What is the change?</span></div>
+          <label class="option"><input type="radio" name="q1_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q2.a">TZS 1,500</span></label>
+          <label class="option"><input type="radio" name="q1_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q2.b">TZS 2,000</span></label>
+          <label class="option"><input type="radio" name="q1_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q2.c">TZS 2,500</span></label>
+          <label class="option"><input type="radio" name="q1_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q2.d">TZS 3,500</span></label>
+        </div>
+
+        <div class="question-block" data-question="3">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q1.q3">Four customers share TZS 20,000 equally. How much does each receive?</span></div>
+          <label class="option"><input type="radio" name="q1_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q3.a">TZS 2,000</span></label>
+          <label class="option"><input type="radio" name="q1_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q3.b">TZS 4,000</span></label>
+          <label class="option"><input type="radio" name="q1_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q3.c">TZS 5,000</span></label>
+          <label class="option"><input type="radio" name="q1_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q3.d">TZS 10,000</span></label>
+        </div>
+
+        <div class="question-block" data-question="4">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q1.q4">What is 5 × 2,000?</span></div>
+          <label class="option"><input type="radio" name="q1_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q4.a">5,000</span></label>
+          <label class="option"><input type="radio" name="q1_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q4.b">7,000</span></label>
+          <label class="option"><input type="radio" name="q1_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q4.c">10,000</span></label>
+          <label class="option"><input type="radio" name="q1_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q4.d">12,000</span></label>
+        </div>
+
+        <div class="question-block" data-question="5">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q1.q5">A customer buys goods worth TZS 4,500 and TZS 3,500. What is the total?</span></div>
+          <label class="option"><input type="radio" name="q1_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q5.a">TZS 6,000</span></label>
+          <label class="option"><input type="radio" name="q1_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q5.b">TZS 7,000</span></label>
+          <label class="option"><input type="radio" name="q1_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q5.c">TZS 8,000</span></label>
+          <label class="option"><input type="radio" name="q1_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q5.d">TZS 9,000</span></label>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-success" onclick="checkQuiz(1)">
+            <i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span>
+          </button>
+          <button class="btn btn-warning" onclick="resetQuiz(1)">
+            <i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span>
+          </button>
+        </div>
+        <div class="quiz-result" id="result1"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CHAPTER 2
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="chapter2">
+    <div class="chapter-header">
+      <span class="chapter-number" data-i18n="ch2.number">SURA 2</span>
+      <h2 data-i18n="ch2.title">Understanding Price, Cost, and Profit</h2>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section-block">
+        <h3><span class="icon">🎯</span> <span data-i18n="ch2.obj.title">Learning Objectives</span></h3>
+        <ul class="objectives-list">
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj1">Explain cost price and selling price.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj2">Calculate business profit.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj3">Identify a business loss.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj4">Calculate the selling price needed to make a profit.</span></li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📖</span> <span data-i18n="ch2.content.title">Content</span></h3>
+        <p data-i18n="ch2.content.text">Every business buys products at a certain price and sells them to customers. The amount paid to obtain a product is called the cost price. The amount charged to the customer is the selling price. Profit occurs when the selling price is higher than the cost price. A loss occurs when the selling price is lower than the cost price.</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">🔑</span> <span data-i18n="ch2.keys.title">Key Points</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch2.key1">Cost Price (CP): The amount spent to buy a product.</li>
+          <li data-i18n="ch2.key2">Selling Price (SP): The amount received from selling it.</li>
+          <li data-i18n="ch2.key3">Profit = SP − CP.</li>
+          <li data-i18n="ch2.key4">Loss = CP − SP.</li>
+          <li data-i18n="ch2.key5">Understand expenses before calculating actual profit.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">💡</span> <span data-i18n="ch2.example.title">Real-Life Example</span></h3>
+        <div class="example-box">
+          <div class="example-label" data-i18n="ch2.example.label">📌 Example</div>
+          <p data-i18n="ch2.example.p1">A shop buys a 1kg packet of rice for <strong>TZS 2,000</strong> and sells it for <strong>TZS 2,500</strong>.</p>
+          <p data-i18n="ch2.example.p2">Profit = 2,500 − 2,000 = <strong>TZS 500</strong>.</p>
+          <p data-i18n="ch2.example.p3">If sold for TZS 1,800, loss = <strong>TZS 200</strong>.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">✏️</span> <span data-i18n="ch2.act.title">Practical Activities</span></h3>
+        <div class="activities-box">
+          <div class="activities-label" data-i18n="ch2.act.label">📝 Practice</div>
+          <ol>
+            <li data-i18n="ch2.act1">A shop buys milk for TZS 1,500 and sells it for TZS 2,000. Calculate the profit.</li>
+            <li data-i18n="ch2.act2">A product costs TZS 5,000. Suggest a selling price that gives TZS 1,000 profit.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- QUIZ 2 -->
+      <div class="quiz-section" id="quiz2">
+        <div class="quiz-header">
+          <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
+          <span class="quiz-count" data-i18n="quiz.count">Maswali 5</span>
+        </div>
+
+        <div class="question-block" data-question="1">
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q2.q1">A shop buys sugar for TZS 4,000 and sells it for TZS 5,000. What is the profit?</span></div>
+          <label class="option"><input type="radio" name="q2_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q1.a">TZS 500</span></label>
+          <label class="option"><input type="radio" name="q2_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q1.b">TZS 1,000</span></label>
+          <label class="option"><input type="radio" name="q2_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q1.c">TZS 4,000</span></label>
+          <label class="option"><input type="radio" name="q2_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q1.d">TZS 9,000</span></label>
+        </div>
+
+        <div class="question-block" data-question="2">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q2.q2">A product costs TZS 6,000 but is sold for TZS 5,000. What happened?</span></div>
+          <label class="option"><input type="radio" name="q2_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q2.a">Profit of TZS 1,000</span></label>
+          <label class="option"><input type="radio" name="q2_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q2.b">Profit of TZS 5,000</span></label>
+          <label class="option"><input type="radio" name="q2_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q2.c">Loss of TZS 1,000</span></label>
+          <label class="option"><input type="radio" name="q2_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q2.d">No profit or loss</span></label>
+        </div>
+
+        <div class="question-block" data-question="3">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q2.q3">What does cost price mean?</span></div>
+          <label class="option"><input type="radio" name="q2_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q3.a">The price paid to buy a product</span></label>
+          <label class="option"><input type="radio" name="q2_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q3.b">The price advertised to customers</span></label>
+          <label class="option"><input type="radio" name="q2_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q3.c">The customer's change</span></label>
+          <label class="option"><input type="radio" name="q2_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q3.d">The agent's commission</span></label>
+        </div>
+
+        <div class="question-block" data-question="4">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q2.q4">A product costs TZS 3,000. The shop wants TZS 700 profit. What should the selling price be?</span></div>
+          <label class="option"><input type="radio" name="q2_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q4.a">TZS 2,300</span></label>
+          <label class="option"><input type="radio" name="q2_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q4.b">TZS 3,000</span></label>
+          <label class="option"><input type="radio" name="q2_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q4.c">TZS 3,500</span></label>
+          <label class="option"><input type="radio" name="q2_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q4.d">TZS 3,700</span></label>
+        </div>
+
+        <div class="question-block" data-question="5">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q2.q5">A shop buys 10 packets at TZS 1,000 each. What is the total buying cost?</span></div>
+          <label class="option"><input type="radio" name="q2_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q5.a">TZS 1,000</span></label>
+          <label class="option"><input type="radio" name="q2_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q5.b">TZS 5,000</span></label>
+          <label class="option"><input type="radio" name="q2_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q5.c">TZS 10,000</span></label>
+          <label class="option"><input type="radio" name="q2_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q5.d">TZS 20,000</span></label>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-success" onclick="checkQuiz(2)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
+          <button class="btn btn-warning" onclick="resetQuiz(2)"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+        </div>
+        <div class="quiz-result" id="result2"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CHAPTER 3
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="chapter3">
+    <div class="chapter-header">
+      <span class="chapter-number" data-i18n="ch3.number">SURA 3</span>
+      <h2 data-i18n="ch3.title">Quantity and Total Sales</h2>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section-block">
+        <h3><span class="icon">🎯</span> <span data-i18n="ch3.obj.title">Learning Objectives</span></h3>
+        <ul class="objectives-list">
+          <li><span class="check">✓</span> <span data-i18n="ch3.obj1">Calculate the total price using quantity and unit price.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch3.obj2">Understand fractions and decimal quantities.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch3.obj3">Calculate prices for different measurements.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch3.obj4">Enter quantities accurately when recording sales.</span></li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📖</span> <span data-i18n="ch3.content.title">Content</span></h3>
+        <p data-i18n="ch3.content.text">Customers do not always buy one complete product. They may purchase 250 grams of rice, half a litre of milk, or several kilograms of sugar. To calculate a sale, multiply the quantity by the price per unit. Agents must understand common measurements such as kilograms, litres, packets, bottles, and individual items.</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">🔑</span> <span data-i18n="ch3.keys.title">Key Points</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch3.key1">Total = Quantity × Unit Price.</li>
+          <li data-i18n="ch3.key2">0.25 = One quarter.</li>
+          <li data-i18n="ch3.key3">0.5 = One half.</li>
+          <li data-i18n="ch3.key4">1.0 = One whole unit.</li>
+          <li data-i18n="ch3.key5">2kg = Two kilograms.</li>
+          <li data-i18n="ch3.key6">5kg = Five kilograms.</li>
+          <li data-i18n="ch3.key7">Always confirm the measurement before recording a sale.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">💡</span> <span data-i18n="ch3.example.title">Real-Life Example</span></h3>
+        <div class="example-box">
+          <div class="example-label" data-i18n="ch3.example.label">📌 Example</div>
+          <p data-i18n="ch3.example.p1">A customer buys <strong>2kg of rice at TZS 2,500 per kg</strong>.</p>
+          <p data-i18n="ch3.example.p2">Total = 2 × 2,500 = <strong>TZS 5,000</strong>.</p>
+          <p data-i18n="ch3.example.p3">Another customer buys <strong>0.5 litres of milk at TZS 2,000 per litre</strong>.</p>
+          <p data-i18n="ch3.example.p4">Total = 0.5 × 2,000 = <strong>TZS 1,000</strong>.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">✏️</span> <span data-i18n="ch3.act.title">Practical Activities</span></h3>
+        <div class="activities-box">
+          <div class="activities-label" data-i18n="ch3.act.label">📝 Practice</div>
+          <ol>
+            <li data-i18n="ch3.act1">Calculate the price of 0.5kg of sugar when 1kg costs TZS 3,000.</li>
+            <li data-i18n="ch3.act2">Calculate the cost of 5 litres of milk at TZS 2,500 per litre.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- QUIZ 3 -->
+      <div class="quiz-section" id="quiz3">
+        <div class="quiz-header">
+          <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
+          <span class="quiz-count" data-i18n="quiz.count">Maswali 5</span>
+        </div>
+
+        <div class="question-block" data-question="1">
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q3.q1">One kilogram of rice costs TZS 2,000. How much does 2kg cost?</span></div>
+          <label class="option"><input type="radio" name="q3_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q1.a">TZS 1,000</span></label>
+          <label class="option"><input type="radio" name="q3_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q1.b">TZS 2,000</span></label>
+          <label class="option"><input type="radio" name="q3_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q1.c">TZS 4,000</span></label>
+          <label class="option"><input type="radio" name="q3_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q1.d">TZS 6,000</span></label>
+        </div>
+
+        <div class="question-block" data-question="2">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q3.q2">One litre of milk costs TZS 2,000. What is the cost of 0.5 litres?</span></div>
+          <label class="option"><input type="radio" name="q3_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q2.a">TZS 500</span></label>
+          <label class="option"><input type="radio" name="q3_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q2.b">TZS 1,000</span></label>
+          <label class="option"><input type="radio" name="q3_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q2.c">TZS 1,500</span></label>
+          <label class="option"><input type="radio" name="q3_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q2.d">TZS 2,000</span></label>
+        </div>
+
+        <div class="question-block" data-question="3">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q3.q3">What does 0.25 represent?</span></div>
+          <label class="option"><input type="radio" name="q3_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q3.a">One quarter</span></label>
+          <label class="option"><input type="radio" name="q3_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q3.b">One half</span></label>
+          <label class="option"><input type="radio" name="q3_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q3.c">One whole</span></label>
+          <label class="option"><input type="radio" name="q3_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q3.d">Two whole units</span></label>
+        </div>
+
+        <div class="question-block" data-question="4">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q3.q4">A bottle costs TZS 1,500. What is the price of 4 bottles?</span></div>
+          <label class="option"><input type="radio" name="q3_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q4.a">TZS 3,000</span></label>
+          <label class="option"><input type="radio" name="q3_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q4.b">TZS 4,500</span></label>
+          <label class="option"><input type="radio" name="q3_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q4.c">TZS 6,000</span></label>
+          <label class="option"><input type="radio" name="q3_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q4.d">TZS 7,500</span></label>
+        </div>
+
+        <div class="question-block" data-question="5">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q3.q5">A customer buys 3kg of rice at TZS 2,500 per kilogram. What is the total?</span></div>
+          <label class="option"><input type="radio" name="q3_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q5.a">TZS 5,000</span></label>
+          <label class="option"><input type="radio" name="q3_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q5.b">TZS 6,000</span></label>
+          <label class="option"><input type="radio" name="q3_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q5.c">TZS 7,500</span></label>
+          <label class="option"><input type="radio" name="q3_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q5.d">TZS 10,000</span></label>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-success" onclick="checkQuiz(3)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
+          <button class="btn btn-warning" onclick="resetQuiz(3)"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+        </div>
+        <div class="quiz-result" id="result3"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       CHAPTER 4
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="chapter" id="chapter4">
+    <div class="chapter-header">
+      <span class="chapter-number" data-i18n="ch4.number">SURA 4</span>
+      <h2 data-i18n="ch4.title">Commission and VAT</h2>
+    </div>
+    <div class="chapter-body">
+
+      <div class="section-block">
+        <h3><span class="icon">🎯</span> <span data-i18n="ch4.obj.title">Learning Objectives</span></h3>
+        <ul class="objectives-list">
+          <li><span class="check">✓</span> <span data-i18n="ch4.obj1">Explain sales commission.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch4.obj2">Calculate a 5% sales commission.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch4.obj3">Calculate 18% VAT on a taxable amount.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch4.obj4">Distinguish commission from VAT.</span></li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📖</span> <span data-i18n="ch4.content.title">Content</span></h3>
+        <p data-i18n="ch4.content.text">Commission is money earned by a sales agent for successfully completing qualifying sales. Under the Duka Lite Sales Agent Program, the commission rate is 5%. VAT means Value Added Tax. Tanzania has a standard VAT rate of 18% for applicable taxable supplies. Not every business or transaction should automatically add VAT; the business must follow applicable tax registration and invoicing requirements.</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">🔑</span> <span data-i18n="ch4.keys.title">Key Points</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch4.key1">Commission = Eligible sales × 5%.</li>
+          <li data-i18n="ch4.key2">5% = 5 ÷ 100 = 0.05.</li>
+          <li data-i18n="ch4.key3">VAT = Applicable taxable amount × 18%.</li>
+          <li data-i18n="ch4.key4">18% = 0.18.</li>
+          <li data-i18n="ch4.key5">Commission is agent earnings.</li>
+          <li data-i18n="ch4.key6">VAT is a tax, not agent earnings.</li>
+          <li data-i18n="ch4.key7">Never collect or add VAT without following the business's approved pricing and tax arrangements.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">💡</span> <span data-i18n="ch4.example.title">Real-Life Example</span></h3>
+        <div class="example-box">
+          <div class="example-label" data-i18n="ch4.example.label">📌 Example</div>
+          <p data-i18n="ch4.example.p1">A Duka Lite agent completes qualifying sales worth <strong>TZS 100,000</strong>.</p>
+          <p data-i18n="ch4.example.p2">Commission = 100,000 × 5% = <strong>TZS 5,000</strong>.</p>
+          <p data-i18n="ch4.example.p3">For a VAT example: a VAT-registered business has a taxable price of TZS 100,000 before VAT.</p>
+          <p data-i18n="ch4.example.p4">VAT = 100,000 × 18% = <strong>TZS 18,000</strong>.</p>
+          <p data-i18n="ch4.example.p5">Total including VAT = <strong>TZS 118,000</strong>.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">✏️</span> <span data-i18n="ch4.act.title">Practical Activities</span></h3>
+        <div class="activities-box">
+          <div class="activities-label" data-i18n="ch4.act.label">📝 Practice</div>
+          <ol>
+            <li data-i18n="ch4.act1">Calculate your commission on sales worth TZS 200,000.</li>
+            <li data-i18n="ch4.act2">Calculate 18% VAT on a taxable amount of TZS 50,000.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- QUIZ 4 -->
+      <div class="quiz-section" id="quiz4">
+        <div class="quiz-header">
+          <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
+          <span class="quiz-count" data-i18n="quiz.count">Maswali 5</span>
+        </div>
+
+        <div class="question-block" data-question="1">
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q4.q1">An agent makes eligible sales of TZS 100,000. How much is the 5% commission?</span></div>
+          <label class="option"><input type="radio" name="q4_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q1.a">TZS 500</span></label>
+          <label class="option"><input type="radio" name="q4_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q1.b">TZS 2,000</span></label>
+          <label class="option"><input type="radio" name="q4_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q1.c">TZS 5,000</span></label>
+          <label class="option"><input type="radio" name="q4_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q1.d">TZS 10,000</span></label>
+        </div>
+
+        <div class="question-block" data-question="2">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q4.q2">An agent makes sales worth TZS 200,000. What is the commission?</span></div>
+          <label class="option"><input type="radio" name="q4_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q2.a">TZS 5,000</span></label>
+          <label class="option"><input type="radio" name="q4_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q2.b">TZS 10,000</span></label>
+          <label class="option"><input type="radio" name="q4_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q2.c">TZS 20,000</span></label>
+          <label class="option"><input type="radio" name="q4_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q2.d">TZS 50,000</span></label>
+        </div>
+
+        <div class="question-block" data-question="3">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q4.q3">What is the standard VAT rate used in this lesson?</span></div>
+          <label class="option"><input type="radio" name="q4_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q3.a">5%</span></label>
+          <label class="option"><input type="radio" name="q4_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q3.b">10%</span></label>
+          <label class="option"><input type="radio" name="q4_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q3.c">16%</span></label>
+          <label class="option"><input type="radio" name="q4_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q3.d">18%</span></label>
+        </div>
+
+        <div class="question-block" data-question="4">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q4.q4">What is 18% of TZS 100,000?</span></div>
+          <label class="option"><input type="radio" name="q4_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q4.a">TZS 5,000</span></label>
+          <label class="option"><input type="radio" name="q4_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q4.b">TZS 10,000</span></label>
+          <label class="option"><input type="radio" name="q4_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q4.c">TZS 18,000</span></label>
+          <label class="option"><input type="radio" name="q4_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q4.d">TZS 28,000</span></label>
+        </div>
+
+        <div class="question-block" data-question="5">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q4.q5">What is the main difference between commission and VAT?</span></div>
+          <label class="option"><input type="radio" name="q4_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q5.a">They are the same thing</span></label>
+          <label class="option"><input type="radio" name="q4_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q5.b">Commission is agent earnings; VAT is a tax</span></label>
+          <label class="option"><input type="radio" name="q4_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q5.c">VAT belongs to the agent</span></label>
+          <label class="option"><input type="radio" name="q4_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q5.d">Commission is always paid by customers</span></label>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-success" onclick="checkQuiz(4)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
+          <button class="btn btn-warning" onclick="resetQuiz(4)"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+        </div>
+        <div class="quiz-result" id="result4"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       FINAL EXAM
+       ══════════════════════════════════════════════════════════════ -->
+  <div class="final-exam" id="finalExam">
+    <div class="final-header">
+      <div class="trophy">🏆</div>
+      <h2 data-i18n="final.title">Mtihani wa Mwisho</h2>
+      <div class="final-meta" data-i18n="final.meta">Maswali 10 | Alama ya Kupita: 70%</div>
+    </div>
+
+    <div class="quiz-section" style="background:rgba(255,255,255,.9);border:2px dashed var(--primary)">
+
+      <div class="question-block" data-question="1">
+        <div class="question-text"><span class="question-number">1</span> <span data-i18n="q5.q1">A customer buys three packets at TZS 2,000 each. What is the total?</span></div>
+        <label class="option"><input type="radio" name="q5_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q1.a">TZS 4,000</span></label>
+        <label class="option"><input type="radio" name="q5_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q1.b">TZS 5,000</span></label>
+        <label class="option"><input type="radio" name="q5_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q1.c">TZS 6,000</span></label>
+        <label class="option"><input type="radio" name="q5_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q1.d">TZS 8,000</span></label>
+      </div>
+
+      <div class="question-block" data-question="2">
+        <div class="question-text"><span class="question-number">2</span> <span data-i18n="q5.q2">Goods cost TZS 8,000 and sell for TZS 10,000. What is the profit?</span></div>
+        <label class="option"><input type="radio" name="q5_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q2.a">TZS 1,000</span></label>
+        <label class="option"><input type="radio" name="q5_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q2.b">TZS 2,000</span></label>
+        <label class="option"><input type="radio" name="q5_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q2.c">TZS 8,000</span></label>
+        <label class="option"><input type="radio" name="q5_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q2.d">TZS 18,000</span></label>
+      </div>
+
+      <div class="question-block" data-question="3">
+        <div class="question-text"><span class="question-number">3</span> <span data-i18n="q5.q3">A customer pays TZS 20,000 for goods worth TZS 13,500. What is the change?</span></div>
+        <label class="option"><input type="radio" name="q5_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q3.a">TZS 5,500</span></label>
+        <label class="option"><input type="radio" name="q5_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q3.b">TZS 6,000</span></label>
+        <label class="option"><input type="radio" name="q5_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q3.c">TZS 6,500</span></label>
+        <label class="option"><input type="radio" name="q5_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q3.d">TZS 7,500</span></label>
+      </div>
+
+      <div class="question-block" data-question="4">
+        <div class="question-text"><span class="question-number">4</span> <span data-i18n="q5.q4">One litre of milk costs TZS 3,000. What does 0.5 litres cost?</span></div>
+        <label class="option"><input type="radio" name="q5_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q4.a">TZS 500</span></label>
+        <label class="option"><input type="radio" name="q5_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q4.b">TZS 1,000</span></label>
+        <label class="option"><input type="radio" name="q5_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q4.c">TZS 1,500</span></label>
+        <label class="option"><input type="radio" name="q5_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q4.d">TZS 3,000</span></label>
+      </div>
+
+      <div class="question-block" data-question="5">
+        <div class="question-text"><span class="question-number">5</span> <span data-i18n="q5.q5">What is the selling price if the buying cost is TZS 5,000 and the desired profit is TZS 1,500?</span></div>
+        <label class="option"><input type="radio" name="q5_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q5.a">TZS 3,500</span></label>
+        <label class="option"><input type="radio" name="q5_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q5.b">TZS 5,500</span></label>
+        <label class="option"><input type="radio" name="q5_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q5.c">TZS 6,000</span></label>
+        <label class="option"><input type="radio" name="q5_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q5.d">TZS 6,500</span></label>
+      </div>
+
+      <div class="question-block" data-question="6">
+        <div class="question-text"><span class="question-number">6</span> <span data-i18n="q5.q6">Calculate 5% commission on TZS 300,000.</span></div>
+        <label class="option"><input type="radio" name="q5_6" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q6.a">TZS 5,000</span></label>
+        <label class="option"><input type="radio" name="q5_6" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q6.b">TZS 10,000</span></label>
+        <label class="option"><input type="radio" name="q5_6" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q6.c">TZS 15,000</span></label>
+        <label class="option"><input type="radio" name="q5_6" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q6.d">TZS 30,000</span></label>
+      </div>
+
+      <div class="question-block" data-question="7">
+        <div class="question-text"><span class="question-number">7</span> <span data-i18n="q5.q7">What is 18% VAT on TZS 50,000?</span></div>
+        <label class="option"><input type="radio" name="q5_7" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q7.a">TZS 5,000</span></label>
+        <label class="option"><input type="radio" name="q5_7" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q7.b">TZS 8,000</span></label>
+        <label class="option"><input type="radio" name="q5_7" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q7.c">TZS 9,000</span></label>
+        <label class="option"><input type="radio" name="q5_7" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q7.d">TZS 18,000</span></label>
+      </div>
+
+      <div class="question-block" data-question="8">
+        <div class="question-text"><span class="question-number">8</span> <span data-i18n="q5.q8">What does 0.25kg mean?</span></div>
+        <label class="option"><input type="radio" name="q5_8" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q8.a">One quarter of a kilogram</span></label>
+        <label class="option"><input type="radio" name="q5_8" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q8.b">Half a kilogram</span></label>
+        <label class="option"><input type="radio" name="q5_8" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q8.c">Two kilograms</span></label>
+        <label class="option"><input type="radio" name="q5_8" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q8.d">Five kilograms</span></label>
+      </div>
+
+      <div class="question-block" data-question="9">
+        <div class="question-text"><span class="question-number">9</span> <span data-i18n="q5.q9">A shop buys 5 bottles at TZS 2,000 each and sells all for TZS 12,500. What is the profit?</span></div>
+        <label class="option"><input type="radio" name="q5_9" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q9.a">TZS 1,000</span></label>
+        <label class="option"><input type="radio" name="q5_9" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q9.b">TZS 2,500</span></label>
+        <label class="option"><input type="radio" name="q5_9" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q9.c">TZS 5,000</span></label>
+        <label class="option"><input type="radio" name="q5_9" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q9.d">TZS 10,000</span></label>
+      </div>
+
+      <div class="question-block" data-question="10">
+        <div class="question-text"><span class="question-number">10</span> <span data-i18n="q5.q10">Which calculation gives total sales?</span></div>
+        <label class="option"><input type="radio" name="q5_10" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q10.a">Quantity + Unit Price</span></label>
+        <label class="option"><input type="radio" name="q5_10" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q10.b">Quantity − Unit Price</span></label>
+        <label class="option"><input type="radio" name="q5_10" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q10.c">Quantity × Unit Price</span></label>
+        <label class="option"><input type="radio" name="q5_10" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q10.d">Quantity ÷ Unit Price</span></label>
+      </div>
+
+      <div class="quiz-actions">
+        <button class="btn btn-success" onclick="checkFinalExam()"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
+        <button class="btn btn-warning" onclick="resetFinalExam()"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+      </div>
+      <div class="quiz-result" id="finalResult"></div>
+    </div>
+  </div>
+
+  <!-- WINNER -->
+  <div class="winner-banner" id="winnerBanner">
+    <div class="winner-trophy">🏆</div>
+    <h2 data-i18n="winner.title">HONGERA!</h2>
+    <p data-i18n="winner.p1">Umefaulu mtihani wa mwisho! Sasa wewe ni mwanafunzi aliyethibitishwa wa Hisabati ya Biashara.</p>
+    <p style="margin-top:10px;font-size:.9rem" data-i18n="winner.p2">🎉 Unaweza kuendelea na Kitabu 2: Duka Lite POS!</p>
+  </div>
+
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   LANGUAGE — EN + SW
+   ══════════════════════════════════════════════════════════════ */
+const LS_LANG='duka-lang';
+const TRANSLATIONS={
+  sw:{
+    'nav.library':'Maktaba',
+    'nav.bookTitle':'Kitabu 1: Hisabati ya Biashara',
+    'cover.number':'KITABU 1',
+    'cover.title':'Hisabati ya Biashara',
+    'cover.subtitle':'Duka Lite Sales Agent Program',
+    'cover.meta1':'Saa 2',
+    'cover.meta2':'Sura 4',
+    'cover.meta3':'Maswali 10 ya Mwisho',
+    'cover.meta4':'Alama ya Kupita: 70%',
+    'purpose.title':'🎯 Madhumuni ya Kitabu',
+    'purpose.text':'Kufundisha wanafunzi jinsi ya kuhesabu bei, kiasi, faida, hasara, kamisheni na VAT katika biashara za kila siku za Tanzania.',
+
+    /* Chapter 1 */
+    'ch1.number':'SURA 1',
+    'ch1.title':'Basic Arithmetic',
+    'ch1.obj.title':'Malengo ya Kujifunza',
+    'ch1.obj1':'Jumlisha na toa fedha kwa usahihi.',
+    'ch1.obj2':'Zidisha bei kwa kiasi.',
+    'ch1.obj3':'Gawanya fedha kwa sehemu sawa.',
+    'ch1.obj4':'Tumia kikokotoo kuthibitisha majibu.',
+    'ch1.content.title':'Maudhui',
+    'ch1.content.text':'Hesabu za msingi ni muhimu katika kila duka. Mawakala wa mauzo lazima wajumlishe bei, wahesabu jumla, na kumpa mteja chenji sahihi. Operesheni nne za msingi ni kujumlisha, kutoa, kuzidisha, na kugawanya. Kosa dogo linaweza kusababisha biashara kupoteza fedha, kwa hiyo kila mara thibitisha hesabu kabla ya kukamilisha mauzo.',
+    'ch1.keys.title':'Mambo Muhimu',
+    'ch1.key1':'Kujumlisha (+): Kuchanganya fedha.',
+    'ch1.key2':'Kutoa (−): Kupata tofauti.',
+    'ch1.key3':'Kuzidisha (×): Kupata gharama ya vitu kadhaa.',
+    'ch1.key4':'Kugawanya (÷): Kugawana fedha kwa usawa.',
+    'ch1.key5':'Kila mara thibitisha hesabu.',
+    'ch1.example.title':'Mfano wa Maisha Halisi',
+    'ch1.example.label':'📌 Mfano',
+    'ch1.example.p1':'Mteja ananunua <strong>pakiti 2 za sukari kwa TZS 3,000 kila moja</strong> na <strong>pakiti 1 ya chumvi kwa TZS 1,000</strong>.',
+    'ch1.example.p2':'Jumla = (2 × 3,000) + 1,000 = <strong>TZS 7,000</strong>.',
+    'ch1.example.p3':'Mteja analipa TZS 10,000. Chenji = 10,000 − 7,000 = <strong>TZS 3,000</strong>.',
+    'ch1.act.title':'Shughuli za Vitendo',
+    'ch1.act.label':'📝 Mazoezi',
+    'ch1.act1':'Hesabu gharama ya jumla ya pakiti 3 za mchele kwa TZS 2,500 kila moja.',
+    'ch1.act2':'Mteja analipa TZS 20,000 kwa bidhaa zenye thamani ya TZS 16,500. Hesabu chenji.',
+    'quiz.title':'Maswali ya Sura',
+    'quiz.count':'Maswali 5',
+    'btn.check':'Angalia Majibu',
+    'btn.retry':'Jaribu Tena',
+
+    /* Q1 */
+    'q1.q1':'Unauza pakiti 2 za sukari kwa TZS 3,000 kila moja. Jumla ni ngapi?',
+    'q1.q1.a':'TZS 3,000','q1.q1.b':'TZS 5,000','q1.q1.c':'TZS 6,000','q1.q1.d':'TZS 9,000',
+    'q1.q2':'Mteja ananunua bidhaa zenye thamani ya TZS 7,500 na analipa TZS 10,000. Chenji ni ngapi?',
+    'q1.q2.a':'TZS 1,500','q1.q2.b':'TZS 2,000','q1.q2.c':'TZS 2,500','q1.q2.d':'TZS 3,500',
+    'q1.q3':'Wateja wanne wanagawana TZS 20,000 kwa usawa. Kila mmoja anapata kiasi gani?',
+    'q1.q3.a':'TZS 2,000','q1.q3.b':'TZS 4,000','q1.q3.c':'TZS 5,000','q1.q3.d':'TZS 10,000',
+    'q1.q4':'5 × 2,000 ni ngapi?',
+    'q1.q4.a':'5,000','q1.q4.b':'7,000','q1.q4.c':'10,000','q1.q4.d':'12,000',
+    'q1.q5':'Mteja ananunua bidhaa zenye thamani ya TZS 4,500 na TZS 3,500. Jumla ni ngapi?',
+    'q1.q5.a':'TZS 6,000','q1.q5.b':'TZS 7,000','q1.q5.c':'TZS 8,000','q1.q5.d':'TZS 9,000',
+
+    /* Chapter 2 */
+    'ch2.number':'SURA 2',
+    'ch2.title':'Kuelewa Bei, Gharama, na Faida',
+    'ch2.obj.title':'Malengo ya Kujifunza',
+    'ch2.obj1':'Eleza bei ya gharama na bei ya kuuza.',
+    'ch2.obj2':'Hesabu faida ya biashara.',
+    'ch2.obj3':'Tambua hasara ya biashara.',
+    'ch2.obj4':'Hesabu bei ya kuuza inayohitajika kupata faida.',
+    'ch2.content.title':'Maudhui',
+    'ch2.content.text':'Kila biashara inanunua bidhaa kwa bei fulani na kuziuza kwa wateja. Kiasi kinacholipwa kupata bidhaa kinaitwa bei ya gharama. Kiasi kinachotozwa mteja ni bei ya kuuza. Faida hutokea bei ya kuuza ikiwa juu kuliko bei ya gharama. Hasara hutokea bei ya kuuza ikiwa chini kuliko bei ya gharama.',
+    'ch2.keys.title':'Mambo Muhimu',
+    'ch2.key1':'Bei ya Gharama (CP): Kiasi kilichotumika kununua bidhaa.',
+    'ch2.key2':'Bei ya Kuuza (SP): Kiasi kilichopatikana kwa kuiuza.',
+    'ch2.key3':'Faida = SP − CP.',
+    'ch2.key4':'Hasara = CP − SP.',
+    'ch2.key5':'Elewa gharama kabla ya kuhesabu faida halisi.',
+    'ch2.example.title':'Mfano wa Maisha Halisi',
+    'ch2.example.label':'📌 Mfano',
+    'ch2.example.p1':'Duka linanunua pakiti ya mchele ya 1kg kwa <strong>TZS 2,000</strong> na kuiuza kwa <strong>TZS 2,500</strong>.',
+    'ch2.example.p2':'Faida = 2,500 − 2,000 = <strong>TZS 500</strong>.',
+    'ch2.example.p3':'Ikiuzwa kwa TZS 1,800, hasara = <strong>TZS 200</strong>.',
+    'ch2.act.title':'Shughuli za Vitendo',
+    'ch2.act.label':'📝 Mazoezi',
+    'ch2.act1':'Duka linanunua maziwa kwa TZS 1,500 na kuyauza kwa TZS 2,000. Hesabu faida.',
+    'ch2.act2':'Bidhaa inagharimu TZS 5,000. Pendekeza bei ya kuuza inayotoa faida ya TZS 1,000.',
+
+    /* Q2 */
+    'q2.q1':'Duka linanunua sukari kwa TZS 4,000 na kuiuza kwa TZS 5,000. Faida ni ngapi?',
+    'q2.q1.a':'TZS 500','q2.q1.b':'TZS 1,000','q2.q1.c':'TZS 4,000','q2.q1.d':'TZS 9,000',
+    'q2.q2':'Bidhaa inagharimu TZS 6,000 lakini inauzwa kwa TZS 5,000. Nini kimetokea?',
+    'q2.q2.a':'Faida ya TZS 1,000','q2.q2.b':'Faida ya TZS 5,000','q2.q2.c':'Hasara ya TZS 1,000','q2.q2.d':'Hakuna faida wala hasara',
+    'q2.q3':'Bei ya gharama inamaanisha nini?',
+    'q2.q3.a':'Bei iliyolipwa kununua bidhaa','q2.q3.b':'Bei inayotangazwa kwa wateja','q2.q3.c':'Chenji ya mteja','q2.q3.d':'Kamisheni ya wakala',
+    'q2.q4':'Bidhaa inagharimu TZS 3,000. Duka linataka faida ya TZS 700. Bei ya kuuza iwe ngapi?',
+    'q2.q4.a':'TZS 2,300','q2.q4.b':'TZS 3,000','q2.q4.c':'TZS 3,500','q2.q4.d':'TZS 3,700',
+    'q2.q5':'Duka linanunua pakiti 10 kwa TZS 1,000 kila moja. Gharama ya jumla ya ununuzi ni ngapi?',
+    'q2.q5.a':'TZS 1,000','q2.q5.b':'TZS 5,000','q2.q5.c':'TZS 10,000','q2.q5.d':'TZS 20,000',
+
+    /* Chapter 3 */
+    'ch3.number':'SURA 3',
+    'ch3.title':'Kiasi na Jumla ya Mauzo',
+    'ch3.obj.title':'Malengo ya Kujifunza',
+    'ch3.obj1':'Hesabu bei ya jumla kwa kutumia kiasi na bei ya kitengo.',
+    'ch3.obj2':'Elewa sehemu na kiasi cha desimali.',
+    'ch3.obj3':'Hesabu bei kwa vipimo tofauti.',
+    'ch3.obj4':'Weka kiasi kwa usahihi wakati wa kurekodi mauzo.',
+    'ch3.content.title':'Maudhui',
+    'ch3.content.text':'Wateja hawana kununua bidhaa moja kamili kila mara. Wanaweza kununua gramu 250 za mchele, nusu lita ya maziwa, au kilo kadhaa za sukari. Kuhesabu mauzo, zidisha kiasi kwa bei kwa kitengo. Mawakala lazima waelewe vipimo vya kawaida kama kilo, lita, pakiti, chupa, na bidhaa moja moja.',
+    'ch3.keys.title':'Mambo Muhimu',
+    'ch3.key1':'Jumla = Kiasi × Bei ya Kitengo.',
+    'ch3.key2':'0.25 = Robo moja.',
+    'ch3.key3':'0.5 = Nusu moja.',
+    'ch3.key4':'1.0 = Kitengo kimoja kamili.',
+    'ch3.key5':'2kg = Kilo mbili.',
+    'ch3.key6':'5kg = Kilo tano.',
+    'ch3.key7':'Kila mara thibitisha kipimo kabla ya kurekodi mauzo.',
+    'ch3.example.title':'Mfano wa Maisha Halisi',
+    'ch3.example.label':'📌 Mfano',
+    'ch3.example.p1':'Mteja ananunua <strong>2kg ya mchele kwa TZS 2,500 kwa kilo</strong>.',
+    'ch3.example.p2':'Jumla = 2 × 2,500 = <strong>TZS 5,000</strong>.',
+    'ch3.example.p3':'Mteja mwingine ananunua <strong>lita 0.5 za maziwa kwa TZS 2,000 kwa lita</strong>.',
+    'ch3.example.p4':'Jumla = 0.5 × 2,000 = <strong>TZS 1,000</strong>.',
+    'ch3.act.title':'Shughuli za Vitendo',
+    'ch3.act.label':'📝 Mazoezi',
+    'ch3.act1':'Hesabu bei ya 0.5kg ya sukari wakati 1kg inagharimu TZS 3,000.',
+    'ch3.act2':'Hesabu gharama ya lita 5 za maziwa kwa TZS 2,500 kwa lita.',
+
+    /* Q3 */
+    'q3.q1':'Kilo moja ya mchele inagharimu TZS 2,000. 2kg inagharimu ngapi?',
+    'q3.q1.a':'TZS 1,000','q3.q1.b':'TZS 2,000','q3.q1.c':'TZS 4,000','q3.q1.d':'TZS 6,000',
+    'q3.q2':'Lita moja ya maziwa inagharimu TZS 2,000. Lita 0.5 inagharimu ngapi?',
+    'q3.q2.a':'TZS 500','q3.q2.b':'TZS 1,000','q3.q2.c':'TZS 1,500','q3.q2.d':'TZS 2,000',
+    'q3.q3':'0.25 inawakilisha nini?',
+    'q3.q3.a':'Robo moja','q3.q3.b':'Nusu moja','q3.q3.c':'Moja kamili','q3.q3.d':'Vitengo viwili kamili',
+    'q3.q4':'Chupa inagharimu TZS 1,500. Bei ya chupa 4 ni ngapi?',
+    'q3.q4.a':'TZS 3,000','q3.q4.b':'TZS 4,500','q3.q4.c':'TZS 6,000','q3.q4.d':'TZS 7,500',
+    'q3.q5':'Mteja ananunua 3kg ya mchele kwa TZS 2,500 kwa kilo. Jumla ni ngapi?',
+    'q3.q5.a':'TZS 5,000','q3.q5.b':'TZS 6,000','q3.q5.c':'TZS 7,500','q3.q5.d':'TZS 10,000',
+
+    /* Chapter 4 */
+    'ch4.number':'SURA 4',
+    'ch4.title':'Kamisheni na VAT',
+    'ch4.obj.title':'Malengo ya Kujifunza',
+    'ch4.obj1':'Eleza kamisheni ya mauzo.',
+    'ch4.obj2':'Hesabu kamisheni ya mauzo ya 5%.',
+    'ch4.obj3':'Hesabu VAT ya 18% kwa kiasi kinachotozwa kodi.',
+    'ch4.obj4':'Tofautisha kamisheni na VAT.',
+    'ch4.content.title':'Maudhui',
+    'ch4.content.text':'Kamisheni ni fedha anazopata wakala wa mauzo kwa kukamilisha mauzo halali. Chini ya Duka Lite Sales Agent Program, kiwango cha kamisheni ni 5%. VAT inamaanisha Value Added Tax. Tanzania ina kiwango cha kawaida cha VAT cha 18% kwa bidhaa zinazotozwa kodi. Sio kila biashara au muamala unapaswa kuongeza VAT moja kwa moja; biashara lazima ifuate mahitaji ya usajili wa kodi na ankara.',
+    'ch4.keys.title':'Mambo Muhimu',
+    'ch4.key1':'Kamisheni = Mauzo halali × 5%.',
+    'ch4.key2':'5% = 5 ÷ 100 = 0.05.',
+    'ch4.key3':'VAT = Kiasi kinachotozwa kodi × 18%.',
+    'ch4.key4':'18% = 0.18.',
+    'ch4.key5':'Kamisheni ni mapato ya wakala.',
+    'ch4.key6':'VAT ni kodi, si mapato ya wakala.',
+    'ch4.key7':'Usikusanye au kuongeza VAT bila kufuata mipangilio ya bei na kodi iliyoidhinishwa na biashara.',
+    'ch4.example.title':'Mfano wa Maisha Halisi',
+    'ch4.example.label':'📌 Mfano',
+    'ch4.example.p1':'Wakala wa Duka Lite anakamilisha mauzo halali yenye thamani ya <strong>TZS 100,000</strong>.',
+    'ch4.example.p2':'Kamisheni = 100,000 × 5% = <strong>TZS 5,000</strong>.',
+    'ch4.example.p3':'Kwa mfano wa VAT: biashara iliyosajiliwa kwa VAT ina bei inayotozwa kodi ya TZS 100,000 kabla ya VAT.',
+    'ch4.example.p4':'VAT = 100,000 × 18% = <strong>TZS 18,000</strong>.',
+    'ch4.example.p5':'Jumla ikijumuisha VAT = <strong>TZS 118,000</strong>.',
+    'ch4.act.title':'Shughuli za Vitendo',
+    'ch4.act.label':'📝 Mazoezi',
+    'ch4.act1':'Hesabu kamisheni yako kwa mauzo yenye thamani ya TZS 200,000.',
+    'ch4.act2':'Hesabu VAT ya 18% kwa kiasi kinachotozwa kodi cha TZS 50,000.',
+
+    /* Q4 */
+    'q4.q1':'Wakala anafanya mauzo halali ya TZS 100,000. Kamisheni ya 5% ni ngapi?',
+    'q4.q1.a':'TZS 500','q4.q1.b':'TZS 2,000','q4.q1.c':'TZS 5,000','q4.q1.d':'TZS 10,000',
+    'q4.q2':'Wakala anafanya mauzo yenye thamani ya TZS 200,000. Kamisheni ni ngapi?',
+    'q4.q2.a':'TZS 5,000','q4.q2.b':'TZS 10,000','q4.q2.c':'TZS 20,000','q4.q2.d':'TZS 50,000',
+    'q4.q3':'Kiwango cha kawaida cha VAT kinachotumika katika somo hili ni kipi?',
+    'q4.q3.a':'5%','q4.q3.b':'10%','q4.q3.c':'16%','q4.q3.d':'18%',
+    'q4.q4':'18% ya TZS 100,000 ni ngapi?',
+    'q4.q4.a':'TZS 5,000','q4.q4.b':'TZS 10,000','q4.q4.c':'TZS 18,000','q4.q4.d':'TZS 28,000',
+    'q4.q5':'Tofauti kuu kati ya kamisheni na VAT ni ipi?',
+    'q4.q5.a':'Ni kitu kimoja','q4.q5.b':'Kamisheni ni mapato ya wakala; VAT ni kodi','q4.q5.c':'VAT ni mali ya wakala','q4.q5.d':'Kamisheni hulipwa na wateja kila mara',
+
+    /* Final */
+    'final.title':'Mtihani wa Mwisho',
+    'final.meta':'Maswali 10 | Alama ya Kupita: 70%',
+    'q5.q1':'Mteja ananunua pakiti tatu kwa TZS 2,000 kila moja. Jumla ni ngapi?',
+    'q5.q1.a':'TZS 4,000','q5.q1.b':'TZS 5,000','q5.q1.c':'TZS 6,000','q5.q1.d':'TZS 8,000',
+    'q5.q2':'Bidhaa zinagharimu TZS 8,000 na zinauzwa kwa TZS 10,000. Faida ni ngapi?',
+    'q5.q2.a':'TZS 1,000','q5.q2.b':'TZS 2,000','q5.q2.c':'TZS 8,000','q5.q2.d':'TZS 18,000',
+    'q5.q3':'Mteja analipa TZS 20,000 kwa bidhaa zenye thamani ya TZS 13,500. Chenji ni ngapi?',
+    'q5.q3.a':'TZS 5,500','q5.q3.b':'TZS 6,000','q5.q3.c':'TZS 6,500','q5.q3.d':'TZS 7,500',
+    'q5.q4':'Lita moja ya maziwa inagharimu TZS 3,000. Lita 0.5 inagharimu ngapi?',
+    'q5.q4.a':'TZS 500','q5.q4.b':'TZS 1,000','q5.q4.c':'TZS 1,500','q5.q4.d':'TZS 3,000',
+    'q5.q5':'Bei ya kuuza ni ipi ikiwa gharama ya ununuzi ni TZS 5,000 na faida inayotakiwa ni TZS 1,500?',
+    'q5.q5.a':'TZS 3,500','q5.q5.b':'TZS 5,500','q5.q5.c':'TZS 6,000','q5.q5.d':'TZS 6,500',
+    'q5.q6':'Hesabu kamisheni ya 5% kwa TZS 300,000.',
+    'q5.q6.a':'TZS 5,000','q5.q6.b':'TZS 10,000','q5.q6.c':'TZS 15,000','q5.q6.d':'TZS 30,000',
+    'q5.q7':'VAT ya 18% kwa TZS 50,000 ni ngapi?',
+    'q5.q7.a':'TZS 5,000','q5.q7.b':'TZS 8,000','q5.q7.c':'TZS 9,000','q5.q7.d':'TZS 18,000',
+    'q5.q8':'0.25kg inamaanisha nini?',
+    'q5.q8.a':'Robo ya kilo','q5.q8.b':'Nusu ya kilo','q5.q8.c':'Kilo mbili','q5.q8.d':'Kilo tano',
+    'q5.q9':'Duka linanunua chupa 5 kwa TZS 2,000 kila moja na kuziuza zote kwa TZS 12,500. Faida ni ngapi?',
+    'q5.q9.a':'TZS 1,000','q5.q9.b':'TZS 2,500','q5.q9.c':'TZS 5,000','q5.q9.d':'TZS 10,000',
+    'q5.q10':'Hesabu ipi inatoa jumla ya mauzo?',
+    'q5.q10.a':'Kiasi + Bei ya Kitengo','q5.q10.b':'Kiasi − Bei ya Kitengo','q5.q10.c':'Kiasi × Bei ya Kitengo','q5.q10.d':'Kiasi ÷ Bei ya Kitengo',
+
+    /* Winner */
+    'winner.title':'HONGERA!',
+    'winner.p1':'Umefaulu mtihani wa mwisho! Sasa wewe ni mwanafunzi aliyethibitishwa wa Hisabati ya Biashara.',
+    'winner.p2':'🎉 Unaweza kuendelea na Kitabu 2: Duka Lite POS!'
+  },
+  en:{
+    'nav.library':'Library',
+    'nav.bookTitle':'Book 1: Business Mathematics',
+    'cover.number':'BOOK 1',
+    'cover.title':'Business Mathematics',
+    'cover.subtitle':'Duka Lite Sales Agent Program',
+    'cover.meta1':'2 Hours',
+    'cover.meta2':'4 Chapters',
+    'cover.meta3':'10 Final Questions',
+    'cover.meta4':'Pass Mark: 70%',
+    'purpose.title':'🎯 Book Purpose',
+    'purpose.text':'Teach learners how to calculate prices, quantities, profits, losses, commission, and VAT in everyday Tanzanian businesses.',
+
+    /* Chapter 1 */
+    'ch1.number':'CHAPTER 1',
+    'ch1.title':'Basic Arithmetic',
+    'ch1.obj.title':'Learning Objectives',
+    'ch1.obj1':'Add and subtract money correctly.',
+    'ch1.obj2':'Multiply prices by quantities.',
+    'ch1.obj3':'Divide amounts into equal parts.',
+    'ch1.obj4':'Use a calculator to check answers.',
+    'ch1.content.title':'Content',
+    'ch1.content.text':'Basic arithmetic is important in every shop. Sales agents must add prices, calculate totals, and give customers the correct change. The four basic operations are addition, subtraction, multiplication, and division. A small mistake can cause a business to lose money, so always check calculations before completing a sale.',
+    'ch1.keys.title':'Key Points',
+    'ch1.key1':'Addition (+): Combining amounts.',
+    'ch1.key2':'Subtraction (−): Finding the difference.',
+    'ch1.key3':'Multiplication (×): Finding the cost of several items.',
+    'ch1.key4':'Division (÷): Sharing an amount equally.',
+    'ch1.key5':'Always confirm calculations.',
+    'ch1.example.title':'Real-Life Example',
+    'ch1.example.label':'📌 Example',
+    'ch1.example.p1':'A customer buys <strong>2 packets of sugar at TZS 3,000 each</strong> and <strong>1 packet of salt at TZS 1,000</strong>.',
+    'ch1.example.p2':'Total = (2 × 3,000) + 1,000 = <strong>TZS 7,000</strong>.',
+    'ch1.example.p3':'Customer pays TZS 10,000. Change = 10,000 − 7,000 = <strong>TZS 3,000</strong>.',
+    'ch1.act.title':'Practical Activities',
+    'ch1.act.label':'📝 Practice',
+    'ch1.act1':'Calculate the total cost of 3 packets of rice at TZS 2,500 each.',
+    'ch1.act2':'A customer pays TZS 20,000 for goods worth TZS 16,500. Calculate the change.',
+    'quiz.title':'Chapter Quiz',
+    'quiz.count':'5 Questions',
+    'btn.check':'Check Answers',
+    'btn.retry':'Try Again',
+
+    /* Q1 */
+    'q1.q1':'You sell 2 packets of sugar at TZS 3,000 each. What is the total?',
+    'q1.q1.a':'TZS 3,000','q1.q1.b':'TZS 5,000','q1.q1.c':'TZS 6,000','q1.q1.d':'TZS 9,000',
+    'q1.q2':'A customer buys goods worth TZS 7,500 and pays TZS 10,000. What is the change?',
+    'q1.q2.a':'TZS 1,500','q1.q2.b':'TZS 2,000','q1.q2.c':'TZS 2,500','q1.q2.d':'TZS 3,500',
+    'q1.q3':'Four customers share TZS 20,000 equally. How much does each receive?',
+    'q1.q3.a':'TZS 2,000','q1.q3.b':'TZS 4,000','q1.q3.c':'TZS 5,000','q1.q3.d':'TZS 10,000',
+    'q1.q4':'What is 5 × 2,000?',
+    'q1.q4.a':'5,000','q1.q4.b':'7,000','q1.q4.c':'10,000','q1.q4.d':'12,000',
+    'q1.q5':'A customer buys goods worth TZS 4,500 and TZS 3,500. What is the total?',
+    'q1.q5.a':'TZS 6,000','q1.q5.b':'TZS 7,000','q1.q5.c':'TZS 8,000','q1.q5.d':'TZS 9,000',
+
+    /* Chapter 2 */
+    'ch2.number':'CHAPTER 2',
+    'ch2.title':'Understanding Price, Cost, and Profit',
+    'ch2.obj.title':'Learning Objectives',
+    'ch2.obj1':'Explain cost price and selling price.',
+    'ch2.obj2':'Calculate business profit.',
+    'ch2.obj3':'Identify a business loss.',
+    'ch2.obj4':'Calculate the selling price needed to make a profit.',
+    'ch2.content.title':'Content',
+    'ch2.content.text':'Every business buys products at a certain price and sells them to customers. The amount paid to obtain a product is called the cost price. The amount charged to the customer is the selling price. Profit occurs when the selling price is higher than the cost price. A loss occurs when the selling price is lower than the cost price.',
+    'ch2.keys.title':'Key Points',
+    'ch2.key1':'Cost Price (CP): The amount spent to buy a product.',
+    'ch2.key2':'Selling Price (SP): The amount received from selling it.',
+    'ch2.key3':'Profit = SP − CP.',
+    'ch2.key4':'Loss = CP − SP.',
+    'ch2.key5':'Understand expenses before calculating actual profit.',
+    'ch2.example.title':'Real-Life Example',
+    'ch2.example.label':'📌 Example',
+    'ch2.example.p1':'A shop buys a 1kg packet of rice for <strong>TZS 2,000</strong> and sells it for <strong>TZS 2,500</strong>.',
+    'ch2.example.p2':'Profit = 2,500 − 2,000 = <strong>TZS 500</strong>.',
+    'ch2.example.p3':'If sold for TZS 1,800, loss = <strong>TZS 200</strong>.',
+    'ch2.act.title':'Practical Activities',
+    'ch2.act.label':'📝 Practice',
+    'ch2.act1':'A shop buys milk for TZS 1,500 and sells it for TZS 2,000. Calculate the profit.',
+    'ch2.act2':'A product costs TZS 5,000. Suggest a selling price that gives TZS 1,000 profit.',
+
+    /* Q2 */
+    'q2.q1':'A shop buys sugar for TZS 4,000 and sells it for TZS 5,000. What is the profit?',
+    'q2.q1.a':'TZS 500','q2.q1.b':'TZS 1,000','q2.q1.c':'TZS 4,000','q2.q1.d':'TZS 9,000',
+    'q2.q2':'A product costs TZS 6,000 but is sold for TZS 5,000. What happened?',
+    'q2.q2.a':'Profit of TZS 1,000','q2.q2.b':'Profit of TZS 5,000','q2.q2.c':'Loss of TZS 1,000','q2.q2.d':'No profit or loss',
+    'q2.q3':'What does cost price mean?',
+    'q2.q3.a':'The price paid to buy a product','q2.q3.b':'The price advertised to customers','q2.q3.c':'The customer\'s change','q2.q3.d':'The agent\'s commission',
+    'q2.q4':'A product costs TZS 3,000. The shop wants TZS 700 profit. What should the selling price be?',
+    'q2.q4.a':'TZS 2,300','q2.q4.b':'TZS 3,000','q2.q4.c':'TZS 3,500','q2.q4.d':'TZS 3,700',
+    'q2.q5':'A shop buys 10 packets at TZS 1,000 each. What is the total buying cost?',
+    'q2.q5.a':'TZS 1,000','q2.q5.b':'TZS 5,000','q2.q5.c':'TZS 10,000','q2.q5.d':'TZS 20,000',
+
+    /* Chapter 3 */
+    'ch3.number':'CHAPTER 3',
+    'ch3.title':'Quantity and Total Sales',
+    'ch3.obj.title':'Learning Objectives',
+    'ch3.obj1':'Calculate the total price using quantity and unit price.',
+    'ch3.obj2':'Understand fractions and decimal quantities.',
+    'ch3.obj3':'Calculate prices for different measurements.',
+    'ch3.obj4':'Enter quantities accurately when recording sales.',
+    'ch3.content.title':'Content',
+    'ch3.content.text':'Customers do not always buy one complete product. They may purchase 250 grams of rice, half a litre of milk, or several kilograms of sugar. To calculate a sale, multiply the quantity by the price per unit. Agents must understand common measurements such as kilograms, litres, packets, bottles, and individual items.',
+    'ch3.keys.title':'Key Points',
+    'ch3.key1':'Total = Quantity × Unit Price.',
+    'ch3.key2':'0.25 = One quarter.',
+    'ch3.key3':'0.5 = One half.',
+    'ch3.key4':'1.0 = One whole unit.',
+    'ch3.key5':'2kg = Two kilograms.',
+    'ch3.key6':'5kg = Five kilograms.',
+    'ch3.key7':'Always confirm the measurement before recording a sale.',
+    'ch3.example.title':'Real-Life Example',
+    'ch3.example.label':'📌 Example',
+    'ch3.example.p1':'A customer buys <strong>2kg of rice at TZS 2,500 per kg</strong>.',
+    'ch3.example.p2':'Total = 2 × 2,500 = <strong>TZS 5,000</strong>.',
+    'ch3.example.p3':'Another customer buys <strong>0.5 litres of milk at TZS 2,000 per litre</strong>.',
+    'ch3.example.p4':'Total = 0.5 × 2,000 = <strong>TZS 1,000</strong>.',
+    'ch3.act.title':'Practical Activities',
+    'ch3.act.label':'📝 Practice',
+    'ch3.act1':'Calculate the price of 0.5kg of sugar when 1kg costs TZS 3,000.',
+    'ch3.act2':'Calculate the cost of 5 litres of milk at TZS 2,500 per litre.',
+
+    /* Q3 */
+    'q3.q1':'One kilogram of rice costs TZS 2,000. How much does 2kg cost?',
+    'q3.q1.a':'TZS 1,000','q3.q1.b':'TZS 2,000','q3.q1.c':'TZS 4,000','q3.q1.d':'TZS 6,000',
+    'q3.q2':'One litre of milk costs TZS 2,000. What is the cost of 0.5 litres?',
+    'q3.q2.a':'TZS 500','q3.q2.b':'TZS 1,000','q3.q2.c':'TZS 1,500','q3.q2.d':'TZS 2,000',
+    'q3.q3':'What does 0.25 represent?',
+    'q3.q3.a':'One quarter','q3.q3.b':'One half','q3.q3.c':'One whole','q3.q3.d':'Two whole units',
+    'q3.q4':'A bottle costs TZS 1,500. What is the price of 4 bottles?',
+    'q3.q4.a':'TZS 3,000','q3.q4.b':'TZS 4,500','q3.q4.c':'TZS 6,000','q3.q4.d':'TZS 7,500',
+    'q3.q5':'A customer buys 3kg of rice at TZS 2,500 per kilogram. What is the total?',
+    'q3.q5.a':'TZS 5,000','q3.q5.b':'TZS 6,000','q3.q5.c':'TZS 7,500','q3.q5.d':'TZS 10,000',
+
+    /* Chapter 4 */
+    'ch4.number':'CHAPTER 4',
+    'ch4.title':'Commission and VAT',
+    'ch4.obj.title':'Learning Objectives',
+    'ch4.obj1':'Explain sales commission.',
+    'ch4.obj2':'Calculate a 5% sales commission.',
+    'ch4.obj3':'Calculate 18% VAT on a taxable amount.',
+    'ch4.obj4':'Distinguish commission from VAT.',
+    'ch4.content.title':'Content',
+    'ch4.content.text':'Commission is money earned by a sales agent for successfully completing qualifying sales. Under the Duka Lite Sales Agent Program, the commission rate is 5%. VAT means Value Added Tax. Tanzania has a standard VAT rate of 18% for applicable taxable supplies. Not every business or transaction should automatically add VAT; the business must follow applicable tax registration and invoicing requirements.',
+    'ch4.keys.title':'Key Points',
+    'ch4.key1':'Commission = Eligible sales × 5%.',
+    'ch4.key2':'5% = 5 ÷ 100 = 0.05.',
+    'ch4.key3':'VAT = Applicable taxable amount × 18%.',
+    'ch4.key4':'18% = 0.18.',
+    'ch4.key5':'Commission is agent earnings.',
+    'ch4.key6':'VAT is a tax, not agent earnings.',
+    'ch4.key7':'Never collect or add VAT without following the business\'s approved pricing and tax arrangements.',
+    'ch4.example.title':'Real-Life Example',
+    'ch4.example.label':'📌 Example',
+    'ch4.example.p1':'A Duka Lite agent completes qualifying sales worth <strong>TZS 100,000</strong>.',
+    'ch4.example.p2':'Commission = 100,000 × 5% = <strong>TZS 5,000</strong>.',
+    'ch4.example.p3':'For a VAT example: a VAT-registered business has a taxable price of TZS 100,000 before VAT.',
+    'ch4.example.p4':'VAT = 100,000 × 18% = <strong>TZS 18,000</strong>.',
+    'ch4.example.p5':'Total including VAT = <strong>TZS 118,000</strong>.',
+    'ch4.act.title':'Practical Activities',
+    'ch4.act.label':'📝 Practice',
+    'ch4.act1':'Calculate your commission on sales worth TZS 200,000.',
+    'ch4.act2':'Calculate 18% VAT on a taxable amount of TZS 50,000.',
+
+    /* Q4 */
+    'q4.q1':'An agent makes eligible sales of TZS 100,000. How much is the 5% commission?',
+    'q4.q1.a':'TZS 500','q4.q1.b':'TZS 2,000','q4.q1.c':'TZS 5,000','q4.q1.d':'TZS 10,000',
+    'q4.q2':'An agent makes sales worth TZS 200,000. What is the commission?',
+    'q4.q2.a':'TZS 5,000','q4.q2.b':'TZS 10,000','q4.q2.c':'TZS 20,000','q4.q2.d':'TZS 50,000',
+    'q4.q3':'What is the standard VAT rate used in this lesson?',
+    'q4.q3.a':'5%','q4.q3.b':'10%','q4.q3.c':'16%','q4.q3.d':'18%',
+    'q4.q4':'What is 18% of TZS 100,000?',
+    'q4.q4.a':'TZS 5,000','q4.q4.b':'TZS 10,000','q4.q4.c':'TZS 18,000','q4.q4.d':'TZS 28,000',
+    'q4.q5':'What is the main difference between commission and VAT?',
+    'q4.q5.a':'They are the same thing','q4.q5.b':'Commission is agent earnings; VAT is a tax','q4.q5.c':'VAT belongs to the agent','q4.q5.d':'Commission is always paid by customers',
+
+    /* Final */
+    'final.title':'Final Examination',
+    'final.meta':'10 Questions | Pass Mark: 70%',
+    'q5.q1':'A customer buys three packets at TZS 2,000 each. What is the total?',
+    'q5.q1.a':'TZS 4,000','q5.q1.b':'TZS 5,000','q5.q1.c':'TZS 6,000','q5.q1.d':'TZS 8,000',
+    'q5.q2':'Goods cost TZS 8,000 and sell for TZS 10,000. What is the profit?',
+    'q5.q2.a':'TZS 1,000','q5.q2.b':'TZS 2,000','q5.q2.c':'TZS 8,000','q5.q2.d':'TZS 18,000',
+    'q5.q3':'A customer pays TZS 20,000 for goods worth TZS 13,500. What is the change?',
+    'q5.q3.a':'TZS 5,500','q5.q3.b':'TZS 6,000','q5.q3.c':'TZS 6,500','q5.q3.d':'TZS 7,500',
+    'q5.q4':'One litre of milk costs TZS 3,000. What does 0.5 litres cost?',
+    'q5.q4.a':'TZS 500','q5.q4.b':'TZS 1,000','q5.q4.c':'TZS 1,500','q5.q4.d':'TZS 3,000',
+    'q5.q5':'What is the selling price if the buying cost is TZS 5,000 and the desired profit is TZS 1,500?',
+    'q5.q5.a':'TZS 3,500','q5.q5.b':'TZS 5,500','q5.q5.c':'TZS 6,000','q5.q5.d':'TZS 6,500',
+    'q5.q6':'Calculate 5% commission on TZS 300,000.',
+    'q5.q6.a':'TZS 5,000','q5.q6.b':'TZS 10,000','q5.q6.c':'TZS 15,000','q5.q6.d':'TZS 30,000',
+    'q5.q7':'What is 18% VAT on TZS 50,000?',
+    'q5.q7.a':'TZS 5,000','q5.q7.b':'TZS 8,000','q5.q7.c':'TZS 9,000','q5.q7.d':'TZS 18,000',
+    'q5.q8':'What does 0.25kg mean?',
+    'q5.q8.a':'One quarter of a kilogram','q5.q8.b':'Half a kilogram','q5.q8.c':'Two kilograms','q5.q8.d':'Five kilograms',
+    'q5.q9':'A shop buys 5 bottles at TZS 2,000 each and sells all for TZS 12,500. What is the profit?',
+    'q5.q9.a':'TZS 1,000','q5.q9.b':'TZS 2,500','q5.q9.c':'TZS 5,000','q5.q9.d':'TZS 10,000',
+    'q5.q10':'Which calculation gives total sales?',
+    'q5.q10.a':'Quantity + Unit Price','q5.q10.b':'Quantity − Unit Price','q5.q10.c':'Quantity × Unit Price','q5.q10.d':'Quantity ÷ Unit Price',
+
+    /* Winner */
+    'winner.title':'CONGRATULATIONS!',
+    'winner.p1':'You passed the final exam! You are now a certified Business Mathematics learner.',
+    'winner.p2':'🎉 You can now move to Book 2: Duka Lite POS!'
+  }
+};
+
+function getLang(){return localStorage.getItem(LS_LANG)||'sw'}
+function setLang(lang){
+  localStorage.setItem(LS_LANG,lang);
+  applyLang(lang);
+}
+function toggleLang(){
+  const cur=getLang();
+  setLang(cur==='sw'?'en':'sw');
+}
+function applyLang(lang){
+  const t=TRANSLATIONS[lang]||TRANSLATIONS.sw;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key=el.getAttribute('data-i18n');
+    if(t[key]!==undefined)el.innerHTML=t[key];
+  });
+  const lbl=document.getElementById('langLabel');
+  if(lbl)lbl.textContent=lang==='sw'?'SW':'EN';
+  document.documentElement.setAttribute('lang',lang==='sw'?'sw':'en');
+  // Badilisha title
+  if(lang==='en'){
+    document.title='Book 1: Business Mathematics — Duka Lite';
+  }else{
+    document.title='Kitabu 1: Hisabati ya Biashara — Duka Lite';
+  }
+}
+applyLang(getLang());
+
+/* ══════════════════════════════════════════════════════════════
+   THEME
+   ══════════════════════════════════════════════════════════════ */
+const LS_THEME='duka-theme';
+function applyTheme(t){
+  if(t==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    const ic=document.getElementById('themeIcon');
+    if(ic)ic.className='fas fa-sun';
+  }else{
+    document.documentElement.removeAttribute('data-theme');
+    const ic=document.getElementById('themeIcon');
+    if(ic)ic.className='fas fa-moon';
+  }
+}
+function toggleTheme(){
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const n=isDark?'light':'dark';
+  localStorage.setItem(LS_THEME,n);
+  applyTheme(n);
+}
+applyTheme(localStorage.getItem(LS_THEME)||'light');
+
+/* ══════════════════════════════════════════════════════════════
+   PROGRESS
+   ══════════════════════════════════════════════════════════════ */
+const LS_PROGRESS='dla_progress';
+const BOOK_ID='book-1';
+
+function getProgress(){try{return JSON.parse(localStorage.getItem(LS_PROGRESS)||'{}')}catch{return {}}}
+function saveProgress(p){try{localStorage.setItem(LS_PROGRESS,JSON.stringify(p))}catch(e){}}
+function getBookProgress(){const p=getProgress();return p[BOOK_ID]||{chaptersDone:[],finalExam:null}}
+function markChapterDone(chapterNum){
+  const p=getProgress();
+  if(!p[BOOK_ID])p[BOOK_ID]={chaptersDone:[],finalExam:null};
+  if(!Array.isArray(p[BOOK_ID].chaptersDone))p[BOOK_ID].chaptersDone=[];
+  if(!p[BOOK_ID].chaptersDone.includes(chapterNum)){
+    p[BOOK_ID].chaptersDone.push(chapterNum);
+    p[BOOK_ID].chaptersDone.sort((a,b)=>a-b);
+    saveProgress(p);
+  }
+}
+function markFinalExam(passed,score){
+  const p=getProgress();
+  if(!p[BOOK_ID])p[BOOK_ID]={chaptersDone:[],finalExam:null};
+  p[BOOK_ID].finalExam={passed,score,date:new Date().toISOString()};
+  saveProgress(p);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   QUIZ ANSWERS
+   ══════════════════════════════════════════════════════════════ */
+const QUIZ_ANSWERS={
+  1:['C','C','C','C','C'],
+  2:['B','C','A','D','C'],
+  3:['C','B','A','C','C'],
+  4:['C','B','D','C','B'],
+  5:['C','B','C','C','D','C','C','A','B','C']
+};
+
+/* ══════════════════════════════════════════════════════════════
+   CHECK QUIZ
+   ══════════════════════════════════════════════════════════════ */
+function checkQuiz(chapterNum){
+  const answers=QUIZ_ANSWERS[chapterNum];
+  let correct=0;
+  const total=answers.length;
+
+  answers.forEach((correctAnswer,index)=>{
+    const questionNum=index+1;
+    const selected=document.querySelector(`input[name="q${chapterNum}_${questionNum}"]:checked`);
+    const questionBlock=document.querySelector(`#quiz${chapterNum} .question-block[data-question="${questionNum}"]`);
+    if(!questionBlock)return;
+
+    questionBlock.querySelectorAll('.option').forEach(opt=>{
+      opt.classList.remove('correct','wrong','selected');
+    });
+    questionBlock.querySelectorAll('.option').forEach(opt=>{
+      const input=opt.querySelector('input');
+      if(input.value===correctAnswer)opt.classList.add('correct');
+    });
+    if(selected){
+      const selectedOption=selected.closest('.option');
+      if(selected.value===correctAnswer){correct++}
+      else{selectedOption.classList.add('wrong')}
+    }
+  });
+
+  const percentage=Math.round((correct/total)*100);
+  const resultDiv=document.getElementById(`result${chapterNum}`);
+  const passed=percentage>=70;
+  const lang=getLang();
+  const passTxt=lang==='en'?'PASSED! You are a winner! 🏆':'UMEFAULU! Wewe ni mshindi! 🏆';
+  const failTxt=lang==='en'?'FAILED. Try again! You can do it! 💪':'UMESHINDWA. Jaribu tena! Unaweza! 💪';
+
+  resultDiv.className=`quiz-result show ${passed?'pass':'fail'}`;
+  resultDiv.innerHTML=`
+    <div class="result-icon">${passed?'🎉':'😔'}</div>
+    <div class="result-score">${correct}/${total} (${percentage}%)</div>
+    <div class="result-text">${passed?passTxt:failTxt}</div>
+  `;
+
+  if(passed){
+    markChapterDone(chapterNum);
+    resultDiv.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+function resetQuiz(chapterNum){
+  const quizSection=document.getElementById(`quiz${chapterNum}`);
+  if(!quizSection)return;
+  quizSection.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+  quizSection.querySelectorAll('.option').forEach(o=>o.classList.remove('correct','wrong','selected'));
+  const resultDiv=document.getElementById(`result${chapterNum}`);
+  resultDiv.className='quiz-result';
+  resultDiv.innerHTML='';
+}
+
+/* ══════════════════════════════════════════════════════════════
+   CHECK FINAL EXAM
+   ══════════════════════════════════════════════════════════════ */
+function checkFinalExam(){
+  const answers=QUIZ_ANSWERS[5];
+  let correct=0;
+  const total=answers.length;
+
+  answers.forEach((correctAnswer,index)=>{
+    const questionNum=index+1;
+    const selected=document.querySelector(`input[name="q5_${questionNum}"]:checked`);
+    const questionBlock=document.querySelector(`#finalExam .question-block[data-question="${questionNum}"]`);
+    if(!questionBlock)return;
+
+    questionBlock.querySelectorAll('.option').forEach(opt=>{
+      opt.classList.remove('correct','wrong','selected');
+    });
+    questionBlock.querySelectorAll('.option').forEach(opt=>{
+      const input=opt.querySelector('input');
+      if(input.value===correctAnswer)opt.classList.add('correct');
+    });
+    if(selected){
+      const selectedOption=selected.closest('.option');
+      if(selected.value===correctAnswer){correct++}
+      else{selectedOption.classList.add('wrong')}
+    }
+  });
+
+  const percentage=Math.round((correct/total)*100);
+  const resultDiv=document.getElementById('finalResult');
+  const passed=percentage>=70;
+  const lang=getLang();
+  const passTxt=lang==='en'?'PASSED! You are a winner! 🎉':'UMEFAULU! Wewe ni mshindi! 🎉';
+  const failTxt=lang==='en'?'FAILED. Try again! You can do it! 💪':'UMESHINDWA. Jaribu tena! Unaweza! 💪';
+
+  resultDiv.className=`quiz-result show ${passed?'pass':'fail'}`;
+  resultDiv.innerHTML=`
+    <div class="result-icon">${passed?'🏆':'😔'}</div>
+    <div class="result-score">${correct}/${total} (${percentage}%)</div>
+    <div class="result-text">${passed?passTxt:failTxt}</div>
+  `;
+
+  if(passed){
+    const winnerBanner=document.getElementById('winnerBanner');
+    winnerBanner.classList.add('show');
+    setTimeout(()=>{
+      winnerBanner.scrollIntoView({behavior:'smooth',block:'center'});
+    },300);
+    markFinalExam(true,percentage);
+  }
+}
+
+function resetFinalExam(){
+  const finalExam=document.getElementById('finalExam');
+  if(!finalExam)return;
+  finalExam.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
+  finalExam.querySelectorAll('.option').forEach(o=>o.classList.remove('correct','wrong','selected'));
+  const resultDiv=document.getElementById('finalResult');
+  resultDiv.className='quiz-result';
+  resultDiv.innerHTML='';
+  document.getElementById('winnerBanner').classList.remove('show');
+}
+
+/* ══════════════════════════════════════════════════════════════
+   OPTION HIGHLIGHT
+   ══════════════════════════════════════════════════════════════ */
+document.querySelectorAll('.option input[type="radio"]').forEach(input=>{
+  input.addEventListener('change',function(){
+    const parent=this.closest('.question-block');
+    parent.querySelectorAll('.option').forEach(opt=>opt.classList.remove('selected'));
+    this.closest('.option').classList.add('selected');
+  });
+});
+
+/* ══════════════════════════════════════════════════════════════
+   INIT
+   ══════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',function(){
+  const bp=getBookProgress();
+  if(bp.finalExam&&bp.finalExam.passed){
+    document.getElementById('winnerBanner').classList.add('show');
+  }
+});
+</script>
+</body>
+</html>

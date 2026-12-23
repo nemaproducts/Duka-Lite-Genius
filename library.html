@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+<meta name="theme-color" content="#1e3a5f" />
+<meta name="description" content="Maktaba ya Kidijitali — Duka Lite Sales Academy" />
+<title>Jifunze — Duka Lite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+:root{
+  --primary:#1e3a5f;--primary-dark:#0f2a45;--primary-light:#2c5a8c;
+  --secondary:#e67e22;--success:#27ae60;--danger:#e74c3c;
+  --warning:#f39c12;--info:#3498db;--gold:#f1c40f;
+  --light:#f8f9fa;--dark:#2c3e50;--gray:#7f8c8d;
+  --bg-primary:#f5f7fa;--bg-secondary:#ffffff;
+  --text-primary:#2c3e50;--text-secondary:#5d6d7e;--text-muted:#7f8c8d;
+  --border-color:#e0e0e0;
+  --border-radius-sm:8px;--border-radius-md:12px;--border-radius-lg:16px;
+  --border-radius-full:9999px;
+  --font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --nav-height:72px;--header-height:64px;
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+[data-theme="dark"]{
+  --bg-primary:#0f172a;--bg-secondary:#1e293b;
+  --text-primary:#f1f5f9;--text-secondary:#cbd5e1;--text-muted:#94a3b8;
+  --border-color:#334155;--light:#1e293b;--dark:#f1f5f9;
+  --gray:#94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--font-family);background:var(--bg-primary);color:var(--text-primary);
+  line-height:1.6;min-height:100vh;overflow-x:hidden;
+  padding-bottom:calc(var(--nav-height) + var(--safe-bottom) + 24px);
+  transition:background .25s ease,color .25s ease;
+}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%;display:block}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+.container{max-width:550px;margin:0 auto;padding:0 16px}
+@media(min-width:600px){.container{max-width:600px}}
+@media(min-width:900px){.container{max-width:900px}}
+
+/* HEADER */
+.app-header{
+  position:sticky;top:0;z-index:100;background:var(--bg-secondary);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);
+  padding:0 16px;height:var(--header-height);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.app-header .logo{display:flex;align-items:center;gap:10px;font-size:1.3rem;font-weight:800;color:var(--primary);text-decoration:none}
+.app-header .logo .logo-icon{
+  width:36px;height:36px;background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  border-radius:var(--border-radius-sm);display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.2rem;
+}
+.app-header .logo .logo-text{
+  font-size:1.2rem;font-weight:800;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.header-actions{display:flex;align-items:center;gap:8px}
+.header-btn{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--border-color);
+  background:var(--bg-secondary);color:var(--text-primary);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s;font-size:1rem;
+}
+.header-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* PAGE HEAD */
+.page-head{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;padding:24px 0 28px;position:relative;overflow:hidden;
+}
+.page-head::before{
+  content:'';position:absolute;top:-50%;right:-30%;width:200px;height:200px;
+  background:rgba(255,255,255,.08);border-radius:50%;
+}
+.page-head .container{position:relative;z-index:2}
+.page-head h1{color:#fff;font-size:1.4rem;margin-bottom:6px;font-weight:800}
+.page-head p{color:rgba(255,255,255,.85);max-width:560px;font-size:.9rem}
+.page-head .eyebrow{color:var(--gold);font-weight:700;letter-spacing:.08em;font-size:.72rem;text-transform:uppercase}
+
+/* SECTION */
+.section{padding:20px 0}
+.grid{display:grid;gap:14px}
+.grid-3{grid-template-columns:1fr}
+@media(min-width:700px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+/* FILTER */
+.filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.filter-bar label{font-size:.85rem;color:var(--text-muted);font-weight:600}
+.filter-select{
+  padding:10px 14px;border-radius:var(--border-radius-md);
+  border:2px solid var(--border-color);background:var(--bg-primary);
+  color:var(--text-primary);font-size:.88rem;font-weight:600;cursor:pointer;
+  font-family:var(--font-family);
+}
+.filter-select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(30,58,95,.1)}
+
+/* CARD */
+.book-card{
+  background:var(--bg-secondary);border-radius:var(--border-radius-lg);
+  padding:16px;border:1px solid var(--border-color);
+  box-shadow:0 2px 8px rgba(0,0,0,.04);
+  display:flex;flex-direction:column;gap:10px;
+  transition:transform .15s,box-shadow .15s;position:relative;
+}
+.book-card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(30,58,95,.14)}
+.book-card.done{border-color:var(--success)}
+.book-card.done::after{
+  content:'✅';position:absolute;top:12px;right:12px;font-size:1.2rem;
+}
+.book-no{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--primary);
+}
+[data-theme="dark"] .book-no{color:var(--gold)}
+.book-no .dot{width:8px;height:8px;border-radius:50%;background:var(--secondary)}
+.book-card h3{font-size:1.05rem;color:var(--primary);font-weight:700}
+[data-theme="dark"] .book-card h3{color:var(--text-primary)}
+.book-card .desc{color:var(--text-muted);font-size:.85rem;flex:1}
+.book-meta{display:flex;gap:12px;font-size:.78rem;color:var(--text-muted);flex-wrap:wrap}
+.progress-bar{height:7px;border-radius:99px;background:var(--bg-primary);overflow:hidden}
+.progress-bar>i{display:block;height:100%;background:var(--success);border-radius:99px;transition:width .3s}
+.progress-label{font-size:.72rem;color:var(--text-muted);display:flex;justify-content:space-between}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 18px;border-radius:var(--border-radius-full);
+  font-weight:700;font-size:.9rem;transition:transform .12s,background .15s;
+  font-family:var(--font-family);text-align:center;
+}
+.btn-gold{background:var(--secondary);color:#fff}
+.btn-gold:hover{background:#cf6d15}
+.btn-gold:active{transform:scale(.97)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#219a52}
+
+/* BOTTOM NAV */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:200;
+  background:var(--bg-secondary);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border-color);
+  display:flex;justify-content:space-around;align-items:center;
+  height:calc(var(--nav-height) + var(--safe-bottom));
+  padding-bottom:var(--safe-bottom);
+  box-shadow:0 -4px 20px rgba(0,0,0,.06);
+}
+@media(min-width:600px){
+  .bottom-nav{max-width:480px;left:50%;transform:translateX(-50%);
+    border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0}
+}
+.nav-item{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  background:none;border:none;color:var(--text-muted);
+  font-size:.6rem;font-weight:500;cursor:pointer;
+  padding:4px 8px;transition:all .15s;
+  font-family:var(--font-family);text-decoration:none;min-width:56px;
+}
+.nav-item .nav-icon{font-size:1.3rem;transition:all .15s}
+.nav-item .nav-label{font-size:.6rem;text-transform:uppercase;letter-spacing:.3px}
+.nav-item.active{color:var(--primary)}
+.nav-item.active .nav-icon{transform:translateY(-3px)}
+.nav-item:active{transform:scale(.92)}
+
+@media(max-width:380px){
+  .nav-item{min-width:48px;padding:4px 4px}
+  .nav-item .nav-icon{font-size:1.1rem}
+  .nav-item .nav-label{font-size:.5rem}
+}
+</style>
+</head>
+<body data-page="library">
+
+<!-- HEADER -->
+<header class="app-header">
+  <a href="index.html" class="logo">
+    <div class="logo-icon"><i class="fas fa-shopping-cart"></i></div>
+    <span class="logo-text">Duka Lite</span>
+  </a>
+  <div class="header-actions">
+    <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Badilisha mwonekano">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+  </div>
+</header>
+
+<!-- PAGE HEAD -->
+<section class="page-head">
+  <div class="container">
+    <span class="eyebrow">Maktaba ya Kidijitali</span>
+    <h1>Vitabu Vyote vya Mafunzo</h1>
+    <p>Vitabu saba, sura 21. Chuja kwa kundi, kisha fungua kitabu chochote kusoma mtandaoni.</p>
+  </div>
+</section>
+
+<!-- SECTION -->
+<section class="section">
+  <div class="container">
+    <div class="filter-bar">
+      <label for="catFilter">Chuja:</label>
+      <select class="filter-select" id="catFilter">
+        <option value="all">Vitabu Vyote</option>
+        <option value="business">Biashara</option>
+        <option value="sales">Mauzo</option>
+        <option value="ethics">Maadili</option>
+        <option value="career">Taaluma</option>
+        <option value="assessment">Tathmini</option>
+      </select>
+    </div>
+    <div class="grid grid-3" id="allBooks"></div>
+  </div>
+</section>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <a class="nav-item" href="index.html" data-nav="home">
+    <span class="nav-icon"><i class="fas fa-cash-register"></i></span>
+    <span class="nav-label">Mauzo</span>
+  </a>
+  <a class="nav-item" href="products.html" data-nav="products">
+    <span class="nav-icon"><i class="fas fa-box"></i></span>
+    <span class="nav-label">Bidhaa</span>
+  </a>
+  <a class="nav-item" href="reports.html" data-nav="reports">
+    <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+    <span class="nav-label">Ripoti</span>
+  </a>
+  <a class="nav-item active" href="library.html" data-nav="learn">
+    <span class="nav-icon"><i class="fas fa-graduation-cap"></i></span>
+    <span class="nav-label">Jifunze</span>
+  </a>
+  <a class="nav-item" href="settings.html" data-nav="settings">
+    <span class="nav-icon"><i class="fas fa-cog"></i></span>
+    <span class="nav-label">Settings</span>
+  </a>
+</nav>
+
+<script>
+const LS_THEME='duka-theme';
+const LS_PROGRESS='dla_progress';
+const LS_BIZ='duka-business-info';
+
+/* ══════════════════════════════════════════════════════════════
+   BOOKS — kila kitabu kina `file` (faili halisi)
+   ══════════════════════════════════════════════════════════════ */
+const BOOKS=[
+  {id:'book-1',no:1,title:'Hisabati ya Biashara',chapters:4,hours:2,cat:'business',catLabel:'Biashara',file:'book1.html',desc:'Jifunze hesabu za kila siku za biashara: namba, faida, hasara, punguzo, kamisheni na mauzo ya kila siku.'},
+  {id:'book-2',no:2,title:'Duka Lite Point of Sale (POS)',chapters:4,hours:2,cat:'sales',catLabel:'Mauzo',file:'book2.html',desc:'Jifunze kutumia Duka Lite POS: kurekodi mauzo, kusimamia bidhaa na vipimo, na kusoma ripoti za mauzo.'},
+  {id:'book-3',no:3,title:'Ujuzi wa Mauzo',chapters:4,hours:2,cat:'sales',catLabel:'Mauzo',file:'book3.html',desc:'Elewa wateja, wasiliana vizuri, jua bidhaa zako, shughulikia pingamizi na funga mauzo.'},
+  {id:'book-4',no:4,title:'Maadili ya Biashara',chapters:2,hours:1,cat:'ethics',catLabel:'Maadili',file:'book4.html',desc:'Jenga uaminifu, uwajibikaji, mwenendo wa kitaalamu na uaminifu wa wateja katika kazi ya rejareja.'},
+  {id:'book-5',no:5,title:'Mafunzo ya Vitendo ya Mauzo',chapters:3,hours:3,cat:'sales',catLabel:'Mauzo',file:'book5.html',desc:'Jiandae kwa kazi halisi za mauzo, fanya mazoezi ya mauzo ya rejareja, na ripoti utendaji wako kitaalamu.'},
+  {id:'book-6',no:6,title:'Tathmini ya Mwisho na Vyeti',chapters:2,hours:0.5,cat:'assessment',catLabel:'Tathmini',file:'book6.html',desc:'Elewa tathmini ya mwisho, mahitaji ya cheti na viwango vya kitaalamu.'},
+  {id:'book-7',no:7,title:'Maendeleo ya Taaluma',chapters:2,hours:0.5,cat:'career',catLabel:'Taaluma',file:'book7.html',desc:'Kuwa wakala wa mauzo kitaalamu na kujenga mustakabali wako katika mauzo na ujasiriamali.'}
+];
+
+function safeParse(s,f){try{return JSON.parse(s)??f}catch{return f}}
+function getBiz(){return safeParse(localStorage.getItem(LS_BIZ),null)}
+function getUserProg(){return safeParse(localStorage.getItem(LS_PROGRESS),{})}
+
+function bookPct(book,prog){
+  if(!book||!prog)return 0;
+  const bp=prog[book.id];
+  if(!bp||!Array.isArray(bp.chaptersDone))return 0;
+  return Math.min(100,Math.round(bp.chaptersDone.length/book.chapters*100));
+}
+function isBookPassed(book,prog){
+  if(!book||!prog)return false;
+  const bp=prog[book.id];
+  return !!(bp&&bp.finalExam&&bp.finalExam.passed);
+}
+
+/* THEME */
+function applyTheme(t){
+  if(t==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    const ic=document.getElementById('themeIcon');
+    if(ic)ic.className='fas fa-sun';
+  }else{
+    document.documentElement.removeAttribute('data-theme');
+    const ic=document.getElementById('themeIcon');
+    if(ic)ic.className='fas fa-moon';
+  }
+}
+function toggleTheme(){
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  const n=isDark?'light':'dark';
+  localStorage.setItem(LS_THEME,n);
+  applyTheme(n);
+}
+applyTheme(localStorage.getItem(LS_THEME)||'light');
+
+/* RENDER */
+function renderBooks(){
+  const prog=getUserProg();
+  const cat=document.getElementById('catFilter').value;
+  const list=cat==='all'?BOOKS:BOOKS.filter(b=>b.cat===cat);
+  const w=document.getElementById('allBooks');
+  if(!list.length){
+    w.innerHTML='<p style="color:var(--text-muted);grid-column:1/-1">Hakuna vitabu kwenye kundi hili.</p>';
+    return;
+  }
+  w.innerHTML=list.map(b=>{
+    const p=bookPct(b,prog);
+    const passed=isBookPassed(b,prog);
+    const h=b.hours<1?Math.round(b.hours*60)+' dakika':b.hours+(b.hours===1?' saa':' saa');
+    const doneClass=passed?' done':'';
+    const btnClass=passed?'btn-success':'btn-gold';
+    const btnLabel=passed?'✅ Umemaliza — Fungua Tena':'Fungua Kitabu';
+    return `<article class="book-card${doneClass}">
+      <span class="book-no"><span class="dot"></span>Kitabu ${b.no} · ${b.catLabel}</span>
+      <h3>${b.title}</h3>
+      <p class="desc">${b.desc}</p>
+      <div class="book-meta"><span>📖 ${b.chapters} sura</span><span>⏱ ${h}</span></div>
+      <div>
+        <div class="progress-label"><span>Maendeleo yako</span><span>${p}%</span></div>
+        <div class="progress-bar"><i style="width:${p}%"></i></div>
+      </div>
+      <a class="btn ${btnClass}" href="${b.file}">${btnLabel}</a>
+    </article>`;
+  }).join('');
+}
+
+document.getElementById('catFilter').addEventListener('change',renderBooks);
+renderBooks();
+
+/* Jina la biashara kwenye title */
+(function(){
+  const biz=getBiz();
+  if(biz&&biz.name){
+    document.title='Jifunze — '+biz.name;
+  }
+})();
+</script>
+</body>
+</html>
