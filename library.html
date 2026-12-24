@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+<meta name="theme-color" content="#1e3a5f" />
+<meta name="description" content="Duka Lite Sales Academy — Maktaba ya vitabu 4 vya msingi." />
+<title>Duka Lite Sales Academy — Maktaba</title>
+<link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --primary:#1e3a5f;--primary-dark:#0f2a45;--primary-light:#2c5a8c;
+  --secondary:#e67e22;--success:#27ae60;--danger:#e74c3c;
+  --warning:#f39c12;--info:#3498db;--purple:#8e44ad;--teal:#1abc9c;--gold:#f1c40f;
+  --bg-primary:#f5f7fa;--bg-secondary:#ffffff;
+  --text-primary:#2c3e50;--text-secondary:#5d6d7e;--text-muted:#7f8c8d;
+  --border-color:#e0e0e0;
+  --border-radius-md:12px;--border-radius-lg:16px;--border-radius-full:9999px;
+  --shadow-md:0 4px 6px -1px rgba(0,0,0,.1);
+  --shadow-lg:0 10px 15px -3px rgba(0,0,0,.1);
+  --font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+  --header-height:64px;
+}
+[data-theme="dark"]{
+  --bg-primary:#0f172a;--bg-secondary:#1e293b;
+  --text-primary:#f1f5f9;--text-secondary:#cbd5e1;--text-muted:#94a3b8;
+  --border-color:#334155;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{
+  font-family:var(--font-family);background:var(--bg-primary);color:var(--text-primary);
+  line-height:1.7;overflow-x:hidden;padding-bottom:40px;
+  transition:background .25s ease,color .25s ease;
+}
+.container{max-width:800px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+.app-header{
+  position:sticky;top:0;z-index:100;background:var(--bg-secondary);
+  backdrop-filter:blur(20px);border-bottom:1px solid var(--border-color);
+  padding:0 16px;height:var(--header-height);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.app-header .back-link{
+  display:flex;align-items:center;gap:6px;font-size:.85rem;font-weight:600;
+  color:var(--primary);padding:8px 12px;border-radius:var(--border-radius-full);
+  transition:background .15s;white-space:nowrap;
+}
+[data-theme="dark"] .app-header .back-link{color:var(--gold)}
+.app-header .back-link:hover{background:var(--bg-primary)}
+.app-header .back-link i{font-size:.8rem}
+.app-header .academy-title{
+  font-size:.9rem;font-weight:800;color:var(--text-primary);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.app-header .header-actions{display:flex;align-items:center;gap:8px}
+.header-btn{
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--border-color);
+  background:var(--bg-secondary);color:var(--text-primary);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .15s;font-size:1rem;
+}
+.header-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* HERO */
+.academy-hero{
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:#fff;padding:40px 24px 32px;text-align:center;
+  position:relative;overflow:hidden;border-radius:0 0 32px 32px;margin-bottom:24px;
+}
+.academy-hero::before{
+  content:'';position:absolute;top:-50%;right:-30%;width:300px;height:300px;
+  background:rgba(255,255,255,.08);border-radius:50%;
+}
+.academy-hero .hero-icon{font-size:3.5rem;margin-bottom:10px;position:relative;z-index:2}
+.academy-hero h1{font-size:1.8rem;font-weight:800;margin-bottom:8px;position:relative;z-index:2}
+.academy-hero p{font-size:.95rem;opacity:.9;position:relative;z-index:2}
+
+/* BOOK CARDS */
+.books-grid{display:grid;gap:16px;margin-bottom:24px}
+.book-card{
+  background:var(--bg-secondary);border-radius:var(--border-radius-lg);
+  padding:20px;box-shadow:var(--shadow-md);
+  border:1px solid var(--border-color);
+  display:flex;gap:16px;align-items:flex-start;
+  transition:all .2s;cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.book-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.book-card .book-icon{
+  width:64px;height:64px;border-radius:16px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;color:#fff;
+}
+.book-card.book-1 .book-icon{background:linear-gradient(135deg,var(--primary),var(--primary-dark))}
+.book-card.book-2 .book-icon{background:linear-gradient(135deg,var(--teal),var(--success))}
+.book-card.book-3 .book-icon{background:linear-gradient(135deg,var(--secondary),var(--warning))}
+.book-card.book-4 .book-icon{background:linear-gradient(135deg,var(--purple),var(--info))}
+.book-card .book-info{flex:1;min-width:0}
+.book-card .book-number{
+  display:inline-block;background:var(--bg-primary);padding:3px 10px;
+  border-radius:9999px;font-size:.65rem;font-weight:800;letter-spacing:1px;
+  color:var(--text-muted);margin-bottom:6px;
+}
+.book-card .book-title{font-size:1.1rem;font-weight:800;color:var(--text-primary);margin-bottom:4px;line-height:1.3}
+.book-card .book-desc{font-size:.85rem;color:var(--text-secondary);line-height:1.5}
+.book-card .book-meta{
+  display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;
+  font-size:.7rem;color:var(--text-muted);font-weight:600;
+}
+.book-card .book-meta span{display:flex;align-items:center;gap:4px}
+.book-card .book-arrow{
+  position:absolute;right:16px;bottom:16px;
+  color:var(--primary);font-size:1rem;opacity:.5;
+}
+[data-theme="dark"] .book-card .book-arrow{color:var(--gold)}
+
+/* PROGRESS BADGE */
+.book-progress{
+  display:inline-block;margin-top:8px;
+  font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:9999px;
+}
+.book-progress.completed{background:rgba(39,174,96,.15);color:var(--success)}
+.book-progress.in-progress{background:rgba(243,156,18,.15);color:var(--warning)}
+.book-progress.not-started{background:var(--bg-primary);color:var(--text-muted)}
+
+@media(max-width:480px){
+  .academy-hero h1{font-size:1.4rem}
+  .academy-hero .hero-icon{font-size:3rem}
+  .book-card{padding:16px;gap:12px}
+  .book-card .book-icon{width:52px;height:52px;font-size:1.6rem}
+  .book-card .book-title{font-size:1rem}
+}
+</style>
+</head>
+<body data-page="library">
+
+<!-- HEADER -->
+<header class="app-header">
+  <a class="back-link" href="index.html">
+    <i class="fas fa-arrow-left"></i> <span>Duka Lite</span>
+  </a>
+  <span class="academy-title">
+    <i class="fas fa-graduation-cap" style="color:var(--gold)"></i> Sales Academy
+  </span>
+  <div class="header-actions">
+    <button class="header-btn" onclick="toggleTheme()" id="themeBtn" aria-label="Badilisha mwonekano">
+      <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="academy-hero">
+  <div class="hero-icon">🎓</div>
+  <h1>Duka Lite Sales Academy</h1>
+  <p>Vitabu 4 vya msingi vya mafunzo ya muuzaji</p>
+</div>
+
+<div class="container">
+  <div class="books-grid" id="booksGrid"></div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════
+   VITABU 4 TU — MSINGI
+   ══════════════════════════════════════════════════════════════ */
+const BOOKS = [
+  {
+    id: 'book-1',
+    number: 'KITABU 1',
+    title: 'Hisabati ya Biashara',
+    desc: 'Jifunze kuhesabu bei, kiasi, faida, hasara, kamisheni na VAT.',
+    icon: '📘',
+    file: 'book1.html',
+    hours: 'Saa 2',
+    chapters: 'Sura 4',
+    questions: 'Maswali 10',
+    passMark: '70%'
+  },
+  {
+    id: 'book-2',
+    number: 'KITABU 2',
+    title: 'Duka Lite POS',
+    desc: 'Jifunze kutumia mfumo wa Duka Lite POS kwa mauzo ya kila siku.',
+    icon: '💻',
+    file: 'book2.html',
+    hours: 'Saa 2',
+    chapters: 'Sura 4',
+    questions: 'Maswali 10',
+    passMark: '70%'
+  },
+  {
+    id: 'book-3',
+    number: 'KITABU 3',
+    title: 'Ujuzi wa Mauzo',
+    desc: 'Kuelewa wateja, mawasiliano, bidhaa, na kufunga mauzo.',
+    icon: '🤝',
+    file: 'book3.html',
+    hours: 'Saa 2',
+    chapters: 'Sura 4',
+    questions: 'Maswali 10',
+    passMark: '70%'
+  },
+  {
+    id: 'book-4',
+    number: 'KITABU 4',
+    title: 'Maadili ya Biashara',
+    desc: 'Uaminifu, uwajibikaji, na maadili mema katika biashara.',
+    icon: '⚖️',
+    file: 'book4.html',
+    hours: 'Saa 2',
+    chapters: 'Sura 4',
+    questions: 'Maswali 10',
+    passMark: '70%'
+  }
+];
+
+/* PROGRESS */
+const LS_PROGRESS = 'dla_progress';
+function getProgress(){try{return JSON.parse(localStorage.getItem(LS_PROGRESS)||'{}')}catch{return {}}}
+function getBookProgress(bookId){
+  const p = getProgress();
+  return p[bookId] || {chaptersDone:[], finalExam:null};
+}
+
+function renderBooks(){
+  const grid = document.getElementById('booksGrid');
+  grid.innerHTML = '';
+  BOOKS.forEach((book, idx) => {
+    const bp = getBookProgress(book.id);
+    let progClass = 'not-started';
+    let progText = 'Bado kuanza';
+    if (bp.finalExam && bp.finalExam.passed) {
+      progClass = 'completed';
+      progText = '✓ Umemaliza';
+    } else if ((bp.chaptersDone && bp.chaptersDone.length > 0) || bp.finalExam) {
+      progClass = 'in-progress';
+      progText = `${(bp.chaptersDone || []).length}/4 sura`;
+    }
+    const card = document.createElement('div');
+    card.className = `book-card book-${idx + 1}`;
+    card.onclick = () => { window.location.href = book.file; };
+    card.innerHTML = `
+      <div class="book-icon">${book.icon}</div>
+      <div class="book-info">
+        <span class="book-number">${book.number}</span>
+        <div class="book-title">${book.title}</div>
+        <div class="book-desc">${book.desc}</div>
+        <div class="book-meta">
+          <span><i class="fas fa-clock"></i> ${book.hours}</span>
+          <span><i class="fas fa-book-open"></i> ${book.chapters}</span>
+          <span><i class="fas fa-clipboard-check"></i> ${book.questions}</span>
+        </div>
+        <span class="book-progress ${progClass}">${progText}</span>
+      </div>
+      <i class="fas fa-chevron-right book-arrow"></i>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+/* THEME */
+function applyTheme(t){
+  if(t==='dark'){
+    document.documentElement.setAttribute('data-theme','dark');
+    const ic = document.getElementById('themeIcon');
+    if(ic) ic.className = 'fas fa-sun';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    const ic = document.getElementById('themeIcon');
+    if(ic) ic.className = 'fas fa-moon';
+  }
+}
+function toggleTheme(){
+  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const n = isDark ? 'light' : 'dark';
+  localStorage.setItem('duka-theme', n);
+  applyTheme(n);
+}
+applyTheme(localStorage.getItem('duka-theme') || 'light');
+
+renderBooks();
+</script>
+</body>
+</html>
