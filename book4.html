@@ -56,7 +56,6 @@ a{color:inherit;text-decoration:none}
 }
 [data-theme="dark"] .app-header .back-link{color:var(--gold)}
 .app-header .back-link:hover{background:var(--bg-primary)}
-.app-header .back-link i{font-size:.8rem}
 .app-header .book-title-mini{
   font-size:.85rem;font-weight:700;color:var(--text-primary);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center;
@@ -71,177 +70,157 @@ a{color:inherit;text-decoration:none}
 .header-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
 #langBtn{font-size:.72rem;font-weight:800;letter-spacing:.5px}
 
+/* PROGRESS BAR */
+.progress-wrap{
+  background:var(--bg-secondary);border-bottom:1px solid var(--border-color);
+  padding:10px 16px;position:sticky;top:var(--header-height);z-index:99;
+}
+.progress-inner{max-width:800px;margin:0 auto}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.75rem;font-weight:700}
+.progress-top .pl{color:var(--text-secondary)}
+.progress-top .pr{color:var(--primary)}
+[data-theme="dark"] .progress-top .pr{color:var(--gold)}
+.progress-track{height:8px;background:var(--bg-primary);border-radius:9999px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--secondary),var(--success));border-radius:9999px;transition:width .5s ease}
+.progress-steps{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.pstep{
+  flex:1;min-width:60px;text-align:center;font-size:.65rem;font-weight:700;
+  padding:4px 2px;border-radius:8px;background:var(--bg-primary);
+  color:var(--text-muted);border:1px solid var(--border-color);transition:all .2s;
+}
+.pstep.done{background:var(--success);color:#fff;border-color:var(--success)}
+.pstep.active{background:var(--secondary);color:#fff;border-color:var(--secondary)}
+
 /* COVER */
 .book-cover{
   background:linear-gradient(135deg,var(--purple),var(--primary));
   color:#fff;padding:48px 24px 40px;text-align:center;
   position:relative;overflow:hidden;border-radius:0 0 32px 32px;margin-bottom:24px;
 }
-.book-cover::before{
-  content:'';position:absolute;top:-50%;right:-30%;width:300px;height:300px;
-  background:rgba(255,255,255,.08);border-radius:50%;
-}
-.book-cover::after{
-  content:'';position:absolute;bottom:-30%;left:-20%;width:200px;height:200px;
-  background:rgba(255,255,255,.05);border-radius:50%;
-}
+.book-cover::before{content:'';position:absolute;top:-50%;right:-30%;width:300px;height:300px;background:rgba(255,255,255,.08);border-radius:50%}
+.book-cover::after{content:'';position:absolute;bottom:-30%;left:-20%;width:200px;height:200px;background:rgba(255,255,255,.05);border-radius:50%}
 .book-cover .cover-icon{font-size:4.5rem;margin-bottom:14px;position:relative;z-index:2}
-.book-cover .book-number{
-  display:inline-block;background:rgba(255,255,255,.2);padding:6px 20px;
-  border-radius:9999px;font-size:.8rem;font-weight:700;letter-spacing:2px;
-  margin-bottom:12px;position:relative;z-index:2;
-}
+.book-cover .book-number{display:inline-block;background:rgba(255,255,255,.2);padding:6px 20px;border-radius:9999px;font-size:.8rem;font-weight:700;letter-spacing:2px;margin-bottom:12px;position:relative;z-index:2}
 .book-cover h1{font-size:2.2rem;font-weight:800;margin-bottom:10px;position:relative;z-index:2;line-height:1.2}
 .book-cover .book-subtitle{font-size:.95rem;opacity:.9;margin-bottom:20px;position:relative;z-index:2}
-.book-cover .book-meta{
-  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
-  position:relative;z-index:2;margin-top:20px;
-}
-.book-cover .book-meta .meta-item{
-  background:rgba(255,255,255,.15);padding:8px 16px;border-radius:12px;
-  font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px;
-}
+.book-cover .book-meta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2;margin-top:20px}
+.book-cover .book-meta .meta-item{background:rgba(255,255,255,.15);padding:8px 16px;border-radius:12px;font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px}
 
 /* BOOK PURPOSE */
-.book-purpose{
-  background:var(--bg-secondary);border-radius:var(--border-radius-lg);
-  padding:20px;margin-bottom:24px;border-left:6px solid var(--gold);
-  box-shadow:var(--shadow-md);
-}
-.book-purpose h3{
-  font-size:.95rem;font-weight:800;color:var(--primary);margin-bottom:8px;
-  display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.5px;
-}
+.book-purpose{background:var(--bg-secondary);border-radius:var(--border-radius-lg);padding:20px;margin-bottom:24px;border-left:6px solid var(--gold);box-shadow:var(--shadow-md)}
+.book-purpose h3{font-size:.95rem;font-weight:800;color:var(--primary);margin-bottom:8px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.5px}
 [data-theme="dark"] .book-purpose h3{color:var(--gold)}
 .book-purpose p{font-size:.95rem;color:var(--text-secondary);line-height:1.7}
 
 /* CHAPTER */
-.chapter{
-  background:var(--bg-secondary);border-radius:var(--border-radius-lg);
-  margin-bottom:24px;overflow:hidden;box-shadow:var(--shadow-md);
-  border:1px solid var(--border-color);
-}
-.chapter-header{
-  background:linear-gradient(135deg,var(--purple),var(--primary));
-  color:#fff;padding:20px;position:relative;overflow:hidden;
-}
-.chapter-header::before{
-  content:'';position:absolute;top:-50%;right:-20%;width:150px;height:150px;
-  background:rgba(255,255,255,.1);border-radius:50%;
-}
-.chapter-header .chapter-number{
-  display:inline-block;background:rgba(255,255,255,.25);padding:4px 14px;
-  border-radius:9999px;font-size:.72rem;font-weight:700;letter-spacing:1.5px;
-  margin-bottom:8px;position:relative;z-index:2;
-}
+.chapter{background:var(--bg-secondary);border-radius:var(--border-radius-lg);margin-bottom:24px;overflow:hidden;box-shadow:var(--shadow-md);border:1px solid var(--border-color)}
+.chapter-header{background:linear-gradient(135deg,var(--purple),var(--primary));color:#fff;padding:20px;position:relative;overflow:hidden}
+.chapter-header::before{content:'';position:absolute;top:-50%;right:-20%;width:150px;height:150px;background:rgba(255,255,255,.1);border-radius:50%}
+.chapter-header .chapter-number{display:inline-block;background:rgba(255,255,255,.25);padding:4px 14px;border-radius:9999px;font-size:.72rem;font-weight:700;letter-spacing:1.5px;margin-bottom:8px;position:relative;z-index:2}
 .chapter-header h2{font-size:1.35rem;font-weight:800;position:relative;z-index:2;line-height:1.3}
 .chapter-body{padding:20px}
+
+/* CHALLENGE BOX */
+.challenge-box{
+  background:linear-gradient(135deg,rgba(230,126,34,.12),rgba(241,196,15,.12));
+  border-left:5px solid var(--secondary);padding:16px 18px;
+  border-radius:var(--border-radius-md);margin-bottom:20px;
+}
+.challenge-label{font-size:.72rem;font-weight:800;color:var(--secondary);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.challenge-box p{font-size:.92rem;color:var(--text-secondary);line-height:1.7}
+
+/* TONE */
+.tone-practical{
+  background:linear-gradient(135deg,rgba(52,152,219,.08),rgba(26,188,156,.08));
+  border-left:5px solid var(--info);padding:14px 18px;border-radius:var(--border-radius-md);
+  margin-bottom:20px;font-size:.92rem;color:var(--text-secondary);line-height:1.8;
+}
+.tone-practical strong{color:var(--primary);font-weight:700}
+[data-theme="dark"] .tone-practical strong{color:var(--gold)}
 
 /* SECTIONS */
 .section-block{margin-bottom:20px}
 .section-block:last-child{margin-bottom:0}
-.section-block h3{
-  font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:10px;
-  display:flex;align-items:center;gap:8px;padding-bottom:8px;
-  border-bottom:2px solid var(--border-color);
-}
+.section-block h3{font-size:1rem;font-weight:700;color:var(--primary);margin-bottom:10px;display:flex;align-items:center;gap:8px;padding-bottom:8px;border-bottom:2px solid var(--border-color)}
 [data-theme="dark"] .section-block h3{color:var(--gold)}
 .section-block h3 .icon{font-size:1.1rem}
 .section-block p{font-size:.92rem;color:var(--text-secondary);line-height:1.8}
 
 .objectives-list{list-style:none;padding:0}
-.objectives-list li{
-  padding:10px 14px;background:var(--bg-primary);border-radius:var(--border-radius-md);
-  margin-bottom:8px;font-size:.88rem;display:flex;align-items:flex-start;gap:10px;
-  border-left:4px solid var(--success);
-}
+.objectives-list li{padding:10px 14px;background:var(--bg-primary);border-radius:var(--border-radius-md);margin-bottom:8px;font-size:.88rem;display:flex;align-items:flex-start;gap:10px;border-left:4px solid var(--success)}
 .objectives-list li .check{color:var(--success);font-weight:700;flex-shrink:0}
 
 .key-points-list{list-style:none;padding:0}
-.key-points-list li{
-  padding:8px 14px;margin-bottom:6px;font-size:.88rem;display:flex;
-  align-items:flex-start;gap:10px;color:var(--text-secondary);
-}
+.key-points-list li{padding:8px 14px;margin-bottom:6px;font-size:.88rem;display:flex;align-items:flex-start;gap:10px;color:var(--text-secondary)}
 .key-points-list li::before{content:'▸';color:var(--primary);font-weight:700;flex-shrink:0}
 [data-theme="dark"] .key-points-list li::before{color:var(--gold)}
 
-.example-box{
-  background:linear-gradient(135deg,rgba(26,188,156,.08),rgba(39,174,96,.08));
-  border-left:5px solid var(--teal);padding:14px 18px;
-  border-radius:var(--border-radius-md);margin:10px 0;
-}
-.example-box .example-label{
-  font-size:.72rem;font-weight:800;color:var(--teal);text-transform:uppercase;
-  letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px;
-}
+.example-box{background:linear-gradient(135deg,rgba(26,188,156,.08),rgba(39,174,96,.08));border-left:5px solid var(--teal);padding:14px 18px;border-radius:var(--border-radius-md);margin:10px 0}
+.example-box .example-label{font-size:.72rem;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .example-box p{font-size:.88rem;color:var(--text-secondary);line-height:1.7}
 .example-box p strong{color:var(--primary);font-weight:700}
 [data-theme="dark"] .example-box p strong{color:var(--gold)}
 
-.activities-box{
-  background:linear-gradient(135deg,rgba(52,152,219,.08),rgba(26,115,232,.08));
-  border-left:5px solid var(--info);padding:14px 18px;
-  border-radius:var(--border-radius-md);margin:10px 0;
-}
-.activities-box .activities-label{
-  font-size:.72rem;font-weight:800;color:var(--info);text-transform:uppercase;
-  letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px;
-}
+.activities-box{background:linear-gradient(135deg,rgba(52,152,219,.08),rgba(26,115,232,.08));border-left:5px solid var(--info);padding:14px 18px;border-radius:var(--border-radius-md);margin:10px 0}
+.activities-box .activities-label{font-size:.72rem;font-weight:800;color:var(--info);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
 .activities-box ol{padding-left:20px;font-size:.88rem;color:var(--text-secondary);line-height:1.8}
 .activities-box ol li{margin-bottom:6px}
 
+/* ROLEPLAY */
+.roleplay-box{
+  background:linear-gradient(135deg,rgba(142,68,173,.08),rgba(155,89,182,.08));
+  border:2px solid var(--purple);border-radius:var(--border-radius-lg);
+  padding:18px;margin:20px 0;
+}
+.rp-header h3{font-size:1rem;font-weight:800;color:var(--purple);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.rp-header p{font-size:.82rem;color:var(--text-secondary);margin-bottom:14px}
+.rp-scenario{margin-bottom:14px}
+.rp-customer{display:flex;gap:10px;align-items:flex-start}
+.rp-avatar{font-size:1.6rem;flex-shrink:0}
+.rp-bubble{background:var(--bg-primary);padding:12px 16px;border-radius:16px 16px 16px 4px;font-size:.88rem;color:var(--text-secondary);line-height:1.6;border:1px solid var(--border-color)}
+.rp-bubble strong{color:var(--primary);font-weight:700}
+[data-theme="dark"] .rp-bubble strong{color:var(--gold)}
+.rp-options{display:flex;flex-direction:column;gap:8px}
+.rp-option{
+  display:flex;align-items:flex-start;gap:10px;padding:12px 14px;
+  background:var(--bg-secondary);border:2px solid var(--border-color);
+  border-radius:var(--border-radius-md);cursor:pointer;transition:all .2s;
+  font-size:.86rem;text-align:left;font-family:var(--font-family);
+  color:var(--text-secondary);line-height:1.5;
+}
+.rp-option:hover:not(:disabled){border-color:var(--purple);background:rgba(142,68,173,.06)}
+.rp-option:disabled{cursor:not-allowed;opacity:.75}
+.rp-letter{font-weight:800;color:var(--purple);flex-shrink:0}
+.rp-feedback{margin-top:12px;padding:12px 16px;border-radius:var(--border-radius-md);font-size:.86rem;line-height:1.6;display:none}
+.rp-feedback.show{display:block}
+.rp-feedback.right{background:rgba(39,174,96,.12);border-left:4px solid var(--success);color:var(--text-secondary)}
+.rp-feedback.wrong{background:rgba(231,76,60,.12);border-left:4px solid var(--danger);color:var(--text-secondary)}
+
 /* QUIZ */
-.quiz-section{
-  background:linear-gradient(135deg,rgba(142,68,173,.05),rgba(155,89,182,.05));
-  border-radius:var(--border-radius-lg);padding:20px;margin-top:20px;
-  border:2px dashed var(--purple);
-}
-.quiz-section .quiz-header{
-  display:flex;justify-content:space-between;align-items:center;
-  margin-bottom:16px;flex-wrap:wrap;gap:10px;
-}
-.quiz-section .quiz-header h4{
-  font-size:1rem;font-weight:800;color:var(--purple);
-  display:flex;align-items:center;gap:8px;
-}
-.quiz-section .quiz-header .quiz-count{
-  background:var(--purple);color:#fff;padding:4px 12px;
-  border-radius:9999px;font-size:.72rem;font-weight:700;
-}
-.question-block{
-  background:var(--bg-secondary);border-radius:var(--border-radius-md);
-  padding:16px;margin-bottom:14px;border:1px solid var(--border-color);
-  box-shadow:var(--shadow-sm);
-}
-.question-block .question-number{
-  display:inline-block;background:var(--primary);color:#fff;
-  width:26px;height:26px;border-radius:50%;text-align:center;
-  line-height:26px;font-size:.78rem;font-weight:700;margin-right:8px;
-}
-.question-block .question-text{
-  font-size:.92rem;font-weight:600;color:var(--text-primary);
-  margin-bottom:12px;line-height:1.5;
-}
-.option{
-  display:flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:8px;
-  background:var(--bg-primary);border-radius:var(--border-radius-md);
-  border:2px solid transparent;cursor:pointer;transition:all .2s;font-size:.88rem;
-}
+.quiz-section{background:linear-gradient(135deg,rgba(142,68,173,.05),rgba(155,89,182,.05));border-radius:var(--border-radius-lg);padding:20px;margin-top:20px;border:2px dashed var(--purple)}
+.quiz-section .quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+.quiz-section .quiz-header h4{font-size:1rem;font-weight:800;color:var(--purple);display:flex;align-items:center;gap:8px}
+.quiz-section .quiz-header .quiz-count{background:var(--purple);color:#fff;padding:4px 12px;border-radius:9999px;font-size:.72rem;font-weight:700}
+.quiz-progress-track{height:6px;background:var(--bg-primary);border-radius:9999px;overflow:hidden;margin-bottom:16px}
+.quiz-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--purple),var(--secondary));border-radius:9999px;transition:width .4s ease}
+.question-block{background:var(--bg-secondary);border-radius:var(--border-radius-md);padding:16px;margin-bottom:14px;border:1px solid var(--border-color);box-shadow:var(--shadow-sm)}
+.question-block .question-number{display:inline-block;background:var(--primary);color:#fff;width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px;font-size:.78rem;font-weight:700;margin-right:8px}
+.question-block .question-text{font-size:.92rem;font-weight:600;color:var(--text-primary);margin-bottom:12px;line-height:1.5}
+.option{display:flex;align-items:center;gap:10px;padding:10px 14px;margin-bottom:8px;background:var(--bg-primary);border-radius:var(--border-radius-md);border:2px solid transparent;cursor:pointer;transition:all .2s;font-size:.88rem}
 .option:hover{border-color:var(--primary-light);background:rgba(30,58,95,.05)}
 .option.selected{border-color:var(--primary);background:rgba(30,58,95,.08)}
 .option.correct{border-color:var(--success);background:rgba(39,174,96,.1)}
 .option.wrong{border-color:var(--danger);background:rgba(231,76,60,.1)}
-.option input[type="radio"]{
-  width:18px;height:18px;accent-color:var(--primary);cursor:pointer;flex-shrink:0;
-}
+.option input[type="radio"]{width:18px;height:18px;accent-color:var(--primary);cursor:pointer;flex-shrink:0}
 .option .option-letter{font-weight:800;color:var(--primary);min-width:20px;flex-shrink:0}
 [data-theme="dark"] .option .option-letter{color:var(--gold)}
 .option .option-text{color:var(--text-secondary);flex:1}
+.question-feedback{margin-top:10px;padding:10px 14px;border-radius:var(--border-radius-md);font-size:.84rem;font-weight:600;display:none}
+.question-feedback.show{display:block}
+.question-feedback.right{background:rgba(39,174,96,.12);color:var(--success);border-left:4px solid var(--success)}
+.question-feedback.wrong{background:rgba(231,76,60,.12);color:var(--danger);border-left:4px solid var(--danger)}
 
-.quiz-result{
-  margin-top:16px;padding:18px;border-radius:var(--border-radius-md);
-  text-align:center;font-weight:600;display:none;
-}
+.quiz-result{margin-top:16px;padding:18px;border-radius:var(--border-radius-md);text-align:center;font-weight:600;display:none}
 .quiz-result.show{display:block}
 .quiz-result.pass{background:linear-gradient(135deg,var(--success),#219a52);color:#fff}
 .quiz-result.fail{background:linear-gradient(135deg,var(--danger),#c0392b);color:#fff}
@@ -250,48 +229,53 @@ a{color:inherit;text-decoration:none}
 .quiz-result .result-text{font-size:.95rem;opacity:.95}
 
 .quiz-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.btn{
-  padding:11px 22px;border:none;border-radius:9999px;font-weight:700;font-size:.88rem;
-  cursor:pointer;transition:all .2s;font-family:var(--font-family);
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-}
+.btn{padding:11px 22px;border:none;border-radius:9999px;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s;font-family:var(--font-family);display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn-success{background:linear-gradient(135deg,var(--success),#219a52);color:#fff}
 .btn-success:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .btn-warning{background:var(--warning);color:#fff}
 .btn-warning:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-purple{background:linear-gradient(135deg,var(--purple),#6c3483);color:#fff}
+.btn-purple:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+
+/* BADGES */
+.badges-section{background:var(--bg-secondary);border-radius:var(--border-radius-lg);padding:20px;margin-bottom:24px;box-shadow:var(--shadow-md);border:1px solid var(--border-color)}
+.badges-section h3{font-size:.95rem;font-weight:800;color:var(--primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.5px}
+[data-theme="dark"] .badges-section h3{color:var(--gold)}
+.badges-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.badge-card{
+  background:var(--bg-primary);border-radius:var(--border-radius-md);padding:14px 10px;
+  text-align:center;border:2px solid var(--border-color);transition:all .3s;opacity:.45;
+}
+.badge-card.earned{opacity:1;border-color:var(--gold);background:linear-gradient(135deg,rgba(241,196,15,.12),rgba(230,126,34,.12));box-shadow:var(--shadow-md)}
+.badge-card .badge-icon{font-size:2rem;margin-bottom:6px;display:block}
+.badge-card .badge-name{font-size:.72rem;font-weight:800;color:var(--text-primary);margin-bottom:3px;line-height:1.2}
+.badge-card .badge-desc{font-size:.62rem;color:var(--text-muted);line-height:1.3}
+
+.badge-toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--bg-secondary);border:2px solid var(--gold);border-radius:16px;
+  padding:14px 20px;display:flex;align-items:center;gap:12px;
+  box-shadow:var(--shadow-xl);z-index:2000;opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1);
+  max-width:90%;width:340px;
+}
+.badge-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.badge-toast .badge-icon{font-size:2.2rem;flex-shrink:0}
+.badge-toast strong{font-size:.9rem;color:var(--text-primary);display:block}
+.badge-toast small{font-size:.75rem;color:var(--text-secondary)}
 
 /* FINAL EXAM */
-.final-exam{
-  background:linear-gradient(135deg,var(--gold),#d4a017);
-  border-radius:var(--border-radius-lg);padding:24px;margin-top:24px;
-  box-shadow:var(--shadow-xl);position:relative;overflow:hidden;
-}
-.final-exam::before{
-  content:'';position:absolute;top:-50%;right:-30%;width:250px;height:250px;
-  background:rgba(255,255,255,.15);border-radius:50%;
-}
+.final-exam{background:linear-gradient(135deg,var(--gold),#d4a017);border-radius:var(--border-radius-lg);padding:24px;margin-top:24px;box-shadow:var(--shadow-xl);position:relative;overflow:hidden}
+.final-exam::before{content:'';position:absolute;top:-50%;right:-30%;width:250px;height:250px;background:rgba(255,255,255,.15);border-radius:50%}
 .final-exam .final-header{text-align:center;margin-bottom:20px;position:relative;z-index:2}
 .final-exam .final-header .trophy{font-size:3.5rem;margin-bottom:8px}
-.final-exam .final-header h2{
-  font-size:1.6rem;font-weight:800;color:var(--primary-dark);margin-bottom:8px;
-}
-.final-exam .final-header .final-meta{
-  display:inline-block;background:rgba(0,0,0,.1);padding:8px 20px;
-  border-radius:9999px;font-size:.82rem;font-weight:700;color:var(--primary-dark);
-}
+.final-exam .final-header h2{font-size:1.6rem;font-weight:800;color:var(--primary-dark);margin-bottom:8px}
+.final-exam .final-header .final-meta{display:inline-block;background:rgba(0,0,0,.1);padding:8px 20px;border-radius:9999px;font-size:.82rem;font-weight:700;color:var(--primary-dark)}
 
 /* WINNER */
-.winner-banner{
-  background:linear-gradient(135deg,var(--gold),var(--secondary));
-  border-radius:var(--border-radius-lg);padding:36px 24px;text-align:center;
-  margin:24px 0;box-shadow:var(--shadow-xl);position:relative;overflow:hidden;
-  display:none;animation:winnerIn .6s cubic-bezier(.16,1,.3,1);
-}
+.winner-banner{background:linear-gradient(135deg,var(--gold),var(--secondary));border-radius:var(--border-radius-lg);padding:36px 24px;text-align:center;margin:24px 0;box-shadow:var(--shadow-xl);position:relative;overflow:hidden;display:none;animation:winnerIn .6s cubic-bezier(.16,1,.3,1)}
 .winner-banner.show{display:block}
 @keyframes winnerIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
-.winner-banner .winner-trophy{
-  font-size:4.5rem;margin-bottom:12px;animation:bounce 1.5s ease-in-out infinite;
-}
+.winner-banner .winner-trophy{font-size:4.5rem;margin-bottom:12px;animation:bounce 1.5s ease-in-out infinite}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
 .winner-banner h2{font-size:1.8rem;font-weight:800;color:var(--primary-dark);margin-bottom:8px}
 .winner-banner p{font-size:1rem;color:var(--primary-dark);opacity:.9;font-weight:600}
@@ -299,21 +283,12 @@ a{color:inherit;text-decoration:none}
 /* NEXT BOOK */
 .next-book-box{display:none}
 .next-book-box.show{display:block}
-.next-book-card{
-  text-align:center;padding:20px;background:var(--bg-secondary);
-  border-radius:var(--border-radius-lg);border:2px solid var(--success);
-  box-shadow:var(--shadow-md);margin:20px 0;
-}
+.next-book-card{text-align:center;padding:20px;background:var(--bg-secondary);border-radius:var(--border-radius-lg);border:2px solid var(--success);box-shadow:var(--shadow-md);margin:20px 0}
 .next-book-card .nb-icon{font-size:2.5rem;margin-bottom:8px}
-.next-book-card h3{
-  font-size:1.1rem;font-weight:800;color:var(--primary);margin-bottom:8px;
-}
+.next-book-card h3{font-size:1.1rem;font-weight:800;color:var(--primary);margin-bottom:8px}
 [data-theme="dark"] .next-book-card h3{color:var(--gold)}
 .next-book-card p{font-size:.9rem;color:var(--text-secondary);margin-bottom:14px}
-.next-book-card .nb-back{
-  display:block;margin-top:12px;font-size:.85rem;color:var(--text-muted);
-  text-decoration:underline;
-}
+.next-book-card .nb-back{display:block;margin-top:12px;font-size:.85rem;color:var(--text-muted);text-decoration:underline}
 
 @media(max-width:480px){
   .book-cover h1{font-size:1.7rem}
@@ -324,6 +299,7 @@ a{color:inherit;text-decoration:none}
   .final-exam .final-header h2{font-size:1.3rem}
   .option{padding:9px 11px;font-size:.82rem}
   .app-header .book-title-mini{display:none}
+  .pstep{font-size:.55rem;min-width:48px}
 }
 </style>
 </head>
@@ -345,6 +321,24 @@ a{color:inherit;text-decoration:none}
   </div>
 </header>
 
+<!-- PROGRESS BAR -->
+<div class="progress-wrap">
+  <div class="progress-inner">
+    <div class="progress-top">
+      <span class="pl" data-i18n="progress.label">Maendeleo Yako</span>
+      <span class="pr" id="progressPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-steps" id="progressSteps">
+      <div class="pstep" data-step="1">Sura 1</div>
+      <div class="pstep" data-step="2">Sura 2</div>
+      <div class="pstep" data-step="3">Sura 3</div>
+      <div class="pstep" data-step="4">Sura 4</div>
+      <div class="pstep" data-step="5">Mtihani</div>
+    </div>
+  </div>
+</div>
+
 <!-- COVER -->
 <div class="book-cover">
   <div class="cover-icon">⚖️</div>
@@ -352,8 +346,8 @@ a{color:inherit;text-decoration:none}
   <h1 data-i18n="cover.title">Maadili ya Biashara</h1>
   <p class="book-subtitle" data-i18n="cover.subtitle">Duka Lite Sales Agent Program</p>
   <div class="book-meta">
-    <div class="meta-item"><i class="fas fa-clock"></i> <span data-i18n="cover.meta1">Saa 1</span></div>
-    <div class="meta-item"><i class="fas fa-book-open"></i> <span data-i18n="cover.meta2">Sura 2</span></div>
+    <div class="meta-item"><i class="fas fa-clock"></i> <span data-i18n="cover.meta1">Saa 2</span></div>
+    <div class="meta-item"><i class="fas fa-book-open"></i> <span data-i18n="cover.meta2">Sura 4</span></div>
     <div class="meta-item"><i class="fas fa-clipboard-check"></i> <span data-i18n="cover.meta3">Maswali 10 ya Mwisho</span></div>
     <div class="meta-item"><i class="fas fa-trophy"></i> <span data-i18n="cover.meta4">Alama ya Kupita: 70%</span></div>
   </div>
@@ -364,113 +358,152 @@ a{color:inherit;text-decoration:none}
   <!-- BOOK PURPOSE -->
   <div class="book-purpose">
     <h3 data-i18n="purpose.title">🎯 Madhumuni ya Kitabu</h3>
-    <p data-i18n="purpose.text">Kuwafundisha mawakala kujenga uaminifu, uwajibikaji, mwenendo wa kitaalamu, na uaminifu wa wateja katika kazi ya rejareja.</p>
+    <p data-i18n="purpose.text">Kuwafundisha mawakala kujenga uaminifu, uwajibikaji, mwenendo wa kitaalamu, kuepuka udanganyifu, na kutumia maadili katika biashara ya rejareja.</p>
   </div>
 
-  <!-- CHAPTER 1 -->
+  <!-- BADGES -->
+  <div class="badges-section">
+    <h3><i class="fas fa-medal"></i> <span data-i18n="badges.title">Beji Zako</span></h3>
+    <div class="badges-grid" id="badgesGrid"></div>
+  </div>
+
+  <!-- ══════════════ CHAPTER 1 ══════════════ -->
   <div class="chapter" id="chapter1">
     <div class="chapter-header">
       <span class="chapter-number" data-i18n="ch1.number">SURA 1</span>
-      <h2 data-i18n="ch1.title">Honesty and Responsibility</h2>
+      <h2 data-i18n="ch1.title">Uaminifu na Uwajibikaji</h2>
     </div>
     <div class="chapter-body">
 
+      <div class="challenge-box">
+        <div class="challenge-label">⚡ <span data-i18n="challenge.label">CHANGAMOTO YA KAZI</span></div>
+        <p data-i18n="ch1.challenge">Unagundua kuwa chenji uliyompa mteja jana ilikuwa TZS 1,000 zaidi. Mteja huyo hajui. Unafanyaje?</p>
+      </div>
+
+      <p class="tone-practical" data-i18n="ch1.tone">Karibu kwenye uaminifu! Dukani, kila shilingi inahesabika na kila mteja anaona unavyotenda. Uaminifu si jambo la kufikiria tu — ni maamuzi unayofanya kila siku. Twende hatua kwa hatua.</p>
+
       <div class="section-block">
-        <h3><span class="icon">🎯</span> <span data-i18n="ch1.obj.title">Learning Objectives</span></h3>
+        <h3><span class="icon">🎯</span> <span data-i18n="ch1.obj.title">Malengo ya Kujifunza</span></h3>
         <ul class="objectives-list">
-          <li><span class="check">✓</span> <span data-i18n="ch1.obj1">Understand the meaning of honesty in business.</span></li>
-          <li><span class="check">✓</span> <span data-i18n="ch1.obj2">Take responsibility for your actions.</span></li>
-          <li><span class="check">✓</span> <span data-i18n="ch1.obj3">Handle money and goods with integrity.</span></li>
-          <li><span class="check">✓</span> <span data-i18n="ch1.obj4">Build trust with customers and the owner.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj1">Elewa maana ya uaminifu katika biashara.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj2">Chukua uwajibikaji kwa matendo yako.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj3">Shughulikia fedha na bidhaa kwa uadilifu.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch1.obj4">Jenga uaminifu na wateja na mmiliki.</span></li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3><span class="icon">📖</span> <span data-i18n="ch1.content.title">Content</span></h3>
-        <p data-i18n="ch1.content.text">Honesty is the foundation of every successful business. A sales agent handles money, goods, and customer information every day. Acting with honesty means recording every sale truthfully, giving the correct change, and never taking what does not belong to you. Responsibility means owning your actions — including mistakes — and correcting them properly.</p>
+        <h3><span class="icon">📖</span> <span data-i18n="ch1.content.title">Maudhui</span></h3>
+        <p data-i18n="ch1.content.text">Uaminifu ni msingi wa kila biashara yenye mafanikio. Wakala wa mauzo hushughulikia fedha, bidhaa, na taarifa za wateja kila siku. Kutenda kwa uaminifu kunamaanisha kurekodi kila mauzo kwa ukweli, kutoa chenji sahihi, na kamwe kuchukua kile kisichokuwa chako. Uwajibikaji unamaanisha kumiliki matendo yako — pamoja na makosa — na kuyarekebisha ipasavyo.</p>
       </div>
 
       <div class="section-block">
-        <h3><span class="icon">🔑</span> <span data-i18n="ch1.keys.title">Key Points</span></h3>
+        <h3><span class="icon">🔑</span> <span data-i18n="ch1.keys.title">Mambo Muhimu</span></h3>
         <ul class="key-points-list">
-          <li data-i18n="ch1.key1">Record every sale truthfully.</li>
-          <li data-i18n="ch1.key2">Give the correct change every time.</li>
-          <li data-i18n="ch1.key3">Never take money or goods without permission.</li>
-          <li data-i18n="ch1.key4">Report mistakes honestly to the owner.</li>
-          <li data-i18n="ch1.key5">Do not hide errors — correct them properly.</li>
-          <li data-i18n="ch1.key6">Treat the business's money as if it were your own.</li>
+          <li data-i18n="ch1.key1">Rekodi kila mauzo kwa ukweli.</li>
+          <li data-i18n="ch1.key2">Toa chenji sahihi kila mara.</li>
+          <li data-i18n="ch1.key3">Kamwe usichukue fedha au bidhaa bila ruhusa.</li>
+          <li data-i18n="ch1.key4">Ripoti makosa kwa uaminifu kwa mmiliki.</li>
+          <li data-i18n="ch1.key5">Usifiche makosa — yarekebishe ipasavyo.</li>
+          <li data-i18n="ch1.key6">Shughulikia fedha za biashara kana kwamba ni zako.</li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3><span class="icon">💡</span> <span data-i18n="ch1.example.title">Real-Life Example</span></h3>
+        <h3><span class="icon">💡</span> <span data-i18n="ch1.example.title">Mfano wa Maisha Halisi</span></h3>
         <div class="example-box">
-          <div class="example-label" data-i18n="ch1.example.label">📌 Example</div>
-          <p data-i18n="ch1.example.p1">A customer pays TZS 10,000 for goods worth TZS 7,000. Instead of giving TZS 2,000 change, the agent gives the full <strong>TZS 3,000</strong>. The customer notices the honesty and returns the next day with a friend.</p>
+          <div class="example-label">📌 <span data-i18n="ch1.example.label">Mfano</span></div>
+          <p data-i18n="ch1.example.p1">Mteja analipa TZS 10,000 kwa bidhaa zenye thamani ya TZS 7,000. Badala ya kutoa chenji ya TZS 2,000, wakala anatoa <strong>TZS 3,000</strong> kamili. Mteja anaona uaminifu na anarudi siku inayofuata na rafiki.</p>
         </div>
       </div>
 
       <div class="section-block">
-        <h3><span class="icon">✏️</span> <span data-i18n="ch1.act.title">Practical Activities</span></h3>
+        <h3><span class="icon">✏️</span> <span data-i18n="ch1.act.title">Shughuli za Vitendo</span></h3>
         <div class="activities-box">
-          <div class="activities-label" data-i18n="ch1.act.label">📝 Practice</div>
+          <div class="activities-label">📝 <span data-i18n="ch1.act.label">Mazoezi</span></div>
           <ol>
-            <li data-i18n="ch1.act1">List three situations where honesty is tested in a shop.</li>
-            <li data-i18n="ch1.act2">Describe what you would do if you found extra money in the till.</li>
+            <li data-i18n="ch1.act1">Orodhesha hali tatu ambapo uaminifu unajaribiwa dukani.</li>
+            <li data-i18n="ch1.act2">Eleza ungefanya nini ukikuta fedha za ziada kwenye kasha.</li>
           </ol>
         </div>
+      </div>
+
+      <!-- ROLEPLAY 1 -->
+      <div class="roleplay-box" id="roleplay1">
+        <div class="rp-header">
+          <h3>🎭 <span data-i18n="rp1.title">Role-Play: Chenji ya Ziada</span></h3>
+          <p data-i18n="rp1.sub">Chagua jibu lako. Utaona matokeo ya kila chaguo.</p>
+        </div>
+        <div class="rp-scenario">
+          <div class="rp-customer">
+            <span class="rp-avatar">🤔</span>
+            <div class="rp-bubble"><strong data-i18n="rp1.speaker">Hali:</strong> <span data-i18n="rp1.text">Umegundua kuwa chenji uliyompa mteja jana ilikuwa TZS 1,000 zaidi. Mteja hajui.</span></div>
+          </div>
+        </div>
+        <div class="rp-options">
+          <button class="rp-option" onclick="rpChoose(1,'A')"><span class="rp-letter">A.</span> <span data-i18n="rp1.a">"Nitanyamaza. Mteja hajui, na TZS 1,000 si nyingi."</span></button>
+          <button class="rp-option" onclick="rpChoose(1,'B')"><span class="rp-letter">B.</span> <span data-i18n="rp1.b">"Nitaripoti kwa mmiliki na nitafuta TZS 1,000 kutoka kwangu."</span></button>
+          <button class="rp-option" onclick="rpChoose(1,'C')"><span class="rp-letter">C.</span> <span data-i18n="rp1.c">"Nitamtafuta mteja nimpe TZS 1,000 au nimwambie mmiliki."</span></button>
+        </div>
+        <div class="rp-feedback" id="rpFeedback1"></div>
       </div>
 
       <!-- QUIZ 1 -->
       <div class="quiz-section" id="quiz1">
         <div class="quiz-header">
           <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
-          <span class="quiz-count" data-i18n="quiz.count">Maswali 5</span>
+          <span class="quiz-count">1 / 5</span>
         </div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill"></div></div>
 
         <div class="question-block" data-question="1">
-          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q1.q1">What is the foundation of every successful business?</span></div>
-          <label class="option"><input type="radio" name="q1_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q1.a">High prices</span></label>
-          <label class="option"><input type="radio" name="q1_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q1.b">Honesty</span></label>
-          <label class="option"><input type="radio" name="q1_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q1.c">Closed doors</span></label>
-          <label class="option"><input type="radio" name="q1_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q1.d">Empty shelves</span></label>
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q1.q1">Msingi wa kila biashara yenye mafanikio ni nini?</span></div>
+          <label class="option"><input type="radio" name="q1_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q1.a">Bei za juu</span></label>
+          <label class="option"><input type="radio" name="q1_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q1.b">Uaminifu</span></label>
+          <label class="option"><input type="radio" name="q1_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q1.c">Milango iliyofungwa</span></label>
+          <label class="option"><input type="radio" name="q1_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q1.d">Rafu tupu</span></label>
+          <div class="question-feedback"></div>
         </div>
 
-        <div class="question-block" data-question="2">
-          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q1.q2">What should you do if you make a mistake at work?</span></div>
-          <label class="option"><input type="radio" name="q1_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q2.a">Hide it</span></label>
-          <label class="option"><input type="radio" name="q1_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q2.b">Report it honestly and correct it</span></label>
-          <label class="option"><input type="radio" name="q1_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q2.c">Blame a customer</span></label>
-          <label class="option"><input type="radio" name="q1_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q2.d">Ignore it</span></label>
+        <div class="question-block" data-question="2" style="display:none">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q1.q2">Unapaswa kufanya nini ukifanya kosa kazini?</span></div>
+          <label class="option"><input type="radio" name="q1_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q2.a">Ficha</span></label>
+          <label class="option"><input type="radio" name="q1_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q2.b">Ripoti kwa uaminifu na urekebishe</span></label>
+          <label class="option"><input type="radio" name="q1_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q2.c">Laumu mteja</span></label>
+          <label class="option"><input type="radio" name="q1_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q2.d">Puuza</span></label>
+          <div class="question-feedback"></div>
         </div>
 
-        <div class="question-block" data-question="3">
-          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q1.q3">A customer pays TZS 10,000 for goods worth TZS 7,000. What change should you give?</span></div>
+        <div class="question-block" data-question="3" style="display:none">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q1.q3">Mteja analipa TZS 10,000 kwa bidhaa zenye thamani ya TZS 7,000. Unapaswa kutoa chenji gani?</span></div>
           <label class="option"><input type="radio" name="q1_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q3.a">TZS 2,000</span></label>
           <label class="option"><input type="radio" name="q1_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q3.b">TZS 3,000</span></label>
           <label class="option"><input type="radio" name="q1_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q3.c">TZS 4,000</span></label>
           <label class="option"><input type="radio" name="q1_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q3.d">TZS 7,000</span></label>
+          <div class="question-feedback"></div>
         </div>
 
-        <div class="question-block" data-question="4">
-          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q1.q4">What does responsibility mean?</span></div>
-          <label class="option"><input type="radio" name="q1_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q4.a">Owning your actions and correcting mistakes</span></label>
-          <label class="option"><input type="radio" name="q1_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q4.b">Blaming others</span></label>
-          <label class="option"><input type="radio" name="q1_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q4.c">Ignoring customers</span></label>
-          <label class="option"><input type="radio" name="q1_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q4.d">Closing the shop early</span></label>
+        <div class="question-block" data-question="4" style="display:none">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q1.q4">Uwajibikaji unamaanisha nini?</span></div>
+          <label class="option"><input type="radio" name="q1_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q4.a">Kumiliki matendo yako na kurekebisha makosa</span></label>
+          <label class="option"><input type="radio" name="q1_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q4.b">Kuwalaumu wengine</span></label>
+          <label class="option"><input type="radio" name="q1_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q4.c">Kupuuza wateja</span></label>
+          <label class="option"><input type="radio" name="q1_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q4.d">Kufunga duka mapema</span></label>
+          <div class="question-feedback"></div>
         </div>
 
-        <div class="question-block" data-question="5">
-          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q1.q5">How should you treat the business's money?</span></div>
-          <label class="option"><input type="radio" name="q1_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q5.a">As if it were your own</span></label>
-          <label class="option"><input type="radio" name="q1_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q5.b">Spend it freely</span></label>
-          <label class="option"><input type="radio" name="q1_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q5.c">Ignore it</span></label>
-          <label class="option"><input type="radio" name="q1_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q5.d">Hide it</span></label>
+        <div class="question-block" data-question="5" style="display:none">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q1.q5">Unapaswa kushughulikiaje fedha za biashara?</span></div>
+          <label class="option"><input type="radio" name="q1_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q1.q5.a">Kana kwamba ni zako</span></label>
+          <label class="option"><input type="radio" name="q1_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q1.q5.b">Kuzitumia kwa uhuru</span></label>
+          <label class="option"><input type="radio" name="q1_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q1.q5.c">Kuzipuuza</span></label>
+          <label class="option"><input type="radio" name="q1_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q1.q5.d">Kuzificha</span></label>
+          <div class="question-feedback"></div>
         </div>
 
         <div class="quiz-actions">
-          <button class="btn btn-success" onclick="checkQuiz(1)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
-          <button class="btn btn-warning" onclick="resetQuiz(1)"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+          <button class="btn btn-purple" id="submitBtn1" onclick="submitAnswer(1)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.submit">Wasilisha Jibu</span></button>
+          <button class="btn btn-success" id="nextBtn1" style="display:none" onclick="nextQuestion(1)"><i class="fas fa-arrow-right"></i> <span data-i18n="btn.next">Swali Lifuatalo</span></button>
         </div>
         <div class="quiz-result" id="result1"></div>
       </div>
@@ -478,110 +511,143 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 
-  <!-- CHAPTER 2 -->
+  <!-- ══════════════ CHAPTER 2 ══════════════ -->
   <div class="chapter" id="chapter2">
     <div class="chapter-header">
       <span class="chapter-number" data-i18n="ch2.number">SURA 2</span>
-      <h2 data-i18n="ch2.title">Professional Conduct and Customer Trust</h2>
+      <h2 data-i18n="ch2.title">Mwenendo wa Kitaalamu na Uaminifu wa Wateja</h2>
     </div>
     <div class="chapter-body">
 
+      <div class="challenge-box">
+        <div class="challenge-label">⚡ <span data-i18n="challenge.label">CHANGAMOTO YA KAZI</span></div>
+        <p data-i18n="ch2.challenge">Mteja wa kudumu alikuomba utunze bidhaa kando kwa siku mbili. Siku ya kwanza, mteja mwingine anajitolea kuinunua kwa bei ya juu. Unafanyaje?</p>
+      </div>
+
+      <p class="tone-practical" data-i18n="ch2.tone">Karibu kwenye mwenendo wa kitaalamu! Wateja wanakumbuka jinsi unavyowatendea. Heshima, haki, na uaminifu hujenga uaminifu wa muda mrefu — na biashara ya kurudia. Twende hatua kwa hatua.</p>
+
       <div class="section-block">
-        <h3><span class="icon">🎯</span> <span data-i18n="ch2.obj.title">Learning Objectives</span></h3>
+        <h3><span class="icon">🎯</span> <span data-i18n="ch2.obj.title">Malengo ya Kujifunza</span></h3>
         <ul class="objectives-list">
-          <li><span class="check">✓</span> <span data-i18n="ch2.obj1">Understand professional behaviour in a shop.</span></li>
-          <li><span class="check">✓</span> <span data-i18n="ch2.obj2">Treat all customers fairly.</span></li>
-          <li><span class="check">✓</span> <span data-i18n="ch2.obj3">Keep customer information private.</span></li>
-          <li><span class="check">✓</span> <span data-i18n="ch2.obj4">Build long-term customer trust.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj1">Elewa tabia ya kitaalamu dukani.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj2">Watendee wateja wote kwa haki.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj3">Weka taarifa za wateja faragha.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch2.obj4">Jenga uaminifu wa wateja wa muda mrefu.</span></li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3><span class="icon">📖</span> <span data-i18n="ch2.content.title">Content</span></h3>
-        <p data-i18n="ch2.content.text">Professional conduct means behaving respectfully, dressing appropriately, and treating every customer fairly — regardless of their appearance, tribe, or ability to buy. Customer trust is built over time through consistent honesty, fair prices, and respectful service. Trust leads to repeat business and a strong reputation for the shop.</p>
+        <h3><span class="icon">📖</span> <span data-i18n="ch2.content.title">Maudhui</span></h3>
+        <p data-i18n="ch2.content.text">Mwenendo wa kitaalamu unamaanisha kuishi kwa heshima, kuvaa ipasavyo, na kumtendea kila mteja kwa haki — bila kujali sura yake, kabila lake, au uwezo wake wa kununua. Uaminifu wa wateja hujengwa kwa muda kupitia uaminifu thabiti, bei za haki, na huduma ya heshima. Uaminifu huleta biashara ya kurudia na sifa nzuri kwa duka.</p>
       </div>
 
       <div class="section-block">
-        <h3><span class="icon">🔑</span> <span data-i18n="ch2.keys.title">Key Points</span></h3>
+        <h3><span class="icon">🔑</span> <span data-i18n="ch2.keys.title">Mambo Muhimu</span></h3>
         <ul class="key-points-list">
-          <li data-i18n="ch2.key1">Dress neatly and appropriately for work.</li>
-          <li data-i18n="ch2.key2">Treat every customer equally and fairly.</li>
-          <li data-i18n="ch2.key3">Never share customer information with others.</li>
-          <li data-i18n="ch2.key4">Keep promises — if you say you will do something, do it.</li>
-          <li data-i18n="ch2.key5">Avoid arguing or speaking rudely.</li>
-          <li data-i18n="ch2.key6">Trust is built over time through consistency.</li>
+          <li data-i18n="ch2.key1">Vaa vizuri na ipasavyo kwa kazi.</li>
+          <li data-i18n="ch2.key2">Mtendee kila mteja kwa usawa na haki.</li>
+          <li data-i18n="ch2.key3">Kamwe usishiriki taarifa za wateja na wengine.</li>
+          <li data-i18n="ch2.key4">Timiza ahadi — ukisema utafanya kitu, fanya.</li>
+          <li data-i18n="ch2.key5">Epuka kubishana au kusema kwa ukorofi.</li>
+          <li data-i18n="ch2.key6">Uaminifu hujengwa kwa muda kupitia uthabiti.</li>
         </ul>
       </div>
 
       <div class="section-block">
-        <h3><span class="icon">💡</span> <span data-i18n="ch2.example.title">Real-Life Example</span></h3>
+        <h3><span class="icon">💡</span> <span data-i18n="ch2.example.title">Mfano wa Maisha Halisi</span></h3>
         <div class="example-box">
-          <div class="example-label" data-i18n="ch2.example.label">📌 Example</div>
-          <p data-i18n="ch2.example.p1">A regular customer asks the agent to keep a special product aside for two days. The agent agrees and keeps it — even when another customer offers to buy it. Two days later, the regular customer returns and is grateful. Trust is strengthened.</p>
+          <div class="example-label">📌 <span data-i18n="ch2.example.label">Mfano</span></div>
+          <p data-i18n="ch2.example.p1">Mteja wa kudumu anamwomba wakala kutunza bidhaa maalum kando kwa siku mbili. Wakala anakubali na kuitunza — hata mteja mwingine anapojitolea kuinunua. Siku mbili baadaye, mteja wa kudumu anarudi na anashukuru. Uaminifu unaimarika.</p>
         </div>
       </div>
 
       <div class="section-block">
-        <h3><span class="icon">✏️</span> <span data-i18n="ch2.act.title">Practical Activities</span></h3>
+        <h3><span class="icon">✏️</span> <span data-i18n="ch2.act.title">Shughuli za Vitendo</span></h3>
         <div class="activities-box">
-          <div class="activities-label" data-i18n="ch2.act.label">📝 Practice</div>
+          <div class="activities-label">📝 <span data-i18n="ch2.act.label">Mazoezi</span></div>
           <ol>
-            <li data-i18n="ch2.act1">List three examples of professional behaviour in a shop.</li>
-            <li data-i18n="ch2.act2">Describe how you would handle a rude customer politely.</li>
+            <li data-i18n="ch2.act1">Orodhesha mifano mitatu ya tabia ya kitaalamu dukani.</li>
+            <li data-i18n="ch2.act2">Eleza jinsi ungehudumia mteja asiye na adabu kwa upole.</li>
           </ol>
         </div>
+      </div>
+
+      <!-- ROLEPLAY 2 -->
+      <div class="roleplay-box" id="roleplay2">
+        <div class="rp-header">
+          <h3>🎭 <span data-i18n="rp2.title">Role-Play: Ahadi kwa Mteja wa Kudumu</span></h3>
+          <p data-i18n="rp2.sub">Chagua jibu lako.</p>
+        </div>
+        <div class="rp-scenario">
+          <div class="rp-customer">
+            <span class="rp-avatar">👤</span>
+            <div class="rp-bubble"><strong data-i18n="rp2.speaker">Hali:</strong> <span data-i18n="rp2.text">Mteja wa kudumu alikuomba utunze bidhaa kando kwa siku mbili. Mteja mwingine anajitolea kuinunua kwa bei ya juu.</span></div>
+          </div>
+        </div>
+        <div class="rp-options">
+          <button class="rp-option" onclick="rpChoose(2,'A')"><span class="rp-letter">A.</span> <span data-i18n="rp2.a">"Nitamwuza mteja mwingine kwa sababu bei ni ya juu."</span></button>
+          <button class="rp-option" onclick="rpChoose(2,'B')"><span class="rp-letter">B.</span> <span data-i18n="rp2.b">"Samahani, bidhaa hii imewekwa kando kwa mteja mwingine. Naweza kukuagizia nyingine."</span></button>
+          <button class="rp-option" onclick="rpChoose(2,'C')"><span class="rp-letter">C.</span> <span data-i18n="rp2.c">"Sawa, ninunue." (Unavunja ahadi.)</span></button>
+        </div>
+        <div class="rp-feedback" id="rpFeedback2"></div>
       </div>
 
       <!-- QUIZ 2 -->
       <div class="quiz-section" id="quiz2">
         <div class="quiz-header">
           <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
-          <span class="quiz-count" data-i18n="quiz.count">Maswali 5</span>
+          <span class="quiz-count">1 / 5</span>
         </div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill"></div></div>
 
         <div class="question-block" data-question="1">
-          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q2.q1">What does professional conduct mean?</span></div>
-          <label class="option"><input type="radio" name="q2_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q1.a">Behaving respectfully and fairly</span></label>
-          <label class="option"><input type="radio" name="q2_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q1.b">Raising prices</span></label>
-          <label class="option"><input type="radio" name="q2_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q1.c">Closing the shop early</span></label>
-          <label class="option"><input type="radio" name="q2_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q1.d">Ignoring customers</span></label>
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q2.q1">Mwenendo wa kitaalamu unamaanisha nini?</span></div>
+          <label class="option"><input type="radio" name="q2_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q1.a">Kuishi kwa heshima na haki</span></label>
+          <label class="option"><input type="radio" name="q2_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q1.b">Kuongeza bei</span></label>
+          <label class="option"><input type="radio" name="q2_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q1.c">Kufunga duka mapema</span></label>
+          <label class="option"><input type="radio" name="q2_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q1.d">Kupuuza wateja</span></label>
+          <div class="question-feedback"></div>
         </div>
 
-        <div class="question-block" data-question="2">
-          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q2.q2">How should you treat customers who cannot afford to buy?</span></div>
-          <label class="option"><input type="radio" name="q2_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q2.a">Rudely</span></label>
-          <label class="option"><input type="radio" name="q2_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q2.b">Fairly and respectfully</span></label>
-          <label class="option"><input type="radio" name="q2_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q2.c">Ask them to leave</span></label>
-          <label class="option"><input type="radio" name="q2_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q2.d">Ignore them forever</span></label>
+        <div class="question-block" data-question="2" style="display:none">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q2.q2">Unapaswa kuwatendaje wateja wasioweza kununua?</span></div>
+          <label class="option"><input type="radio" name="q2_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q2.a">Kwa ukorofi</span></label>
+          <label class="option"><input type="radio" name="q2_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q2.b">Kwa haki na heshima</span></label>
+          <label class="option"><input type="radio" name="q2_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q2.c">Waambie waondoke</span></label>
+          <label class="option"><input type="radio" name="q2_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q2.d">Wapuuze milele</span></label>
+          <div class="question-feedback"></div>
         </div>
 
-        <div class="question-block" data-question="3">
-          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q2.q3">What should you do with customer information?</span></div>
-          <label class="option"><input type="radio" name="q2_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q3.a">Share it with friends</span></label>
-          <label class="option"><input type="radio" name="q2_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q3.b">Keep it private</span></label>
-          <label class="option"><input type="radio" name="q2_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q3.c">Post it online</span></label>
-          <label class="option"><input type="radio" name="q2_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q3.d">Tell other customers</span></label>
+        <div class="question-block" data-question="3" style="display:none">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q2.q3">Unapaswa kufanya nini na taarifa za wateja?</span></div>
+          <label class="option"><input type="radio" name="q2_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q3.a">Zishiriki na marafiki</span></label>
+          <label class="option"><input type="radio" name="q2_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q3.b">Ziweke faragha</span></label>
+          <label class="option"><input type="radio" name="q2_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q3.c">Ziweke mtandaoni</span></label>
+          <label class="option"><input type="radio" name="q2_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q3.d">Ziambie wateja wengine</span></label>
+          <div class="question-feedback"></div>
         </div>
 
-        <div class="question-block" data-question="4">
-          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q2.q4">Why is keeping promises important?</span></div>
-          <label class="option"><input type="radio" name="q2_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q4.a">It builds trust</span></label>
-          <label class="option"><input type="radio" name="q2_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q4.b">It increases prices</span></label>
-          <label class="option"><input type="radio" name="q2_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q4.c">It closes the shop</span></label>
-          <label class="option"><input type="radio" name="q2_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q4.d">It reduces stock</span></label>
+        <div class="question-block" data-question="4" style="display:none">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q2.q4">Kwa nini kutimiza ahadi ni muhimu?</span></div>
+          <label class="option"><input type="radio" name="q2_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q4.a">Hujenga uaminifu</span></label>
+          <label class="option"><input type="radio" name="q2_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q4.b">Huongeza bei</span></label>
+          <label class="option"><input type="radio" name="q2_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q4.c">Hufunga duka</span></label>
+          <label class="option"><input type="radio" name="q2_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q4.d">Hupunguza mkia</span></label>
+          <div class="question-feedback"></div>
         </div>
 
-        <div class="question-block" data-question="5">
-          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q2.q5">What should you do if a customer is rude to you?</span></div>
-          <label class="option"><input type="radio" name="q2_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q5.a">Shout back</span></label>
-          <label class="option"><input type="radio" name="q2_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q5.b">Stay calm and respond politely</span></label>
-          <label class="option"><input type="radio" name="q2_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q5.c">Ignore them forever</span></label>
-          <label class="option"><input type="radio" name="q2_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q5.d">Call security immediately</span></label>
+        <div class="question-block" data-question="5" style="display:none">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q2.q5">Unapaswa kufanya nini mteja akiwa mkorofi kwako?</span></div>
+          <label class="option"><input type="radio" name="q2_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q2.q5.a">Piga kelele</span></label>
+          <label class="option"><input type="radio" name="q2_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q2.q5.b">Tulia na ujibu kwa upole</span></label>
+          <label class="option"><input type="radio" name="q2_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q2.q5.c">Mpuuze milele</span></label>
+          <label class="option"><input type="radio" name="q2_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q2.q5.d">Ita usalama mara moja</span></label>
+          <div class="question-feedback"></div>
         </div>
 
         <div class="quiz-actions">
-          <button class="btn btn-success" onclick="checkQuiz(2)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
-          <button class="btn btn-warning" onclick="resetQuiz(2)"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+          <button class="btn btn-purple" id="submitBtn2" onclick="submitAnswer(2)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.submit">Wasilisha Jibu</span></button>
+          <button class="btn btn-success" id="nextBtn2" style="display:none" onclick="nextQuestion(2)"><i class="fas fa-arrow-right"></i> <span data-i18n="btn.next">Swali Lifuatalo</span></button>
         </div>
         <div class="quiz-result" id="result2"></div>
       </div>
@@ -589,7 +655,332 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 
-  <!-- FINAL EXAM -->
+  <!-- ══════════════ CHAPTER 3 (NEW) ══════════════ -->
+  <div class="chapter" id="chapter3">
+    <div class="chapter-header">
+      <span class="chapter-number" data-i18n="ch3.number">SURA 3</span>
+      <h2 data-i18n="ch3.title">Udanganyifu na Mgongano wa Maslahi</h2>
+    </div>
+    <div class="chapter-body">
+
+      <div class="challenge-box">
+        <div class="challenge-label">⚡ <span data-i18n="challenge.label">CHANGAMOTO YA KAZI</span></div>
+        <p data-i18n="ch3.challenge">Mtoa bidhaa anakuomba uuze bidhaa zake kwa bei ya juu, na atakupa TZS 5,000 kwa kila bidhaa unayouza. Unafanyaje?</p>
+      </div>
+
+      <p class="tone-practical" data-i18n="ch3.tone">Karibu kwenye udanganyifu na mgongano wa maslahi! Dukani, kuna vishawishi vingi — rushwa, wizi, na kutumia nafasi yako vibaya. Maadili yako ndio ngao yako. Twende hatua kwa hatua.</p>
+
+      <div class="section-block">
+        <h3><span class="icon">🎯</span> <span data-i18n="ch3.obj.title">Malengo ya Kujifunza</span></h3>
+        <ul class="objectives-list">
+          <li><span class="check">✓</span> <span data-i18n="ch3.obj1">Tambua aina za udanganyifu dukani.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch3.obj2">Elewa mgongano wa maslahi.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch3.obj3">Jua jinsi ya kuripoti ukiukwaji (whistleblowing).</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch3.obj4">Kataa rushwa na vishawishi.</span></li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📖</span> <span data-i18n="ch3.content.title">Maudhui</span></h3>
+        <p data-i18n="ch3.content.text">Udanganyifu (fraud) ni kitendo cha kuchukua fedha au mali kwa njia isiyo halali — kama kuiba kwenye kasha, kughushi risiti, au kuuza bidhaa zisizo halali. Mgongano wa maslahi (conflict of interest) hutokea unapopata faida binafsi kutokana na nafasi yako kazini. Whistleblowing ni kuripoti ukiukwaji wa maadili kwa mtu mwenye mamlaka. Wakala mwaminifu hukataa rushwa na huripoti ukiukwaji.</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">🚨</span> <span data-i18n="ch3.fraud.title">Aina za Udanganyifu</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch3.fr1"><strong>Kuiba kwenye kasha:</strong> Kuchukua fedha bila kurekodi.</li>
+          <li data-i18n="ch3.fr2"><strong>Kughushi risiti:</strong> Kutoa risiti za uongo au kubadilisha bei.</li>
+          <li data-i18n="ch3.fr3"><strong>Kuuza bidhaa za wizi:</strong> Kuuza bidhaa zisizo halali.</li>
+          <li data-i18n="ch3.fr4"><strong>Rushwa:</strong> Kupokea fedha au zawadi kwa kubadilisha bei au huduma.</li>
+          <li data-i18n="ch3.fr5"><strong>Kutumia nafasi vibaya:</strong> Kutoa punguzo kwa marafiki bila ruhusa.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">⚖️</span> <span data-i18n="ch3.conflict.title">Mgongano wa Maslahi</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch3.co1">Kufanya biashara na mtu wa familia bila kumjulisha mmiliki.</li>
+          <li data-i18n="ch3.co2">Kupokea zawadi kutoka kwa mtoa bidhaa.</li>
+          <li data-i18n="ch3.co3">Kutumia taarifa za duka kwa faida binafsi.</li>
+          <li data-i18n="ch3.co4">Kupendekeza bidhaa kwa sababu unapata faida, si kwa sababu ni nzuri kwa mteja.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📢</span> <span data-i18n="ch3.whistle.title">Whistleblowing (Kuripoti Ukiukwaji)</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch3.wb1">Ripoti ukiukwaji kwa mmiliki au meneja.</li>
+          <li data-i18n="ch3.wb2">Ripoti kwa uaminifu bila hofu ya kulipiza kisasi.</li>
+          <li data-i18n="ch3.wb3">Usiripoti kwa sababu ya chuki binafsi — ripoti kwa sababu ni sahihi.</li>
+          <li data-i18n="ch3.wb4">Weka ushahidi ikiwa unawezekana.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">💡</span> <span data-i18n="ch3.example.title">Mfano wa Maisha Halisi</span></h3>
+        <div class="example-box">
+          <div class="example-label">📌 <span data-i18n="ch3.example.label">Mfano</span></div>
+          <p data-i18n="ch3.example.p1">Mtoa bidhaa anamwambia wakala: <em>"Uza bidhaa zangu kwa bei ya juu, na nitakupa TZS 5,000 kwa kila moja."</em> Wakala anakataa na anamripoti mtoa bidhaa kwa mmiliki. Uaminifu unaimarika.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">✏️</span> <span data-i18n="ch3.act.title">Shughuli za Vitendo</span></h3>
+        <div class="activities-box">
+          <div class="activities-label">📝 <span data-i18n="ch3.act.label">Mazoezi</span></div>
+          <ol>
+            <li data-i18n="ch3.act1">Orodhesha aina tatu za udanganyifu unaoweza kukutana nao dukani.</li>
+            <li data-i18n="ch3.act2">Eleza jinsi ungekataa rushwa kwa upole.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- ROLEPLAY 3 -->
+      <div class="roleplay-box" id="roleplay3">
+        <div class="rp-header">
+          <h3>🎭 <span data-i18n="rp3.title">Role-Play: Rushwa kutoka kwa Mtoa Bidhaa</span></h3>
+          <p data-i18n="rp3.sub">Chagua jibu lako.</p>
+        </div>
+        <div class="rp-scenario">
+          <div class="rp-customer">
+            <span class="rp-avatar">💼</span>
+            <div class="rp-bubble"><strong data-i18n="rp3.speaker">Mtoa bidhaa:</strong> <span data-i18n="rp3.text">"Uza bidhaa zangu kwa bei ya juu, na nitakupa TZS 5,000 kwa kila moja."</span></div>
+          </div>
+        </div>
+        <div class="rp-options">
+          <button class="rp-option" onclick="rpChoose(3,'A')"><span class="rp-letter">A.</span> <span data-i18n="rp3.a">"Sawa, nitafanya hivyo."</span></button>
+          <button class="rp-option" onclick="rpChoose(3,'B')"><span class="rp-letter">B.</span> <span data-i18n="rp3.b">"Hapana, sitakubali rushwa. Nitaripoti kwa mmiliki."</span></button>
+          <button class="rp-option" onclick="rpChoose(3,'C')"><span class="rp-letter">C.</span> <span data-i18n="rp3.c">"Nitakubali lakini kwa siri."</span></button>
+        </div>
+        <div class="rp-feedback" id="rpFeedback3"></div>
+      </div>
+
+      <!-- QUIZ 3 -->
+      <div class="quiz-section" id="quiz3">
+        <div class="quiz-header">
+          <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
+          <span class="quiz-count">1 / 5</span>
+        </div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill"></div></div>
+
+        <div class="question-block" data-question="1">
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q3.q1">Udanganyifu (fraud) ni nini?</span></div>
+          <label class="option"><input type="radio" name="q3_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q1.a">Kuchukua fedha au mali kwa njia isiyo halali</span></label>
+          <label class="option"><input type="radio" name="q3_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q1.b">Kuongeza bei kwa haki</span></label>
+          <label class="option"><input type="radio" name="q3_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q1.c">Kutoa risiti sahihi</span></label>
+          <label class="option"><input type="radio" name="q3_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q1.d">Kuhudumia mteja kwa upole</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="question-block" data-question="2" style="display:none">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q3.q2">Mgongano wa maslahi hutokea lini?</span></div>
+          <label class="option"><input type="radio" name="q3_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q2.a">Unapopata faida binafsi kutokana na nafasi yako kazini</span></label>
+          <label class="option"><input type="radio" name="q3_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q2.b">Unapomsaidia mteja kwa upole</span></label>
+          <label class="option"><input type="radio" name="q3_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q2.c">Unapotoa risiti sahihi</span></label>
+          <label class="option"><input type="radio" name="q3_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q2.d">Unapofunga duka kwa wakati</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="question-block" data-question="3" style="display:none">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q3.q3">Whistleblowing ni nini?</span></div>
+          <label class="option"><input type="radio" name="q3_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q3.a">Kuripoti ukiukwaji wa maadili kwa mtu mwenye mamlaka</span></label>
+          <label class="option"><input type="radio" name="q3_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q3.b">Kupiga kelele dukani</span></label>
+          <label class="option"><input type="radio" name="q3_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q3.c">Kuiba fedha</span></label>
+          <label class="option"><input type="radio" name="q3_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q3.d">Kufunga duka</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="question-block" data-question="4" style="display:none">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q3.q4">Unapaswa kufanya nini mtoa bidhaa akikupa rushwa?</span></div>
+          <label class="option"><input type="radio" name="q3_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q4.a">Kukubali kwa siri</span></label>
+          <label class="option"><input type="radio" name="q3_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q4.b">Kukataa na kuripoti kwa mmiliki</span></label>
+          <label class="option"><input type="radio" name="q3_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q4.c">Kukubali lakini usimwambie mtu</span></label>
+          <label class="option"><input type="radio" name="q3_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q4.d">Kuchukua fedha na kukimbia</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="question-block" data-question="5" style="display:none">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q3.q5">Ni ipi mfano wa mgongano wa maslahi?</span></div>
+          <label class="option"><input type="radio" name="q3_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q3.q5.a">Kupendekeza bidhaa kwa sababu unapata faida, si kwa sababu ni nzuri kwa mteja</span></label>
+          <label class="option"><input type="radio" name="q3_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q3.q5.b">Kumsaidia mteja kupata bidhaa anayohitaji</span></label>
+          <label class="option"><input type="radio" name="q3_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q3.q5.c">Kutoa risiti sahihi</span></label>
+          <label class="option"><input type="radio" name="q3_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q3.q5.d">Kufunga duka kwa wakati</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-purple" id="submitBtn3" onclick="submitAnswer(3)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.submit">Wasilisha Jibu</span></button>
+          <button class="btn btn-success" id="nextBtn3" style="display:none" onclick="nextQuestion(3)"><i class="fas fa-arrow-right"></i> <span data-i18n="btn.next">Swali Lifuatalo</span></button>
+        </div>
+        <div class="quiz-result" id="result3"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════ CHAPTER 4 (NEW) ══════════════ -->
+  <div class="chapter" id="chapter4">
+    <div class="chapter-header">
+      <span class="chapter-number" data-i18n="ch4.number">SURA 4</span>
+      <h2 data-i18n="ch4.title">Haki, Faragha na Maadili ya Kidijitali</h2>
+    </div>
+    <div class="chapter-body">
+
+      <div class="challenge-box">
+        <div class="challenge-label">⚡ <span data-i18n="challenge.label">CHANGAMOTO YA KAZI</span></div>
+        <p data-i18n="ch4.challenge">Mteja mmoja anaonekana kama mtu wa kawaida na ananunua bidhaa ndogo. Mwingine anaonekana tajiri na ananunua bidhaa kubwa. Unawapatia punguzo tofauti. Ni sawa?</p>
+      </div>
+
+      <p class="tone-practical" data-i18n="ch4.tone">Karibu kwenye haki na faragha! Kila mteja anastahili heshima sawa — bila kujali sura, kabila, au hali yake. Na kwenye enzi ya simu na mitandao, taarifa za wateja ni nyeti. Twende hatua kwa hatua.</p>
+
+      <div class="section-block">
+        <h3><span class="icon">🎯</span> <span data-i18n="ch4.obj.title">Malengo ya Kujifunza</span></h3>
+        <ul class="objectives-list">
+          <li><span class="check">✓</span> <span data-i18n="ch4.obj1">Elewa haki na usawa kwa wateja wote.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch4.obj2">Weka faragha ya taarifa za wateja.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch4.obj3">Tumia mitandao ya kijamii kwa maadili.</span></li>
+          <li><span class="check">✓</span> <span data-i18n="ch4.obj4">Epuka ubaguzi wa aina yoyote.</span></li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📖</span> <span data-i18n="ch4.content.title">Maudhui</span></h3>
+        <p data-i18n="ch4.content.text">Haki (fairness) inamaanisha kumtendea kila mteja kwa usawa — bila kujali sura, kabila, dini, jinsia, au uwezo wa kununua. Faragha (privacy) inamaanisha kutunza taarifa za wateja — namba za simu, anwani, na historia ya ununuzi — bila kuzishiriki na wengine. Maadili ya kidijitali (digital ethics) yanahusu matumizi ya simu, WhatsApp, na mitandao ya kijamii kwa heshima na uwajibikaji.</p>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">⚖️</span> <span data-i18n="ch4.fair.title">Haki na Usawa</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch4.fair1">Toa bei sawa kwa wateja wote — usibague.</li>
+          <li data-i18n="ch4.fair2">Hudumia mteja wa kwanza kwanza — kwa mpangilio.</li>
+          <li data-i18n="ch4.fair3">Usimpuuze mteja anayeonekana wa kawaida.</li>
+          <li data-i18n="ch4.fair4">Toa punguzo kwa haki — si kwa upendeleo wa kibinafsi.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">🔒</span> <span data-i18n="ch4.privacy.title">Faragha ya Wateja</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch4.priv1">Usishiriki namba za simu za wateja na wengine.</li>
+          <li data-i18n="ch4.priv2">Usiweke taarifa za wateja kwenye mitandao ya kijamii bila ruhusa.</li>
+          <li data-i18n="ch4.priv3">Tumia taarifa za wateja kwa mawasiliano ya biashara tu.</li>
+          <li data-i18n="ch4.priv4">Hifadhi kumbukumbu za wateja mahali salama.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">📱</span> <span data-i18n="ch4.digital.title">Maadili ya Kidijitali</span></h3>
+        <ul class="key-points-list">
+          <li data-i18n="ch4.dig1">Usitumie WhatsApp ya duka kwa mambo binafsi.</li>
+          <li data-i18n="ch4.dig2">Usiweke picha za wateja mtandaoni bila ruhusa.</li>
+          <li data-i18n="ch4.dig3">Jibu ujumbe wa wateja kwa heshima na haraka.</li>
+          <li data-i18n="ch4.dig4">Usisambaze uvumi au taarifa za uongo kuhusu wateja au wafanyakazi wenzako.</li>
+        </ul>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">💡</span> <span data-i18n="ch4.example.title">Mfano wa Maisha Halisi</span></h3>
+        <div class="example-box">
+          <div class="example-label">📌 <span data-i18n="ch4.example.label">Mfano</span></div>
+          <p data-i18n="ch4.example.p1">Mteja mmoja anaonekana kama mtu wa kawaida na ananunua bidhaa ndogo. Mwingine anaonekana tajiri na ananunua bidhaa kubwa. Wakala anawapatia punguzo sawa kwa bidhaa sawa — bila kujali sura. Haki inaimarika.</p>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3><span class="icon">✏️</span> <span data-i18n="ch4.act.title">Shughuli za Vitendo</span></h3>
+        <div class="activities-box">
+          <div class="activities-label">📝 <span data-i18n="ch4.act.label">Mazoezi</span></div>
+          <ol>
+            <li data-i18n="ch4.act1">Orodhesha njia tatu za kutunza faragha ya wateja.</li>
+            <li data-i18n="ch4.act2">Eleza jinsi ungetumia WhatsApp ya duka kwa maadili.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- ROLEPLAY 4 -->
+      <div class="roleplay-box" id="roleplay4">
+        <div class="rp-header">
+          <h3>🎭 <span data-i18n="rp4.title">Role-Play: Ubaguzi wa Mteja</span></h3>
+          <p data-i18n="rp4.sub">Chagua jibu lako.</p>
+        </div>
+        <div class="rp-scenario">
+          <div class="rp-customer">
+            <span class="rp-avatar">👤</span>
+            <div class="rp-bubble"><strong data-i18n="rp4.speaker">Hali:</strong> <span data-i18n="rp4.text">Mteja mmoja anaonekana kama mtu wa kawaida. Mwingine anaonekana tajiri. Unapaswa kumpa nani punguzo?</span></div>
+          </div>
+        </div>
+        <div class="rp-options">
+          <button class="rp-option" onclick="rpChoose(4,'A')"><span class="rp-letter">A.</span> <span data-i18n="rp4.a">"Nampa punguzo mteja anayeonekana tajiri kwa sababu atanunua zaidi."</span></button>
+          <button class="rp-option" onclick="rpChoose(4,'B')"><span class="rp-letter">B.</span> <span data-i18n="rp4.b">"Nawapa punguzo sawa kwa bidhaa sawa — bila kujali sura."</span></button>
+          <button class="rp-option" onclick="rpChoose(4,'C')"><span class="rp-letter">C.</span> <span data-i18n="rp4.c">"Nampa punguzo mteja anayeonekana wa kawaida kwa sababu anahitaji zaidi."</span></button>
+        </div>
+        <div class="rp-feedback" id="rpFeedback4"></div>
+      </div>
+
+      <!-- QUIZ 4 -->
+      <div class="quiz-section" id="quiz4">
+        <div class="quiz-header">
+          <h4><i class="fas fa-question-circle"></i> <span data-i18n="quiz.title">Maswali ya Sura</span></h4>
+          <span class="quiz-count">1 / 5</span>
+        </div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill"></div></div>
+
+        <div class="question-block" data-question="1">
+          <div class="question-text"><span class="question-number">1</span> <span data-i18n="q4.q1">Haki (fairness) inamaanisha nini?</span></div>
+          <label class="option"><input type="radio" name="q4_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q1.a">Kumtendea kila mteja kwa usawa</span></label>
+          <label class="option"><input type="radio" name="q4_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q1.b">Kumpa punguzo mteja anayeonekana tajiri</span></label>
+          <label class="option"><input type="radio" name="q4_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q1.c">Kumpuuza mteja anayeonekana wa kawaida</span></label>
+          <label class="option"><input type="radio" name="q4_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q1.d">Kuongeza bei kwa wateja wapya</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="question-block" data-question="2" style="display:none">
+          <div class="question-text"><span class="question-number">2</span> <span data-i18n="q4.q2">Unapaswa kufanya nini na taarifa za wateja?</span></div>
+          <label class="option"><input type="radio" name="q4_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q2.a">Kuzishiriki na marafiki</span></label>
+          <label class="option"><input type="radio" name="q4_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q2.b">Kuziweka faragha</span></label>
+          <label class="option"><input type="radio" name="q4_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q2.c">Kuziweka mtandaoni</span></label>
+          <label class="option"><input type="radio" name="q4_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q2.d">Kuziambia wateja wengine</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="question-block" data-question="3" style="display:none">
+          <div class="question-text"><span class="question-number">3</span> <span data-i18n="q4.q3">Ni ipi mfano wa maadili mazuri ya kidijitali?</span></div>
+          <label class="option"><input type="radio" name="q4_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q3.a">Kujibu ujumbe wa wateja kwa heshima na haraka</span></label>
+          <label class="option"><input type="radio" name="q4_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q3.b">Kusambaza uvumi kuhusu wateja</span></label>
+          <label class="option"><input type="radio" name="q4_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q3.c">Kuweka picha za wateja mtandaoni bila ruhusa</span></label>
+          <label class="option"><input type="radio" name="q4_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q3.d">Kutumia WhatsApp ya duka kwa mambo binafsi</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="question-block" data-question="4" style="display:none">
+          <div class="question-text"><span class="question-number">4</span> <span data-i18n="q4.q4">Unapaswa kutoa punguzo kwa nani?</span></div>
+          <label class="option"><input type="radio" name="q4_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q4.a">Mteja anayeonekana tajiri</span></label>
+          <label class="option"><input type="radio" name="q4_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q4.b">Mteja anayeonekana wa kawaida</span></label>
+          <label class="option"><input type="radio" name="q4_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q4.c">Kwa haki, kwa wateja wote kwa bidhaa sawa</span></label>
+          <label class="option"><input type="radio" name="q4_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q4.d">Kwa marafiki tu</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="question-block" data-question="5" style="display:none">
+          <div class="question-text"><span class="question-number">5</span> <span data-i18n="q4.q5">Kwa nini faragha ya wateja ni muhimu?</span></div>
+          <label class="option"><input type="radio" name="q4_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q4.q5.a">Inajenga uaminifu na inaheshimu haki za wateja</span></label>
+          <label class="option"><input type="radio" name="q4_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q4.q5.b">Inaongeza bei</span></label>
+          <label class="option"><input type="radio" name="q4_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q4.q5.c">Inafunga duka</span></label>
+          <label class="option"><input type="radio" name="q4_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q4.q5.d">Inapunguza mkia</span></label>
+          <div class="question-feedback"></div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn btn-purple" id="submitBtn4" onclick="submitAnswer(4)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.submit">Wasilisha Jibu</span></button>
+          <button class="btn btn-success" id="nextBtn4" style="display:none" onclick="nextQuestion(4)"><i class="fas fa-arrow-right"></i> <span data-i18n="btn.next">Swali Lifuatalo</span></button>
+        </div>
+        <div class="quiz-result" id="result4"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════ FINAL EXAM ══════════════ -->
   <div class="final-exam" id="finalExam">
     <div class="final-header">
       <div class="trophy">🏆</div>
@@ -597,93 +988,108 @@ a{color:inherit;text-decoration:none}
       <div class="final-meta" data-i18n="final.meta">Maswali 10 | Alama ya Kupita: 70%</div>
     </div>
 
-    <div class="quiz-section" style="background:rgba(255,255,255,.9);border:2px dashed var(--primary)">
+    <div class="quiz-section" style="background:rgba(255,255,255,.9);border:2px dashed var(--primary)" id="quiz5">
+      <div class="quiz-header" style="color:var(--primary)">
+        <h4 style="color:var(--primary)"><i class="fas fa-clipboard-check"></i> <span data-i18n="final.quizTitle">Mtihani</span></h4>
+        <span class="quiz-count" style="background:var(--primary)">1 / 10</span>
+      </div>
+      <div class="quiz-progress-track"><div class="quiz-progress-fill"></div></div>
 
       <div class="question-block" data-question="1">
-        <div class="question-text"><span class="question-number">1</span> <span data-i18n="q5.q1">What is the foundation of every successful business?</span></div>
-        <label class="option"><input type="radio" name="q5_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q1.a">High prices</span></label>
-        <label class="option"><input type="radio" name="q5_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q1.b">Honesty</span></label>
-        <label class="option"><input type="radio" name="q5_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q1.c">Closed doors</span></label>
-        <label class="option"><input type="radio" name="q5_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q1.d">Empty shelves</span></label>
+        <div class="question-text"><span class="question-number">1</span> <span data-i18n="q5.q1">Msingi wa kila biashara yenye mafanikio ni nini?</span></div>
+        <label class="option"><input type="radio" name="q5_1" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q1.a">Bei za juu</span></label>
+        <label class="option"><input type="radio" name="q5_1" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q1.b">Uaminifu</span></label>
+        <label class="option"><input type="radio" name="q5_1" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q1.c">Milango iliyofungwa</span></label>
+        <label class="option"><input type="radio" name="q5_1" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q1.d">Rafu tupu</span></label>
+        <div class="question-feedback"></div>
       </div>
 
-      <div class="question-block" data-question="2">
-        <div class="question-text"><span class="question-number">2</span> <span data-i18n="q5.q2">What should you do if you make a mistake at work?</span></div>
-        <label class="option"><input type="radio" name="q5_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q2.a">Hide it</span></label>
-        <label class="option"><input type="radio" name="q5_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q2.b">Report it honestly and correct it</span></label>
-        <label class="option"><input type="radio" name="q5_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q2.c">Blame a customer</span></label>
-        <label class="option"><input type="radio" name="q5_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q2.d">Ignore it</span></label>
+      <div class="question-block" data-question="2" style="display:none">
+        <div class="question-text"><span class="question-number">2</span> <span data-i18n="q5.q2">Unapaswa kufanya nini ukifanya kosa kazini?</span></div>
+        <label class="option"><input type="radio" name="q5_2" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q2.a">Ficha</span></label>
+        <label class="option"><input type="radio" name="q5_2" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q2.b">Ripoti kwa uaminifu na urekebishe</span></label>
+        <label class="option"><input type="radio" name="q5_2" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q2.c">Laumu mteja</span></label>
+        <label class="option"><input type="radio" name="q5_2" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q2.d">Puuza</span></label>
+        <div class="question-feedback"></div>
       </div>
 
-      <div class="question-block" data-question="3">
-        <div class="question-text"><span class="question-number">3</span> <span data-i18n="q5.q3">A customer pays TZS 10,000 for goods worth TZS 7,000. What change should you give?</span></div>
+      <div class="question-block" data-question="3" style="display:none">
+        <div class="question-text"><span class="question-number">3</span> <span data-i18n="q5.q3">Mteja analipa TZS 10,000 kwa bidhaa zenye thamani ya TZS 7,000. Unapaswa kutoa chenji gani?</span></div>
         <label class="option"><input type="radio" name="q5_3" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q3.a">TZS 2,000</span></label>
         <label class="option"><input type="radio" name="q5_3" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q3.b">TZS 3,000</span></label>
         <label class="option"><input type="radio" name="q5_3" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q3.c">TZS 4,000</span></label>
         <label class="option"><input type="radio" name="q5_3" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q3.d">TZS 7,000</span></label>
+        <div class="question-feedback"></div>
       </div>
 
-      <div class="question-block" data-question="4">
-        <div class="question-text"><span class="question-number">4</span> <span data-i18n="q5.q4">What does responsibility mean?</span></div>
-        <label class="option"><input type="radio" name="q5_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q4.a">Owning your actions and correcting mistakes</span></label>
-        <label class="option"><input type="radio" name="q5_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q4.b">Blaming others</span></label>
-        <label class="option"><input type="radio" name="q5_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q4.c">Ignoring customers</span></label>
-        <label class="option"><input type="radio" name="q5_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q4.d">Closing the shop early</span></label>
+      <div class="question-block" data-question="4" style="display:none">
+        <div class="question-text"><span class="question-number">4</span> <span data-i18n="q5.q4">Uwajibikaji unamaanisha nini?</span></div>
+        <label class="option"><input type="radio" name="q5_4" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q4.a">Kumiliki matendo yako na kurekebisha makosa</span></label>
+        <label class="option"><input type="radio" name="q5_4" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q4.b">Kuwalaumu wengine</span></label>
+        <label class="option"><input type="radio" name="q5_4" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q4.c">Kupuuza wateja</span></label>
+        <label class="option"><input type="radio" name="q5_4" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q4.d">Kufunga duka mapema</span></label>
+        <div class="question-feedback"></div>
       </div>
 
-      <div class="question-block" data-question="5">
-        <div class="question-text"><span class="question-number">5</span> <span data-i18n="q5.q5">How should you treat the business's money?</span></div>
-        <label class="option"><input type="radio" name="q5_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q5.a">As if it were your own</span></label>
-        <label class="option"><input type="radio" name="q5_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q5.b">Spend it freely</span></label>
-        <label class="option"><input type="radio" name="q5_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q5.c">Ignore it</span></label>
-        <label class="option"><input type="radio" name="q5_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q5.d">Hide it</span></label>
+      <div class="question-block" data-question="5" style="display:none">
+        <div class="question-text"><span class="question-number">5</span> <span data-i18n="q5.q5">Unapaswa kushughulikiaje fedha za biashara?</span></div>
+        <label class="option"><input type="radio" name="q5_5" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q5.a">Kana kwamba ni zako</span></label>
+        <label class="option"><input type="radio" name="q5_5" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q5.b">Kuzitumia kwa uhuru</span></label>
+        <label class="option"><input type="radio" name="q5_5" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q5.c">Kuzipuuza</span></label>
+        <label class="option"><input type="radio" name="q5_5" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q5.d">Kuzificha</span></label>
+        <div class="question-feedback"></div>
       </div>
 
-      <div class="question-block" data-question="6">
-        <div class="question-text"><span class="question-number">6</span> <span data-i18n="q5.q6">What does professional conduct mean?</span></div>
-        <label class="option"><input type="radio" name="q5_6" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q6.a">Behaving respectfully and fairly</span></label>
-        <label class="option"><input type="radio" name="q5_6" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q6.b">Raising prices</span></label>
-        <label class="option"><input type="radio" name="q5_6" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q6.c">Closing the shop early</span></label>
-        <label class="option"><input type="radio" name="q5_6" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q6.d">Ignoring customers</span></label>
+      <div class="question-block" data-question="6" style="display:none">
+        <div class="question-text"><span class="question-number">6</span> <span data-i18n="q5.q6">Mwenendo wa kitaalamu unamaanisha nini?</span></div>
+        <label class="option"><input type="radio" name="q5_6" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q6.a">Kuishi kwa heshima na haki</span></label>
+        <label class="option"><input type="radio" name="q5_6" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q6.b">Kuongeza bei</span></label>
+        <label class="option"><input type="radio" name="q5_6" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q6.c">Kufunga duka mapema</span></label>
+        <label class="option"><input type="radio" name="q5_6" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q6.d">Kupuuza wateja</span></label>
+        <div class="question-feedback"></div>
       </div>
 
-      <div class="question-block" data-question="7">
-        <div class="question-text"><span class="question-number">7</span> <span data-i18n="q5.q7">How should you treat customers who cannot afford to buy?</span></div>
-        <label class="option"><input type="radio" name="q5_7" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q7.a">Rudely</span></label>
-        <label class="option"><input type="radio" name="q5_7" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q7.b">Fairly and respectfully</span></label>
-        <label class="option"><input type="radio" name="q5_7" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q7.c">Ask them to leave</span></label>
-        <label class="option"><input type="radio" name="q5_7" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q7.d">Ignore them forever</span></label>
+      <div class="question-block" data-question="7" style="display:none">
+        <div class="question-text"><span class="question-number">7</span> <span data-i18n="q5.q7">Unapaswa kuwatendaje wateja wasioweza kununua?</span></div>
+        <label class="option"><input type="radio" name="q5_7" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q7.a">Kwa ukorofi</span></label>
+        <label class="option"><input type="radio" name="q5_7" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q7.b">Kwa haki na heshima</span></label>
+        <label class="option"><input type="radio" name="q5_7" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q7.c">Waambie waondoke</span></label>
+        <label class="option"><input type="radio" name="q5_7" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q7.d">Wapuuze milele</span></label>
+        <div class="question-feedback"></div>
       </div>
 
-      <div class="question-block" data-question="8">
-        <div class="question-text"><span class="question-number">8</span> <span data-i18n="q5.q8">What should you do with customer information?</span></div>
-        <label class="option"><input type="radio" name="q5_8" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q8.a">Share it with friends</span></label>
-        <label class="option"><input type="radio" name="q5_8" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q8.b">Keep it private</span></label>
-        <label class="option"><input type="radio" name="q5_8" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q8.c">Post it online</span></label>
-        <label class="option"><input type="radio" name="q5_8" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q8.d">Tell other customers</span></label>
+      <div class="question-block" data-question="8" style="display:none">
+        <div class="question-text"><span class="question-number">8</span> <span data-i18n="q5.q8">Unapaswa kufanya nini na taarifa za wateja?</span></div>
+        <label class="option"><input type="radio" name="q5_8" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q8.a">Zishiriki na marafiki</span></label>
+        <label class="option"><input type="radio" name="q5_8" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q8.b">Ziweke faragha</span></label>
+        <label class="option"><input type="radio" name="q5_8" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q8.c">Ziweke mtandaoni</span></label>
+        <label class="option"><input type="radio" name="q5_8" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q8.d">Ziambie wateja wengine</span></label>
+        <div class="question-feedback"></div>
       </div>
 
-      <div class="question-block" data-question="9">
-        <div class="question-text"><span class="question-number">9</span> <span data-i18n="q5.q9">Why is keeping promises important?</span></div>
-        <label class="option"><input type="radio" name="q5_9" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q9.a">It builds trust</span></label>
-        <label class="option"><input type="radio" name="q5_9" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q9.b">It increases prices</span></label>
-        <label class="option"><input type="radio" name="q5_9" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q9.c">It closes the shop</span></label>
-        <label class="option"><input type="radio" name="q5_9" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q9.d">It reduces stock</span></label>
+      <div class="question-block" data-question="9" style="display:none">
+        <div class="question-text"><span class="question-number">9</span> <span data-i18n="q5.q9">Udanganyifu (fraud) ni nini?</span></div>
+        <label class="option"><input type="radio" name="q5_9" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q9.a">Kuchukua fedha au mali kwa njia isiyo halali</span></label>
+        <label class="option"><input type="radio" name="q5_9" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q9.b">Kuongeza bei kwa haki</span></label>
+        <label class="option"><input type="radio" name="q5_9" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q9.c">Kutoa risiti sahihi</span></label>
+        <label class="option"><input type="radio" name="q5_9" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q9.d">Kuhudumia mteja kwa upole</span></label>
+        <div class="question-feedback"></div>
       </div>
 
-      <div class="question-block" data-question="10">
-        <div class="question-text"><span class="question-number">10</span> <span data-i18n="q5.q10">What should you do if a customer is rude to you?</span></div>
-        <label class="option"><input type="radio" name="q5_10" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q10.a">Shout back</span></label>
-        <label class="option"><input type="radio" name="q5_10" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q10.b">Stay calm and respond politely</span></label>
-        <label class="option"><input type="radio" name="q5_10" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q10.c">Ignore them forever</span></label>
-        <label class="option"><input type="radio" name="q5_10" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q10.d">Call security immediately</span></label>
+      <div class="question-block" data-question="10" style="display:none">
+        <div class="question-text"><span class="question-number">10</span> <span data-i18n="q5.q10">Unapaswa kufanya nini mtoa bidhaa akikupa rushwa?</span></div>
+        <label class="option"><input type="radio" name="q5_10" value="A"><span class="option-letter">A.</span><span class="option-text" data-i18n="q5.q10.a">Kukubali kwa siri</span></label>
+        <label class="option"><input type="radio" name="q5_10" value="B"><span class="option-letter">B.</span><span class="option-text" data-i18n="q5.q10.b">Kukataa na kuripoti kwa mmiliki</span></label>
+        <label class="option"><input type="radio" name="q5_10" value="C"><span class="option-letter">C.</span><span class="option-text" data-i18n="q5.q10.c">Kukubali lakini usimwambie mtu</span></label>
+        <label class="option"><input type="radio" name="q5_10" value="D"><span class="option-letter">D.</span><span class="option-text" data-i18n="q5.q10.d">Kuchukua fedha na kukimbia</span></label>
+        <div class="question-feedback"></div>
       </div>
 
       <div class="quiz-actions">
-        <button class="btn btn-success" onclick="checkFinalExam()"><i class="fas fa-check-circle"></i> <span data-i18n="btn.check">Angalia Majibu</span></button>
-        <button class="btn btn-warning" onclick="resetFinalExam()"><i class="fas fa-redo"></i> <span data-i18n="btn.retry">Jaribu Tena</span></button>
+        <button class="btn btn-success" id="submitBtn5" onclick="submitAnswer(5)"><i class="fas fa-check-circle"></i> <span data-i18n="btn.submit">Wasilisha Jibu</span></button>
+        <button class="btn btn-purple" id="nextBtn5" style="display:none" onclick="nextQuestion(5)"><i class="fas fa-arrow-right"></i> <span data-i18n="btn.next">Swali Lifuatalo</span></button>
       </div>
-      <div class="quiz-result" id="finalResult"></div>
+      <div class="quiz-result" id="result5"></div>
     </div>
   </div>
 
@@ -717,48 +1123,41 @@ a{color:inherit;text-decoration:none}
 const LS_LANG='duka-lang';
 const TRANSLATIONS={
   sw:{
-    'nav.library':'Maktaba',
-    'nav.bookTitle':'Kitabu 4: Maadili ya Biashara',
-    'cover.number':'KITABU 4',
-    'cover.title':'Maadili ya Biashara',
-    'cover.subtitle':'Duka Lite Sales Agent Program',
-    'cover.meta1':'Saa 1',
-    'cover.meta2':'Sura 2',
-    'cover.meta3':'Maswali 10 ya Mwisho',
-    'cover.meta4':'Alama ya Kupita: 70%',
+    'nav.library':'Maktaba','nav.bookTitle':'Kitabu 4: Maadili ya Biashara',
+    'cover.number':'KITABU 4','cover.title':'Maadili ya Biashara','cover.subtitle':'Duka Lite Sales Agent Program',
+    'cover.meta1':'Saa 2','cover.meta2':'Sura 4','cover.meta3':'Maswali 10 ya Mwisho','cover.meta4':'Alama ya Kupita: 70%',
+    'progress.label':'Maendeleo Yako',
     'purpose.title':'🎯 Madhumuni ya Kitabu',
-    'purpose.text':'Kuwafundisha mawakala kujenga uaminifu, uwajibikaji, mwenendo wa kitaalamu, na uaminifu wa wateja katika kazi ya rejareja.',
-    'quiz.title':'Maswali ya Sura',
-    'quiz.count':'Maswali 5',
-    'btn.check':'Angalia Majibu',
-    'btn.retry':'Jaribu Tena',
+    'purpose.text':'Kuwafundisha mawakala kujenga uaminifu, uwajibikaji, mwenendo wa kitaalamu, kuepuka udanganyifu, na kutumia maadili katika biashara ya rejareja.',
+    'badges.title':'Beji Zako',
+    'challenge.label':'CHANGAMOTO YA KAZI',
+    'quiz.title':'Maswali ya Sura','btn.submit':'Wasilisha Jibu','btn.next':'Swali Lifuatalo',
 
     /* Chapter 1 */
-    'ch1.number':'SURA 1',
-    'ch1.title':'Uaminifu na Uwajibikaji',
+    'ch1.number':'SURA 1','ch1.title':'Uaminifu na Uwajibikaji',
+    'ch1.challenge':'Unagundua kuwa chenji uliyompa mteja jana ilikuwa TZS 1,000 zaidi. Mteja huyo hajui. Unafanyaje?',
+    'ch1.tone':'Karibu kwenye uaminifu! Dukani, kila shilingi inahesabika na kila mteja anaona unavyotenda. Uaminifu si jambo la kufikiria tu — ni maamuzi unayofanya kila siku. Twende hatua kwa hatua.',
     'ch1.obj.title':'Malengo ya Kujifunza',
-    'ch1.obj1':'Elewa maana ya uaminifu katika biashara.',
-    'ch1.obj2':'Chukua uwajibikaji kwa matendo yako.',
-    'ch1.obj3':'Shughulikia fedha na bidhaa kwa uadilifu.',
-    'ch1.obj4':'Jenga uaminifu na wateja na mmiliki.',
+    'ch1.obj1':'Elewa maana ya uaminifu katika biashara.','ch1.obj2':'Chukua uwajibikaji kwa matendo yako.',
+    'ch1.obj3':'Shughulikia fedha na bidhaa kwa uadilifu.','ch1.obj4':'Jenga uaminifu na wateja na mmiliki.',
     'ch1.content.title':'Maudhui',
     'ch1.content.text':'Uaminifu ni msingi wa kila biashara yenye mafanikio. Wakala wa mauzo hushughulikia fedha, bidhaa, na taarifa za wateja kila siku. Kutenda kwa uaminifu kunamaanisha kurekodi kila mauzo kwa ukweli, kutoa chenji sahihi, na kamwe kuchukua kile kisichokuwa chako. Uwajibikaji unamaanisha kumiliki matendo yako — pamoja na makosa — na kuyarekebisha ipasavyo.',
     'ch1.keys.title':'Mambo Muhimu',
-    'ch1.key1':'Rekodi kila mauzo kwa ukweli.',
-    'ch1.key2':'Toa chenji sahihi kila mara.',
-    'ch1.key3':'Kamwe usichukue fedha au bidhaa bila ruhusa.',
-    'ch1.key4':'Ripoti makosa kwa uaminifu kwa mmiliki.',
-    'ch1.key5':'Usifiche makosa — yarekebishe ipasavyo.',
-    'ch1.key6':'Shughulikia fedha za biashara kana kwamba ni zako.',
-    'ch1.example.title':'Mfano wa Maisha Halisi',
-    'ch1.example.label':'📌 Mfano',
+    'ch1.key1':'Rekodi kila mauzo kwa ukweli.','ch1.key2':'Toa chenji sahihi kila mara.',
+    'ch1.key3':'Kamwe usichukue fedha au bidhaa bila ruhusa.','ch1.key4':'Ripoti makosa kwa uaminifu kwa mmiliki.',
+    'ch1.key5':'Usifiche makosa — yarekebishe ipasavyo.','ch1.key6':'Shughulikia fedha za biashara kana kwamba ni zako.',
+    'ch1.example.title':'Mfano wa Maisha Halisi','ch1.example.label':'Mfano',
     'ch1.example.p1':'Mteja analipa TZS 10,000 kwa bidhaa zenye thamani ya TZS 7,000. Badala ya kutoa chenji ya TZS 2,000, wakala anatoa <strong>TZS 3,000</strong> kamili. Mteja anaona uaminifu na anarudi siku inayofuata na rafiki.',
-    'ch1.act.title':'Shughuli za Vitendo',
-    'ch1.act.label':'📝 Mazoezi',
+    'ch1.act.title':'Shughuli za Vitendo','ch1.act.label':'Mazoezi',
     'ch1.act1':'Orodhesha hali tatu ambapo uaminifu unajaribiwa dukani.',
     'ch1.act2':'Eleza ungefanya nini ukikuta fedha za ziada kwenye kasha.',
 
-    /* Q1 */
+    'rp1.title':'Role-Play: Chenji ya Ziada','rp1.sub':'Chagua jibu lako. Utaona matokeo ya kila chaguo.',
+    'rp1.speaker':'Hali:','rp1.text':'Umegundua kuwa chenji uliyompa mteja jana ilikuwa TZS 1,000 zaidi. Mteja hajui.',
+    'rp1.a':'"Nitanyamaza. Mteja hajui, na TZS 1,000 si nyingi."',
+    'rp1.b':'"Nitaripoti kwa mmiliki na nitafuta TZS 1,000 kutoka kwangu."',
+    'rp1.c':'"Nitamtafuta mteja nimpe TZS 1,000 au nimwambie mmiliki."',
+
     'q1.q1':'Msingi wa kila biashara yenye mafanikio ni nini?',
     'q1.q1.a':'Bei za juu','q1.q1.b':'Uaminifu','q1.q1.c':'Milango iliyofungwa','q1.q1.d':'Rafu tupu',
     'q1.q2':'Unapaswa kufanya nini ukifanya kosa kazini?',
@@ -771,31 +1170,30 @@ const TRANSLATIONS={
     'q1.q5.a':'Kana kwamba ni zako','q1.q5.b':'Kuzitumia kwa uhuru','q1.q5.c':'Kuzipuuza','q1.q5.d':'Kuzificha',
 
     /* Chapter 2 */
-    'ch2.number':'SURA 2',
-    'ch2.title':'Mwenendo wa Kitaalamu na Uaminifu wa Wateja',
+    'ch2.number':'SURA 2','ch2.title':'Mwenendo wa Kitaalamu na Uaminifu wa Wateja',
+    'ch2.challenge':'Mteja wa kudumu alikuomba utunze bidhaa kando kwa siku mbili. Siku ya kwanza, mteja mwingine anajitolea kuinunua kwa bei ya juu. Unafanyaje?',
+    'ch2.tone':'Karibu kwenye mwenendo wa kitaalamu! Wateja wanakumbuka jinsi unavyowatendea. Heshima, haki, na uaminifu hujenga uaminifu wa muda mrefu — na biashara ya kurudia. Twende hatua kwa hatua.',
     'ch2.obj.title':'Malengo ya Kujifunza',
-    'ch2.obj1':'Elewa tabia ya kitaalamu dukani.',
-    'ch2.obj2':'Watendee wateja wote kwa haki.',
-    'ch2.obj3':'Weka taarifa za wateja faragha.',
-    'ch2.obj4':'Jenga uaminifu wa wateja wa muda mrefu.',
+    'ch2.obj1':'Elewa tabia ya kitaalamu dukani.','ch2.obj2':'Watendee wateja wote kwa haki.',
+    'ch2.obj3':'Weka taarifa za wateja faragha.','ch2.obj4':'Jenga uaminifu wa wateja wa muda mrefu.',
     'ch2.content.title':'Maudhui',
     'ch2.content.text':'Mwenendo wa kitaalamu unamaanisha kuishi kwa heshima, kuvaa ipasavyo, na kumtendea kila mteja kwa haki — bila kujali sura yake, kabila lake, au uwezo wake wa kununua. Uaminifu wa wateja hujengwa kwa muda kupitia uaminifu thabiti, bei za haki, na huduma ya heshima. Uaminifu huleta biashara ya kurudia na sifa nzuri kwa duka.',
     'ch2.keys.title':'Mambo Muhimu',
-    'ch2.key1':'Vaa vizuri na ipasavyo kwa kazi.',
-    'ch2.key2':'Mtendee kila mteja kwa usawa na haki.',
-    'ch2.key3':'Kamwe usishiriki taarifa za wateja na wengine.',
-    'ch2.key4':'Timiza ahadi — ukisema utafanya kitu, fanya.',
-    'ch2.key5':'Epuka kubishana au kusema kwa ukorofi.',
-    'ch2.key6':'Uaminifu hujengwa kwa muda kupitia uthabiti.',
-    'ch2.example.title':'Mfano wa Maisha Halisi',
-    'ch2.example.label':'📌 Mfano',
+    'ch2.key1':'Vaa vizuri na ipasavyo kwa kazi.','ch2.key2':'Mtendee kila mteja kwa usawa na haki.',
+    'ch2.key3':'Kamwe usishiriki taarifa za wateja na wengine.','ch2.key4':'Timiza ahadi — ukisema utafanya kitu, fanya.',
+    'ch2.key5':'Epuka kubishana au kusema kwa ukorofi.','ch2.key6':'Uaminifu hujengwa kwa muda kupitia uthabiti.',
+    'ch2.example.title':'Mfano wa Maisha Halisi','ch2.example.label':'Mfano',
     'ch2.example.p1':'Mteja wa kudumu anamwomba wakala kutunza bidhaa maalum kando kwa siku mbili. Wakala anakubali na kuitunza — hata mteja mwingine anapojitolea kuinunua. Siku mbili baadaye, mteja wa kudumu anarudi na anashukuru. Uaminifu unaimarika.',
-    'ch2.act.title':'Shughuli za Vitendo',
-    'ch2.act.label':'📝 Mazoezi',
+    'ch2.act.title':'Shughuli za Vitendo','ch2.act.label':'Mazoezi',
     'ch2.act1':'Orodhesha mifano mitatu ya tabia ya kitaalamu dukani.',
     'ch2.act2':'Eleza jinsi ungehudumia mteja asiye na adabu kwa upole.',
 
-    /* Q2 */
+    'rp2.title':'Role-Play: Ahadi kwa Mteja wa Kudumu','rp2.sub':'Chagua jibu lako.',
+    'rp2.speaker':'Hali:','rp2.text':'Mteja wa kudumu alikuomba utunze bidhaa kando kwa siku mbili. Mteja mwingine anajitolea kuinunua kwa bei ya juu.',
+    'rp2.a':'"Nitamwuza mteja mwingine kwa sababu bei ni ya juu."',
+    'rp2.b':'"Samahani, bidhaa hii imewekwa kando kwa mteja mwingine. Naweza kukuagizia nyingine."',
+    'rp2.c':'"Sawa, ninunue." (Unavunja ahadi.)',
+
     'q2.q1':'Mwenendo wa kitaalamu unamaanisha nini?',
     'q2.q1.a':'Kuishi kwa heshima na haki','q2.q1.b':'Kuongeza bei','q2.q1.c':'Kufunga duka mapema','q2.q1.d':'Kupuuza wateja',
     'q2.q2':'Unapaswa kuwatendaje wateja wasioweza kununua?',
@@ -807,9 +1205,103 @@ const TRANSLATIONS={
     'q2.q5':'Unapaswa kufanya nini mteja akiwa mkorofi kwako?',
     'q2.q5.a':'Piga kelele','q2.q5.b':'Tulia na ujibu kwa upole','q2.q5.c':'Mpuuze milele','q2.q5.d':'Ita usalama mara moja',
 
+    /* Chapter 3 */
+    'ch3.number':'SURA 3','ch3.title':'Udanganyifu na Mgongano wa Maslahi',
+    'ch3.challenge':'Mtoa bidhaa anakuomba uuze bidhaa zake kwa bei ya juu, na atakupa TZS 5,000 kwa kila bidhaa unayouza. Unafanyaje?',
+    'ch3.tone':'Karibu kwenye udanganyifu na mgongano wa maslahi! Dukani, kuna vishawishi vingi — rushwa, wizi, na kutumia nafasi yako vibaya. Maadili yako ndio ngao yako. Twende hatua kwa hatua.',
+    'ch3.obj.title':'Malengo ya Kujifunza',
+    'ch3.obj1':'Tambua aina za udanganyifu dukani.','ch3.obj2':'Elewa mgongano wa maslahi.',
+    'ch3.obj3':'Jua jinsi ya kuripoti ukiukwaji (whistleblowing).','ch3.obj4':'Kataa rushwa na vishawishi.',
+    'ch3.content.title':'Maudhui',
+    'ch3.content.text':'Udanganyifu (fraud) ni kitendo cha kuchukua fedha au mali kwa njia isiyo halali — kama kuiba kwenye kasha, kughushi risiti, au kuuza bidhaa zisizo halali. Mgongano wa maslahi (conflict of interest) hutokea unapopata faida binafsi kutokana na nafasi yako kazini. Whistleblowing ni kuripoti ukiukwaji wa maadili kwa mtu mwenye mamlaka. Wakala mwaminifu hukataa rushwa na huripoti ukiukwaji.',
+    'ch3.fraud.title':'Aina za Udanganyifu',
+    'ch3.fr1':'<strong>Kuiba kwenye kasha:</strong> Kuchukua fedha bila kurekodi.',
+    'ch3.fr2':'<strong>Kughushi risiti:</strong> Kutoa risiti za uongo au kubadilisha bei.',
+    'ch3.fr3':'<strong>Kuuza bidhaa za wizi:</strong> Kuuza bidhaa zisizo halali.',
+    'ch3.fr4':'<strong>Rushwa:</strong> Kupokea fedha au zawadi kwa kubadilisha bei au huduma.',
+    'ch3.fr5':'<strong>Kutumia nafasi vibaya:</strong> Kutoa punguzo kwa marafiki bila ruhusa.',
+    'ch3.conflict.title':'Mgongano wa Maslahi',
+    'ch3.co1':'Kufanya biashara na mtu wa familia bila kumjulisha mmiliki.',
+    'ch3.co2':'Kupokea zawadi kutoka kwa mtoa bidhaa.',
+    'ch3.co3':'Kutumia taarifa za duka kwa faida binafsi.',
+    'ch3.co4':'Kupendekeza bidhaa kwa sababu unapata faida, si kwa sababu ni nzuri kwa mteja.',
+    'ch3.whistle.title':'Whistleblowing (Kuripoti Ukiukwaji)',
+    'ch3.wb1':'Ripoti ukiukwaji kwa mmiliki au meneja.',
+    'ch3.wb2':'Ripoti kwa uaminifu bila hofu ya kulipiza kisasi.',
+    'ch3.wb3':'Usiripoti kwa sababu ya chuki binafsi — ripoti kwa sababu ni sahihi.',
+    'ch3.wb4':'Weka ushahidi ikiwa unawezekana.',
+    'ch3.example.title':'Mfano wa Maisha Halisi','ch3.example.label':'Mfano',
+    'ch3.example.p1':'Mtoa bidhaa anamwambia wakala: <em>"Uza bidhaa zangu kwa bei ya juu, na nitakupa TZS 5,000 kwa kila moja."</em> Wakala anakataa na anamripoti mtoa bidhaa kwa mmiliki. Uaminifu unaimarika.',
+    'ch3.act.title':'Shughuli za Vitendo','ch3.act.label':'Mazoezi',
+    'ch3.act1':'Orodhesha aina tatu za udanganyifu unaoweza kukutana nao dukani.',
+    'ch3.act2':'Eleza jinsi ungekataa rushwa kwa upole.',
+
+    'rp3.title':'Role-Play: Rushwa kutoka kwa Mtoa Bidhaa','rp3.sub':'Chagua jibu lako.',
+    'rp3.speaker':'Mtoa bidhaa:','rp3.text':'"Uza bidhaa zangu kwa bei ya juu, na nitakupa TZS 5,000 kwa kila moja."',
+    'rp3.a':'"Sawa, nitafanya hivyo."',
+    'rp3.b':'"Hapana, sitakubali rushwa. Nitaripoti kwa mmiliki."',
+    'rp3.c':'"Nitakubali lakini kwa siri."',
+
+    'q3.q1':'Udanganyifu (fraud) ni nini?',
+    'q3.q1.a':'Kuchukua fedha au mali kwa njia isiyo halali','q3.q1.b':'Kuongeza bei kwa haki','q3.q1.c':'Kutoa risiti sahihi','q3.q1.d':'Kuhudumia mteja kwa upole',
+    'q3.q2':'Mgongano wa maslahi hutokea lini?',
+    'q3.q2.a':'Unapopata faida binafsi kutokana na nafasi yako kazini','q3.q2.b':'Unapomsaidia mteja kwa upole','q3.q2.c':'Unapotoa risiti sahihi','q3.q2.d':'Unapofunga duka kwa wakati',
+    'q3.q3':'Whistleblowing ni nini?',
+    'q3.q3.a':'Kuripoti ukiukwaji wa maadili kwa mtu mwenye mamlaka','q3.q3.b':'Kupiga kelele dukani','q3.q3.c':'Kuiba fedha','q3.q3.d':'Kufunga duka',
+    'q3.q4':'Unapaswa kufanya nini mtoa bidhaa akikupa rushwa?',
+    'q3.q4.a':'Kukubali kwa siri','q3.q4.b':'Kukataa na kuripoti kwa mmiliki','q3.q4.c':'Kukubali lakini usimwambie mtu','q3.q4.d':'Kuchukua fedha na kukimbia',
+    'q3.q5':'Ni ipi mfano wa mgongano wa maslahi?',
+    'q3.q5.a':'Kupendekeza bidhaa kwa sababu unapata faida, si kwa sababu ni nzuri kwa mteja','q3.q5.b':'Kumsaidia mteja kupata bidhaa anayohitaji','q3.q5.c':'Kutoa risiti sahihi','q3.q5.d':'Kufunga duka kwa wakati',
+
+    /* Chapter 4 */
+    'ch4.number':'SURA 4','ch4.title':'Haki, Faragha na Maadili ya Kidijitali',
+    'ch4.challenge':'Mteja mmoja anaonekana kama mtu wa kawaida na ananunua bidhaa ndogo. Mwingine anaonekana tajiri na ananunua bidhaa kubwa. Unawapatia punguzo tofauti. Ni sawa?',
+    'ch4.tone':'Karibu kwenye haki na faragha! Kila mteja anastahili heshima sawa — bila kujali sura, kabila, au hali yake. Na kwenye enzi ya simu na mitandao, taarifa za wateja ni nyeti. Twende hatua kwa hatua.',
+    'ch4.obj.title':'Malengo ya Kujifunza',
+    'ch4.obj1':'Elewa haki na usawa kwa wateja wote.','ch4.obj2':'Weka faragha ya taarifa za wateja.',
+    'ch4.obj3':'Tumia mitandao ya kijamii kwa maadili.','ch4.obj4':'Epuka ubaguzi wa aina yoyote.',
+    'ch4.content.title':'Maudhui',
+    'ch4.content.text':'Haki (fairness) inamaanisha kumtendea kila mteja kwa usawa — bila kujali sura, kabila, dini, jinsia, au uwezo wa kununua. Faragha (privacy) inamaanisha kutunza taarifa za wateja — namba za simu, anwani, na historia ya ununuzi — bila kuzishiriki na wengine. Maadili ya kidijitali (digital ethics) yanahusu matumizi ya simu, WhatsApp, na mitandao ya kijamii kwa heshima na uwajibikaji.',
+    'ch4.fair.title':'Haki na Usawa',
+    'ch4.fair1':'Toa bei sawa kwa wateja wote — usibague.',
+    'ch4.fair2':'Hudumia mteja wa kwanza kwanza — kwa mpangilio.',
+    'ch4.fair3':'Usimpuuze mteja anayeonekana wa kawaida.',
+    'ch4.fair4':'Toa punguzo kwa haki — si kwa upendeleo wa kibinafsi.',
+    'ch4.privacy.title':'Faragha ya Wateja',
+    'ch4.priv1':'Usishiriki namba za simu za wateja na wengine.',
+    'ch4.priv2':'Usiweke taarifa za wateja kwenye mitandao ya kijamii bila ruhusa.',
+    'ch4.priv3':'Tumia taarifa za wateja kwa mawasiliano ya biashara tu.',
+    'ch4.priv4':'Hifadhi kumbukumbu za wateja mahali salama.',
+    'ch4.digital.title':'Maadili ya Kidijitali',
+    'ch4.dig1':'Usitumie WhatsApp ya duka kwa mambo binafsi.',
+    'ch4.dig2':'Usiweke picha za wateja mtandaoni bila ruhusa.',
+    'ch4.dig3':'Jibu ujumbe wa wateja kwa heshima na haraka.',
+    'ch4.dig4':'Usisambaze uvumi au taarifa za uongo kuhusu wateja au wafanyakazi wenzako.',
+    'ch4.example.title':'Mfano wa Maisha Halisi','ch4.example.label':'Mfano',
+    'ch4.example.p1':'Mteja mmoja anaonekana kama mtu wa kawaida na ananunua bidhaa ndogo. Mwingine anaonekana tajiri na ananunua bidhaa kubwa. Wakala anawapatia punguzo sawa kwa bidhaa sawa — bila kujali sura. Haki inaimarika.',
+    'ch4.act.title':'Shughuli za Vitendo','ch4.act.label':'Mazoezi',
+    'ch4.act1':'Orodhesha njia tatu za kutunza faragha ya wateja.',
+    'ch4.act2':'Eleza jinsi ungetumia WhatsApp ya duka kwa maadili.',
+
+    'rp4.title':'Role-Play: Ubaguzi wa Mteja','rp4.sub':'Chagua jibu lako.',
+    'rp4.speaker':'Hali:','rp4.text':'Mteja mmoja anaonekana kama mtu wa kawaida. Mwingine anaonekana tajiri. Unapaswa kumpa nani punguzo?',
+    'rp4.a':'"Nampa punguzo mteja anayeonekana tajiri kwa sababu atanunua zaidi."',
+    'rp4.b':'"Nawapa punguzo sawa kwa bidhaa sawa — bila kujali sura."',
+    'rp4.c':'"Nampa punguzo mteja anayeonekana wa kawaida kwa sababu anahitaji zaidi."',
+
+    'q4.q1':'Haki (fairness) inamaanisha nini?',
+    'q4.q1.a':'Kumtendea kila mteja kwa usawa','q4.q1.b':'Kumpa punguzo mteja anayeonekana tajiri','q4.q1.c':'Kumpuuza mteja anayeonekana wa kawaida','q4.q1.d':'Kuongeza bei kwa wateja wapya',
+    'q4.q2':'Unapaswa kufanya nini na taarifa za wateja?',
+    'q4.q2.a':'Kuzishiriki na marafiki','q4.q2.b':'Kuziweka faragha','q4.q2.c':'Kuziweka mtandaoni','q4.q2.d':'Kuziambia wateja wengine',
+    'q4.q3':'Ni ipi mfano wa maadili mazuri ya kidijitali?',
+    'q4.q3.a':'Kujibu ujumbe wa wateja kwa heshima na haraka','q4.q3.b':'Kusambaza uvumi kuhusu wateja','q4.q3.c':'Kuweka picha za wateja mtandaoni bila ruhusa','q4.q3.d':'Kutumia WhatsApp ya duka kwa mambo binafsi',
+    'q4.q4':'Unapaswa kutoa punguzo kwa nani?',
+    'q4.q4.a':'Mteja anayeonekana tajiri','q4.q4.b':'Mteja anayeonekana wa kawaida','q4.q4.c':'Kwa haki, kwa wateja wote kwa bidhaa sawa','q4.q4.d':'Kwa marafiki tu',
+    'q4.q5':'Kwa nini faragha ya wateja ni muhimu?',
+    'q4.q5.a':'Inajenga uaminifu na inaheshimu haki za wateja','q4.q5.b':'Inaongeza bei','q4.q5.c':'Inafunga duka','q4.q5.d':'Inapunguza mkia',
+
     /* Final */
-    'final.title':'Mtihani wa Mwisho',
-    'final.meta':'Maswali 10 | Alama ya Kupita: 70%',
+    'final.title':'Mtihani wa Mwisho','final.meta':'Maswali 10 | Alama ya Kupita: 70%','final.quizTitle':'Mtihani',
     'q5.q1':'Msingi wa kila biashara yenye mafanikio ni nini?',
     'q5.q1.a':'Bei za juu','q5.q1.b':'Uaminifu','q5.q1.c':'Milango iliyofungwa','q5.q1.d':'Rafu tupu',
     'q5.q2':'Unapaswa kufanya nini ukifanya kosa kazini?',
@@ -826,65 +1318,51 @@ const TRANSLATIONS={
     'q5.q7.a':'Kwa ukorofi','q5.q7.b':'Kwa haki na heshima','q5.q7.c':'Waambie waondoke','q5.q7.d':'Wapuuze milele',
     'q5.q8':'Unapaswa kufanya nini na taarifa za wateja?',
     'q5.q8.a':'Zishiriki na marafiki','q5.q8.b':'Ziweke faragha','q5.q8.c':'Ziweke mtandaoni','q5.q8.d':'Ziambie wateja wengine',
-    'q5.q9':'Kwa nini kutimiza ahadi ni muhimu?',
-    'q5.q9.a':'Hujenga uaminifu','q5.q9.b':'Huongeza bei','q5.q9.c':'Hufunga duka','q5.q9.d':'Hupunguza mkia',
-    'q5.q10':'Unapaswa kufanya nini mteja akiwa mkorofi kwako?',
-    'q5.q10.a':'Piga kelele','q5.q10.b':'Tulia na ujibu kwa upole','q5.q10.c':'Mpuuze milele','q5.q10.d':'Ita usalama mara moja',
+    'q5.q9':'Udanganyifu (fraud) ni nini?',
+    'q5.q9.a':'Kuchukua fedha au mali kwa njia isiyo halali','q5.q9.b':'Kuongeza bei kwa haki','q5.q9.c':'Kutoa risiti sahihi','q5.q9.d':'Kuhudumia mteja kwa upole',
+    'q5.q10':'Unapaswa kufanya nini mtoa bidhaa akikupa rushwa?',
+    'q5.q10.a':'Kukubali kwa siri','q5.q10.b':'Kukataa na kuripoti kwa mmiliki','q5.q10.c':'Kukubali lakini usimwambie mtu','q5.q10.d':'Kuchukua fedha na kukimbia',
 
-    /* Winner */
-    'winner.title':'HONGERA!',
-    'winner.p1':'Umefaulu mtihani wa mwisho! Sasa wewe ni mtaalamu wa Maadili ya Biashara.',
+    'winner.title':'HONGERA!','winner.p1':'Umefaulu mtihani wa mwisho! Sasa wewe ni mtaalamu wa Maadili ya Biashara.',
     'winner.p2':'🎉 Unaweza kuendelea na Kitabu 5: Mafunzo ya Vitendo ya Mauzo!',
-
-    /* Next book */
-    'nb.title':'Umemaliza Kitabu 4!',
-    'nb.p1':'Sasa unaweza kuendelea na kitabu kinachofuata.',
-    'nb.btn':'Kitabu 5: Mafunzo ya Vitendo ya Mauzo',
-    'nb.back':'← Rudi kwenye Maktaba'
+    'nb.title':'Umemaliza Kitabu 4!','nb.p1':'Sasa unaweza kuendelea na kitabu kinachofuata.',
+    'nb.btn':'Kitabu 5: Mafunzo ya Vitendo ya Mauzo','nb.back':'← Rudi kwenye Maktaba'
   },
   en:{
-    'nav.library':'Library',
-    'nav.bookTitle':'Book 4: Business Ethics',
-    'cover.number':'BOOK 4',
-    'cover.title':'Business Ethics',
-    'cover.subtitle':'Duka Lite Sales Agent Program',
-    'cover.meta1':'1 Hour',
-    'cover.meta2':'2 Chapters',
-    'cover.meta3':'10 Final Questions',
-    'cover.meta4':'Pass Mark: 70%',
+    'nav.library':'Library','nav.bookTitle':'Book 4: Business Ethics',
+    'cover.number':'BOOK 4','cover.title':'Business Ethics','cover.subtitle':'Duka Lite Sales Agent Program',
+    'cover.meta1':'2 Hours','cover.meta2':'4 Chapters','cover.meta3':'10 Final Questions','cover.meta4':'Pass Mark: 70%',
+    'progress.label':'Your Progress',
     'purpose.title':'🎯 Book Purpose',
-    'purpose.text':'Teach agents to build honesty, responsibility, professional conduct, and customer trust in everyday retail work.',
-    'quiz.title':'Chapter Quiz',
-    'quiz.count':'5 Questions',
-    'btn.check':'Check Answers',
-    'btn.retry':'Try Again',
+    'purpose.text':'Teach agents to build honesty, responsibility, professional conduct, avoid fraud, and apply ethics in retail business.',
+    'badges.title':'Your Badges',
+    'challenge.label':'WORK CHALLENGE',
+    'quiz.title':'Chapter Quiz','btn.submit':'Submit Answer','btn.next':'Next Question',
 
-    /* Chapter 1 */
-    'ch1.number':'CHAPTER 1',
-    'ch1.title':'Honesty and Responsibility',
+    'ch1.number':'CHAPTER 1','ch1.title':'Honesty and Responsibility',
+    'ch1.challenge':'You discover that the change you gave a customer yesterday was TZS 1,000 too much. The customer does not know. What do you do?',
+    'ch1.tone':'Welcome to honesty! In a shop, every shilling counts and every customer sees how you act. Honesty is not just a thought — it is the decisions you make every day. Let us go step by step.',
     'ch1.obj.title':'Learning Objectives',
-    'ch1.obj1':'Understand the meaning of honesty in business.',
-    'ch1.obj2':'Take responsibility for your actions.',
-    'ch1.obj3':'Handle money and goods with integrity.',
-    'ch1.obj4':'Build trust with customers and the owner.',
+    'ch1.obj1':'Understand the meaning of honesty in business.','ch1.obj2':'Take responsibility for your actions.',
+    'ch1.obj3':'Handle money and goods with integrity.','ch1.obj4':'Build trust with customers and the owner.',
     'ch1.content.title':'Content',
     'ch1.content.text':'Honesty is the foundation of every successful business. A sales agent handles money, goods, and customer information every day. Acting with honesty means recording every sale truthfully, giving the correct change, and never taking what does not belong to you. Responsibility means owning your actions — including mistakes — and correcting them properly.',
     'ch1.keys.title':'Key Points',
-    'ch1.key1':'Record every sale truthfully.',
-    'ch1.key2':'Give the correct change every time.',
-    'ch1.key3':'Never take money or goods without permission.',
-    'ch1.key4':'Report mistakes honestly to the owner.',
-    'ch1.key5':'Do not hide errors — correct them properly.',
-    'ch1.key6':'Treat the business\'s money as if it were your own.',
-    'ch1.example.title':'Real-Life Example',
-    'ch1.example.label':'📌 Example',
+    'ch1.key1':'Record every sale truthfully.','ch1.key2':'Give the correct change every time.',
+    'ch1.key3':'Never take money or goods without permission.','ch1.key4':'Report mistakes honestly to the owner.',
+    'ch1.key5':'Do not hide errors — correct them properly.','ch1.key6':'Treat the business\'s money as if it were your own.',
+    'ch1.example.title':'Real-Life Example','ch1.example.label':'Example',
     'ch1.example.p1':'A customer pays TZS 10,000 for goods worth TZS 7,000. Instead of giving TZS 2,000 change, the agent gives the full <strong>TZS 3,000</strong>. The customer notices the honesty and returns the next day with a friend.',
-    'ch1.act.title':'Practical Activities',
-    'ch1.act.label':'📝 Practice',
+    'ch1.act.title':'Practical Activities','ch1.act.label':'Practice',
     'ch1.act1':'List three situations where honesty is tested in a shop.',
     'ch1.act2':'Describe what you would do if you found extra money in the till.',
 
-    /* Q1 */
+    'rp1.title':'Role-Play: Extra Change','rp1.sub':'Choose your answer. You will see the outcome of each choice.',
+    'rp1.speaker':'Situation:','rp1.text':'You discover the change you gave a customer yesterday was TZS 1,000 too much. The customer does not know.',
+    'rp1.a':'"I will keep quiet. The customer does not know, and TZS 1,000 is not much."',
+    'rp1.b':'"I will report to the owner and deduct TZS 1,000 from my own money."',
+    'rp1.c':'"I will find the customer and give them TZS 1,000, or tell the owner."',
+
     'q1.q1':'What is the foundation of every successful business?',
     'q1.q1.a':'High prices','q1.q1.b':'Honesty','q1.q1.c':'Closed doors','q1.q1.d':'Empty shelves',
     'q1.q2':'What should you do if you make a mistake at work?',
@@ -896,32 +1374,30 @@ const TRANSLATIONS={
     'q1.q5':'How should you treat the business\'s money?',
     'q1.q5.a':'As if it were your own','q1.q5.b':'Spend it freely','q1.q5.c':'Ignore it','q1.q5.d':'Hide it',
 
-    /* Chapter 2 */
-    'ch2.number':'CHAPTER 2',
-    'ch2.title':'Professional Conduct and Customer Trust',
+    'ch2.number':'CHAPTER 2','ch2.title':'Professional Conduct and Customer Trust',
+    'ch2.challenge':'A regular customer asked you to keep a product aside for two days. On day one, another customer offers to buy it at a higher price. What do you do?',
+    'ch2.tone':'Welcome to professional conduct! Customers remember how you treat them. Respect, fairness, and honesty build long-term trust — and repeat business. Let us go step by step.',
     'ch2.obj.title':'Learning Objectives',
-    'ch2.obj1':'Understand professional behaviour in a shop.',
-    'ch2.obj2':'Treat all customers fairly.',
-    'ch2.obj3':'Keep customer information private.',
-    'ch2.obj4':'Build long-term customer trust.',
+    'ch2.obj1':'Understand professional behaviour in a shop.','ch2.obj2':'Treat all customers fairly.',
+    'ch2.obj3':'Keep customer information private.','ch2.obj4':'Build long-term customer trust.',
     'ch2.content.title':'Content',
     'ch2.content.text':'Professional conduct means behaving respectfully, dressing appropriately, and treating every customer fairly — regardless of their appearance, tribe, or ability to buy. Customer trust is built over time through consistent honesty, fair prices, and respectful service. Trust leads to repeat business and a strong reputation for the shop.',
     'ch2.keys.title':'Key Points',
-    'ch2.key1':'Dress neatly and appropriately for work.',
-    'ch2.key2':'Treat every customer equally and fairly.',
-    'ch2.key3':'Never share customer information with others.',
-    'ch2.key4':'Keep promises — if you say you will do something, do it.',
-    'ch2.key5':'Avoid arguing or speaking rudely.',
-    'ch2.key6':'Trust is built over time through consistency.',
-    'ch2.example.title':'Real-Life Example',
-    'ch2.example.label':'📌 Example',
+    'ch2.key1':'Dress neatly and appropriately for work.','ch2.key2':'Treat every customer equally and fairly.',
+    'ch2.key3':'Never share customer information with others.','ch2.key4':'Keep promises — if you say you will do something, do it.',
+    'ch2.key5':'Avoid arguing or speaking rudely.','ch2.key6':'Trust is built over time through consistency.',
+    'ch2.example.title':'Real-Life Example','ch2.example.label':'Example',
     'ch2.example.p1':'A regular customer asks the agent to keep a special product aside for two days. The agent agrees and keeps it — even when another customer offers to buy it. Two days later, the regular customer returns and is grateful. Trust is strengthened.',
-    'ch2.act.title':'Practical Activities',
-    'ch2.act.label':'📝 Practice',
+    'ch2.act.title':'Practical Activities','ch2.act.label':'Practice',
     'ch2.act1':'List three examples of professional behaviour in a shop.',
     'ch2.act2':'Describe how you would handle a rude customer politely.',
 
-    /* Q2 */
+    'rp2.title':'Role-Play: Promise to a Regular Customer','rp2.sub':'Choose your answer.',
+    'rp2.speaker':'Situation:','rp2.text':'A regular customer asked you to keep a product aside for two days. Another customer offers to buy it at a higher price.',
+    'rp2.a':'"I will sell to the other customer because the price is higher."',
+    'rp2.b':'"Sorry, this product is set aside for another customer. I can order another for you."',
+    'rp2.c':'"Okay, buy it." (You break your promise.)',
+
     'q2.q1':'What does professional conduct mean?',
     'q2.q1.a':'Behaving respectfully and fairly','q2.q1.b':'Raising prices','q2.q1.c':'Closing the shop early','q2.q1.d':'Ignoring customers',
     'q2.q2':'How should you treat customers who cannot afford to buy?',
@@ -933,9 +1409,100 @@ const TRANSLATIONS={
     'q2.q5':'What should you do if a customer is rude to you?',
     'q2.q5.a':'Shout back','q2.q5.b':'Stay calm and respond politely','q2.q5.c':'Ignore them forever','q2.q5.d':'Call security immediately',
 
-    /* Final */
-    'final.title':'Final Examination',
-    'final.meta':'10 Questions | Pass Mark: 70%',
+    'ch3.number':'CHAPTER 3','ch3.title':'Fraud and Conflict of Interest',
+    'ch3.challenge':'A supplier asks you to sell their products at a higher price, and will give you TZS 5,000 for each product you sell. What do you do?',
+    'ch3.tone':'Welcome to fraud and conflict of interest! In a shop, there are many temptations — bribery, theft, and misuse of your position. Your ethics are your shield. Let us go step by step.',
+    'ch3.obj.title':'Learning Objectives',
+    'ch3.obj1':'Recognise types of fraud in a shop.','ch3.obj2':'Understand conflict of interest.',
+    'ch3.obj3':'Know how to report violations (whistleblowing).','ch3.obj4':'Reject bribery and temptations.',
+    'ch3.content.title':'Content',
+    'ch3.content.text':'Fraud is the act of taking money or property illegally — such as stealing from the till, forging receipts, or selling stolen goods. Conflict of interest occurs when you gain personal benefit from your position at work. Whistleblowing is reporting ethical violations to someone with authority. An honest agent rejects bribery and reports violations.',
+    'ch3.fraud.title':'Types of Fraud',
+    'ch3.fr1':'<strong>Stealing from the till:</strong> Taking money without recording it.',
+    'ch3.fr2':'<strong>Forging receipts:</strong> Issuing fake receipts or changing prices.',
+    'ch3.fr3':'<strong>Selling stolen goods:</strong> Selling illegal goods.',
+    'ch3.fr4':'<strong>Bribery:</strong> Receiving money or gifts to change prices or service.',
+    'ch3.fr5':'<strong>Misuse of position:</strong> Giving discounts to friends without permission.',
+    'ch3.conflict.title':'Conflict of Interest',
+    'ch3.co1':'Doing business with a family member without informing the owner.',
+    'ch3.co2':'Receiving gifts from a supplier.',
+    'ch3.co3':'Using shop information for personal gain.',
+    'ch3.co4':'Recommending a product because you benefit, not because it is good for the customer.',
+    'ch3.whistle.title':'Whistleblowing (Reporting Violations)',
+    'ch3.wb1':'Report violations to the owner or manager.',
+    'ch3.wb2':'Report honestly without fear of retaliation.',
+    'ch3.wb3':'Do not report out of personal spite — report because it is right.',
+    'ch3.wb4':'Keep evidence if possible.',
+    'ch3.example.title':'Real-Life Example','ch3.example.label':'Example',
+    'ch3.example.p1':'A supplier tells the agent: <em>"Sell my products at a higher price, and I will give you TZS 5,000 for each one."</em> The agent refuses and reports the supplier to the owner. Honesty is strengthened.',
+    'ch3.act.title':'Practical Activities','ch3.act.label':'Practice',
+    'ch3.act1':'List three types of fraud you may encounter in a shop.',
+    'ch3.act2':'Describe how you would refuse a bribe politely.',
+
+    'rp3.title':'Role-Play: Bribe from a Supplier','rp3.sub':'Choose your answer.',
+    'rp3.speaker':'Supplier:','rp3.text':'"Sell my products at a higher price, and I will give you TZS 5,000 for each one."',
+    'rp3.a':'"Okay, I will do that."',
+    'rp3.b':'"No, I will not accept a bribe. I will report to the owner."',
+    'rp3.c':'"I will accept but secretly."',
+
+    'q3.q1':'What is fraud?',
+    'q3.q1.a':'Taking money or property illegally','q3.q1.b':'Raising prices fairly','q3.q1.c':'Giving correct receipts','q3.q1.d':'Serving a customer politely',
+    'q3.q2':'When does conflict of interest occur?',
+    'q3.q2.a':'When you gain personal benefit from your position at work','q3.q2.b':'When you help a customer politely','q3.q2.c':'When you give correct receipts','q3.q2.d':'When you close the shop on time',
+    'q3.q3':'What is whistleblowing?',
+    'q3.q3.a':'Reporting ethical violations to someone with authority','q3.q3.b':'Shouting in the shop','q3.q3.c':'Stealing money','q3.q3.d':'Closing the shop',
+    'q3.q4':'What should you do if a supplier offers you a bribe?',
+    'q3.q4.a':'Accept secretly','q3.q4.b':'Refuse and report to the owner','q3.q4.c':'Accept but tell no one','q3.q4.d':'Take the money and run',
+    'q3.q5':'Which is an example of conflict of interest?',
+    'q3.q5.a':'Recommending a product because you benefit, not because it is good for the customer','q3.q5.b':'Helping a customer get the product they need','q3.q5.c':'Giving correct receipts','q3.q5.d':'Closing the shop on time',
+
+    'ch4.number':'CHAPTER 4','ch4.title':'Fairness, Privacy and Digital Ethics',
+    'ch4.challenge':'One customer looks ordinary and buys a small item. Another looks wealthy and buys a large item. You give them different discounts. Is that okay?',
+    'ch4.tone':'Welcome to fairness and privacy! Every customer deserves equal respect — regardless of appearance, tribe, or status. And in the age of phones and social media, customer information is sensitive. Let us go step by step.',
+    'ch4.obj.title':'Learning Objectives',
+    'ch4.obj1':'Understand fairness and equality for all customers.','ch4.obj2':'Protect customer information privacy.',
+    'ch4.obj3':'Use social media ethically.','ch4.obj4':'Avoid discrimination of any kind.',
+    'ch4.content.title':'Content',
+    'ch4.content.text':'Fairness means treating every customer equally — regardless of appearance, tribe, religion, gender, or ability to buy. Privacy means protecting customer information — phone numbers, addresses, and purchase history — without sharing it with others. Digital ethics concerns the use of phones, WhatsApp, and social media with respect and responsibility.',
+    'ch4.fair.title':'Fairness and Equality',
+    'ch4.fair1':'Give the same price to all customers — do not discriminate.',
+    'ch4.fair2':'Serve the first customer first — in order.',
+    'ch4.fair3':'Do not ignore a customer who looks ordinary.',
+    'ch4.fair4':'Give discounts fairly — not out of personal favouritism.',
+    'ch4.privacy.title':'Customer Privacy',
+    'ch4.priv1':'Do not share customer phone numbers with others.',
+    'ch4.priv2':'Do not post customer information on social media without permission.',
+    'ch4.priv3':'Use customer information only for business communication.',
+    'ch4.priv4':'Keep customer records in a safe place.',
+    'ch4.digital.title':'Digital Ethics',
+    'ch4.dig1':'Do not use the shop\'s WhatsApp for personal matters.',
+    'ch4.dig2':'Do not post customer photos online without permission.',
+    'ch4.dig3':'Reply to customer messages respectfully and promptly.',
+    'ch4.dig4':'Do not spread rumours or false information about customers or colleagues.',
+    'ch4.example.title':'Real-Life Example','ch4.example.label':'Example',
+    'ch4.example.p1':'One customer looks ordinary and buys a small item. Another looks wealthy and buys a large item. The agent gives the same discount for the same product — regardless of appearance. Fairness is strengthened.',
+    'ch4.act.title':'Practical Activities','ch4.act.label':'Practice',
+    'ch4.act1':'List three ways to protect customer privacy.',
+    'ch4.act2':'Describe how you would use the shop\'s WhatsApp ethically.',
+
+    'rp4.title':'Role-Play: Customer Discrimination','rp4.sub':'Choose your answer.',
+    'rp4.speaker':'Situation:','rp4.text':'One customer looks ordinary. Another looks wealthy. Who should get the discount?',
+    'rp4.a':'"I will give the discount to the wealthy-looking customer because they will buy more."',
+    'rp4.b':'"I will give the same discount for the same product — regardless of appearance."',
+    'rp4.c':'"I will give the discount to the ordinary-looking customer because they need it more."',
+
+    'q4.q1':'What does fairness mean?',
+    'q4.q1.a':'Treating every customer equally','q4.q1.b':'Giving a discount to the wealthy-looking customer','q4.q1.c':'Ignoring the ordinary-looking customer','q4.q1.d':'Raising prices for new customers',
+    'q4.q2':'What should you do with customer information?',
+    'q4.q2.a':'Share it with friends','q4.q2.b':'Keep it private','q4.q2.c':'Post it online','q4.q2.d':'Tell other customers',
+    'q4.q3':'Which is an example of good digital ethics?',
+    'q4.q3.a':'Replying to customer messages respectfully and promptly','q4.q3.b':'Spreading rumours about customers','q4.q3.c':'Posting customer photos online without permission','q4.q3.d':'Using the shop\'s WhatsApp for personal matters',
+    'q4.q4':'Who should you give a discount to?',
+    'q4.q4.a':'The wealthy-looking customer','q4.q4.b':'The ordinary-looking customer','q4.q4.c':'Fairly, to all customers for the same product','q4.q4.d':'Friends only',
+    'q4.q5':'Why is customer privacy important?',
+    'q4.q5.a':'It builds trust and respects customer rights','q4.q5.b':'It increases prices','q4.q5.c':'It closes the shop','q4.q5.d':'It reduces stock',
+
+    'final.title':'Final Examination','final.meta':'10 Questions | Pass Mark: 70%','final.quizTitle':'Exam',
     'q5.q1':'What is the foundation of every successful business?',
     'q5.q1.a':'High prices','q5.q1.b':'Honesty','q5.q1.c':'Closed doors','q5.q1.d':'Empty shelves',
     'q5.q2':'What should you do if you make a mistake at work?',
@@ -952,214 +1519,317 @@ const TRANSLATIONS={
     'q5.q7.a':'Rudely','q5.q7.b':'Fairly and respectfully','q5.q7.c':'Ask them to leave','q5.q7.d':'Ignore them forever',
     'q5.q8':'What should you do with customer information?',
     'q5.q8.a':'Share it with friends','q5.q8.b':'Keep it private','q5.q8.c':'Post it online','q5.q8.d':'Tell other customers',
-    'q5.q9':'Why is keeping promises important?',
-    'q5.q9.a':'It builds trust','q5.q9.b':'It increases prices','q5.q9.c':'It closes the shop','q5.q9.d':'It reduces stock',
-    'q5.q10':'What should you do if a customer is rude to you?',
-    'q5.q10.a':'Shout back','q5.q10.b':'Stay calm and respond politely','q5.q10.c':'Ignore them forever','q5.q10.d':'Call security immediately',
+    'q5.q9':'What is fraud?',
+    'q5.q9.a':'Taking money or property illegally','q5.q9.b':'Raising prices fairly','q5.q9.c':'Giving correct receipts','q5.q9.d':'Serving a customer politely',
+    'q5.q10':'What should you do if a supplier offers you a bribe?',
+    'q5.q10.a':'Accept secretly','q5.q10.b':'Refuse and report to the owner','q5.q10.c':'Accept but tell no one','q5.q10.d':'Take the money and run',
 
-    /* Winner */
-    'winner.title':'CONGRATULATIONS!',
-    'winner.p1':'You passed the final exam! You are now a Business Ethics expert.',
+    'winner.title':'CONGRATULATIONS!','winner.p1':'You passed the final exam! You are now a Business Ethics expert.',
     'winner.p2':'🎉 You can now move to Book 5: Practical Sales Training!',
-
-    /* Next book */
-    'nb.title':'You finished Book 4!',
-    'nb.p1':'You can now continue to the next book.',
-    'nb.btn':'Book 5: Practical Sales Training',
-    'nb.back':'← Back to Library'
+    'nb.title':'You finished Book 4!','nb.p1':'You can now continue to the next book.',
+    'nb.btn':'Book 5: Practical Sales Training','nb.back':'← Back to Library'
   }
 };
 
 function getLang(){return localStorage.getItem(LS_LANG)||'sw'}
-function setLang(lang){
-  localStorage.setItem(LS_LANG,lang);
-  applyLang(lang);
+function setLang(l){
+  localStorage.setItem(LS_LANG,l);
+  document.documentElement.lang=l;
+  document.getElementById('langLabel').textContent=l.toUpperCase();
+  applyTranslations();
+  renderBadges();
+  updateProgressUI();
 }
-function toggleLang(){
-  const cur=getLang();
-  setLang(cur==='sw'?'en':'sw');
-}
-function applyLang(lang){
-  const t=TRANSLATIONS[lang]||TRANSLATIONS.sw;
+function toggleLang(){setLang(getLang()==='sw'?'en':'sw')}
+function applyTranslations(){
+  const l=getLang();
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const key=el.getAttribute('data-i18n');
-    if(t[key]!==undefined)el.innerHTML=t[key];
+    const val=TRANSLATIONS[l] && TRANSLATIONS[l][key];
+    if(val!==undefined) el.innerHTML=val;
   });
-  const lbl=document.getElementById('langLabel');
-  if(lbl)lbl.textContent=lang==='sw'?'SW':'EN';
-  document.documentElement.setAttribute('lang',lang==='sw'?'sw':'en');
-  if(lang==='en'){
-    document.title='Book 4: Business Ethics — Duka Lite';
-  }else{
-    document.title='Kitabu 4: Maadili ya Biashara — Duka Lite';
-  }
 }
-applyLang(getLang());
 
 /* THEME */
 const LS_THEME='duka-theme';
-function applyTheme(t){
-  if(t==='dark'){
-    document.documentElement.setAttribute('data-theme','dark');
-    const ic=document.getElementById('themeIcon');
-    if(ic)ic.className='fas fa-sun';
-  }else{
-    document.documentElement.removeAttribute('data-theme');
-    const ic=document.getElementById('themeIcon');
-    if(ic)ic.className='fas fa-moon';
-  }
+function applyTheme(){
+  const t=localStorage.getItem(LS_THEME)||'light';
+  document.documentElement.setAttribute('data-theme',t);
+  const icon=document.getElementById('themeIcon');
+  if(icon) icon.className = t==='dark'?'fas fa-sun':'fas fa-moon';
 }
 function toggleTheme(){
-  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
-  const n=isDark?'light':'dark';
-  localStorage.setItem(LS_THEME,n);
-  applyTheme(n);
+  const cur=localStorage.getItem(LS_THEME)||'light';
+  localStorage.setItem(LS_THEME, cur==='dark'?'light':'dark');
+  applyTheme();
 }
-applyTheme(localStorage.getItem(LS_THEME)||'light');
 
-/* PROGRESS */
+/* PROGRESS + BADGES */
 const LS_PROGRESS='dla_progress';
-const BOOK_ID='book-4';
-function getProgress(){try{return JSON.parse(localStorage.getItem(LS_PROGRESS)||'{}')}catch{return {}}}
-function saveProgress(p){try{localStorage.setItem(LS_PROGRESS,JSON.stringify(p))}catch(e){}}
-function getBookProgress(){const p=getProgress();return p[BOOK_ID]||{chaptersDone:[],finalExam:null}}
-function markChapterDone(chapterNum){
+const BADGES_BOOK4={
+  'honest-agent':{icon:'🛡️',name:'Honest Agent',desc:'Unatenda kwa uaminifu na uwajibikaji.'},
+  'trust-builder':{icon:'🤝',name:'Trust Builder',desc:'Unajenga uaminifu wa wateja.'},
+  'ethics-expert':{icon:'⚖️',name:'Ethics Expert',desc:'Unaelewa udanganyifu na mgongano wa maslahi.'},
+  'integrity-guardian':{icon:'🔍',name:'Integrity Guardian',desc:'Unatunza haki, faragha, na maadili ya kidijitali.'},
+  'ethics-master':{icon:'🏆',name:'Business Ethics Master',desc:'Umefaulu mtihani wa mwisho.'}
+};
+const CHAPTER_BADGE={1:'honest-agent',2:'trust-builder',3:'ethics-expert',4:'integrity-guardian'};
+
+function getProgress(){try{return JSON.parse(localStorage.getItem(LS_PROGRESS)||'{}')}catch(e){return {}}}
+function saveProgress(p){localStorage.setItem(LS_PROGRESS,JSON.stringify(p))}
+function markChapterDone(ch){
   const p=getProgress();
-  if(!p[BOOK_ID])p[BOOK_ID]={chaptersDone:[],finalExam:null};
-  if(!Array.isArray(p[BOOK_ID].chaptersDone))p[BOOK_ID].chaptersDone=[];
-  if(!p[BOOK_ID].chaptersDone.includes(chapterNum)){
-    p[BOOK_ID].chaptersDone.push(chapterNum);
-    p[BOOK_ID].chaptersDone.sort((a,b)=>a-b);
+  p.book4=p.book4||{chapters:{},badges:{},finalPassed:false};
+  p.book4.chapters[ch]=true;
+  saveProgress(p);
+  updateProgressUI();
+}
+function awardBadgeForChapter(ch){
+  const badgeId=CHAPTER_BADGE[ch];
+  if(!badgeId) return;
+  const p=getProgress();
+  p.book4=p.book4||{chapters:{},badges:{},finalPassed:false};
+  p.book4.badges=p.book4.badges||{};
+  if(!p.book4.badges[badgeId]){
+    p.book4.badges[badgeId]=Date.now();
     saveProgress(p);
+    showBadgeToast(BADGES_BOOK4[badgeId]);
+    renderBadges();
   }
 }
-function markFinalExam(passed,score){
+function awardFinalBadge(){
   const p=getProgress();
-  if(!p[BOOK_ID])p[BOOK_ID]={chaptersDone:[],finalExam:null};
-  p[BOOK_ID].finalExam={passed,score,date:new Date().toISOString()};
-  saveProgress(p);
+  p.book4=p.book4||{chapters:{},badges:{},finalPassed:false};
+  p.book4.badges=p.book4.badges||{};
+  p.book4.finalPassed=true;
+  if(!p.book4.badges['ethics-master']){
+    p.book4.badges['ethics-master']=Date.now();
+    saveProgress(p);
+    showBadgeToast(BADGES_BOOK4['ethics-master']);
+    renderBadges();
+  }
+}
+function showBadgeToast(badge){
+  const toast=document.createElement('div');
+  toast.className='badge-toast';
+  toast.innerHTML=`<span class="badge-icon">${badge.icon}</span>
+    <div><strong>${badge.name}</strong><br><small>${badge.desc}</small></div>`;
+  document.body.appendChild(toast);
+  setTimeout(()=>toast.classList.add('show'),50);
+  setTimeout(()=>{ toast.classList.remove('show'); setTimeout(()=>toast.remove(),400); },3500);
+}
+function renderBadges(){
+  const grid=document.getElementById('badgesGrid');
+  if(!grid) return;
+  const p=getProgress();
+  const earned=(p.book4&&p.book4.badges)||{};
+  grid.innerHTML=Object.keys(BADGES_BOOK4).map(id=>{
+    const b=BADGES_BOOK4[id];
+    const isEarned=!!earned[id];
+    return `<div class="badge-card ${isEarned?'earned':''}">
+      <span class="badge-icon">${b.icon}</span>
+      <div class="badge-name">${b.name}</div>
+      <div class="badge-desc">${b.desc}</div>
+    </div>`;
+  }).join('');
+}
+function updateProgressUI(){
+  const p=getProgress();
+  const b4=(p.book4)||{chapters:{},badges:{},finalPassed:false};
+  const chapters=b4.chapters||{};
+  const doneCount=Object.keys(chapters).filter(k=>chapters[k]).length;
+  const finalDone=b4.finalPassed?1:0;
+  const totalSteps=5;
+  const pct=Math.round(((doneCount+finalDone)/totalSteps)*100);
+  const fill=document.getElementById('progressFill');
+  const pctEl=document.getElementById('progressPct');
+  if(fill) fill.style.width=pct+'%';
+  if(pctEl) pctEl.textContent=pct+'%';
+  document.querySelectorAll('.pstep').forEach(step=>{
+    const n=parseInt(step.getAttribute('data-step'));
+    step.classList.remove('done','active');
+    if(n<=4 && chapters[n]) step.classList.add('done');
+    if(n===5 && b4.finalPassed) step.classList.add('done');
+    if(n<=4 && !chapters[n] && !step.classList.contains('done')){
+      const prevDone = n===1 || chapters[n-1];
+      if(prevDone) step.classList.add('active');
+    }
+    if(n===5 && !b4.finalPassed && doneCount>=4) step.classList.add('active');
+  });
 }
 
-/* ANSWERS */
+/* QUIZ ENGINE */
 const QUIZ_ANSWERS={
   1:['B','B','B','A','A'],
   2:['A','B','B','A','B'],
+  3:['A','A','A','B','A'],
+  4:['A','B','A','C','A'],
   5:['B','B','B','A','A','A','B','B','A','B']
 };
+const quizState={};
 
-/* CHECK QUIZ */
-function checkQuiz(chapterNum){
-  const answers=QUIZ_ANSWERS[chapterNum];
-  let correct=0;
-  const total=answers.length;
-  answers.forEach((correctAnswer,index)=>{
-    const questionNum=index+1;
-    const selected=document.querySelector(`input[name="q${chapterNum}_${questionNum}"]:checked`);
-    const questionBlock=document.querySelector(`#quiz${chapterNum} .question-block[data-question="${questionNum}"]`);
-    if(!questionBlock)return;
-    questionBlock.querySelectorAll('.option').forEach(opt=>opt.classList.remove('correct','wrong','selected'));
-    questionBlock.querySelectorAll('.option').forEach(opt=>{
-      const input=opt.querySelector('input');
-      if(input.value===correctAnswer)opt.classList.add('correct');
-    });
-    if(selected){
-      const selectedOption=selected.closest('.option');
-      if(selected.value===correctAnswer){correct++}else{selectedOption.classList.add('wrong')}
-    }
+function initQuiz(ch){
+  quizState[ch]={current:1,correct:0,answered:false};
+  showQuestion(ch,1);
+}
+function showQuestion(ch,qNum){
+  const section=document.getElementById('quiz'+ch);
+  if(!section) return;
+  section.querySelectorAll('.question-block').forEach((b,i)=>{
+    b.style.display=(i+1===qNum)?'block':'none';
   });
-  const percentage=Math.round((correct/total)*100);
-  const resultDiv=document.getElementById(`result${chapterNum}`);
-  const passed=percentage>=70;
-  const lang=getLang();
-  const passTxt=lang==='en'?'PASSED! You are a winner! 🏆':'UMEFAULU! Wewe ni mshindi! 🏆';
-  const failTxt=lang==='en'?'FAILED. Try again! You can do it! 💪':'UMESHINDWA. Jaribu tena! Unaweza! 💪';
+  const total=QUIZ_ANSWERS[ch].length;
+  const countEl=section.querySelector('.quiz-count');
+  if(countEl) countEl.textContent=`${qNum} / ${total}`;
+  const fill=section.querySelector('.quiz-progress-fill');
+  if(fill) fill.style.width=((qNum/total)*100)+'%';
+  const sb=document.getElementById('submitBtn'+ch);
+  const nb=document.getElementById('nextBtn'+ch);
+  if(sb) sb.style.display='inline-flex';
+  if(nb) nb.style.display='none';
+  quizState[ch].answered=false;
+}
+function submitAnswer(ch){
+  const state=quizState[ch];
+  if(!state||state.answered) return;
+  const qNum=state.current;
+  const selected=document.querySelector(`input[name="q${ch}_${qNum}"]:checked`);
+  if(!selected){
+    alert(getLang()==='sw'?'Chagua jibu kwanza.':'Select an answer first.');
+    return;
+  }
+  const correct=QUIZ_ANSWERS[ch][qNum-1];
+  const block=document.querySelector(`#quiz${ch} .question-block[data-question="${qNum}"]`);
+  const isRight=selected.value===correct;
+  if(isRight) state.correct++;
+  block.querySelectorAll('.option').forEach(opt=>{
+    const inp=opt.querySelector('input');
+    if(inp.value===correct) opt.classList.add('correct');
+    if(inp===selected && !isRight) opt.classList.add('wrong');
+    inp.disabled=true;
+  });
+  const fb=block.querySelector('.question-feedback');
+  if(fb){
+    fb.className='question-feedback show '+(isRight?'right':'wrong');
+    fb.innerHTML=isRight
+      ? '✅ '+(getLang()==='sw'?'Sahihi!':'Correct!')
+      : '❌ '+(getLang()==='sw'?'Jibu sahihi ni ':'Correct answer is ')+correct;
+  }
+  state.answered=true;
+  const sb=document.getElementById('submitBtn'+ch);
+  const nb=document.getElementById('nextBtn'+ch);
+  if(sb) sb.style.display='none';
+  if(nb){
+    nb.style.display='inline-flex';
+    if(qNum>=QUIZ_ANSWERS[ch].length){
+      nb.innerHTML='<i class="fas fa-flag-checkered"></i> '+(getLang()==='sw'?'Ona Matokeo':'See Results');
+    }
+  }
+}
+function nextQuestion(ch){
+  const state=quizState[ch];
+  const total=QUIZ_ANSWERS[ch].length;
+  if(state.current>=total){ showQuizResult(ch); return; }
+  state.current++;
+  showQuestion(ch,state.current);
+}
+function showQuizResult(ch){
+  const state=quizState[ch];
+  const total=QUIZ_ANSWERS[ch].length;
+  const pct=Math.round((state.correct/total)*100);
+  const passed=pct>=70;
+  const resultDiv=document.getElementById('result'+ch);
+  if(!resultDiv) return;
   resultDiv.className=`quiz-result show ${passed?'pass':'fail'}`;
   resultDiv.innerHTML=`
     <div class="result-icon">${passed?'🎉':'😔'}</div>
-    <div class="result-score">${correct}/${total} (${percentage}%)</div>
-    <div class="result-text">${passed?passTxt:failTxt}</div>
+    <div class="result-score">${state.correct}/${total} (${pct}%)</div>
+    <div class="result-text">${passed
+      ? (getLang()==='sw'?'Umefaulu! 🏆':'You passed! 🏆')
+      : (getLang()==='sw'?'Jaribu tena! 💪':'Try again! 💪')}</div>
   `;
+  const nb=document.getElementById('nextBtn'+ch);
+  if(nb) nb.style.display='none';
+  const sb=document.getElementById('submitBtn'+ch);
+  if(sb){
+    sb.style.display='inline-flex';
+    sb.innerHTML='<i class="fas fa-redo"></i> '+(getLang()==='sw'?'Jaribu Tena':'Try Again');
+    sb.onclick=()=>resetQuiz(ch);
+  }
   if(passed){
-    markChapterDone(chapterNum);
+    if(ch<=4){
+      markChapterDone(ch);
+      awardBadgeForChapter(ch);
+    } else if(ch===5){
+      awardFinalBadge();
+      document.getElementById('winnerBanner').classList.add('show');
+      document.getElementById('nextBookBox').classList.add('show');
+      markChapterDone(4);
+    }
     resultDiv.scrollIntoView({behavior:'smooth',block:'center'});
   }
 }
-function resetQuiz(chapterNum){
-  const quizSection=document.getElementById(`quiz${chapterNum}`);
-  if(!quizSection)return;
-  quizSection.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
-  quizSection.querySelectorAll('.option').forEach(o=>o.classList.remove('correct','wrong','selected'));
-  const resultDiv=document.getElementById(`result${chapterNum}`);
-  resultDiv.className='quiz-result';
-  resultDiv.innerHTML='';
-}
-
-/* FINAL EXAM */
-function checkFinalExam(){
-  const answers=QUIZ_ANSWERS[5];
-  let correct=0;
-  const total=answers.length;
-  answers.forEach((correctAnswer,index)=>{
-    const questionNum=index+1;
-    const selected=document.querySelector(`input[name="q5_${questionNum}"]:checked`);
-    const questionBlock=document.querySelector(`#finalExam .question-block[data-question="${questionNum}"]`);
-    if(!questionBlock)return;
-    questionBlock.querySelectorAll('.option').forEach(opt=>opt.classList.remove('correct','wrong','selected'));
-    questionBlock.querySelectorAll('.option').forEach(opt=>{
-      const input=opt.querySelector('input');
-      if(input.value===correctAnswer)opt.classList.add('correct');
-    });
-    if(selected){
-      const selectedOption=selected.closest('.option');
-      if(selected.value===correctAnswer){correct++}else{selectedOption.classList.add('wrong')}
-    }
-  });
-  const percentage=Math.round((correct/total)*100);
-  const resultDiv=document.getElementById('finalResult');
-  const passed=percentage>=70;
-  const lang=getLang();
-  const passTxt=lang==='en'?'PASSED! You are a winner! 🎉':'UMEFAULU! Wewe ni mshindi! 🎉';
-  const failTxt=lang==='en'?'FAILED. Try again! You can do it! 💪':'UMESHINDWA. Jaribu tena! Unaweza! 💪';
-  resultDiv.className=`quiz-result show ${passed?'pass':'fail'}`;
-  resultDiv.innerHTML=`
-    <div class="result-icon">${passed?'🏆':'😔'}</div>
-    <div class="result-score">${correct}/${total} (${percentage}%)</div>
-    <div class="result-text">${passed?passTxt:failTxt}</div>
-  `;
-  if(passed){
-    document.getElementById('winnerBanner').classList.add('show');
-    document.getElementById('nextBookBox').classList.add('show');
-    setTimeout(()=>{
-      document.getElementById('winnerBanner').scrollIntoView({behavior:'smooth',block:'center'});
-    },300);
-    markFinalExam(true,percentage);
+function resetQuiz(ch){
+  const section=document.getElementById('quiz'+ch);
+  if(!section) return;
+  section.querySelectorAll('input[type="radio"]').forEach(i=>{ i.checked=false; i.disabled=false; });
+  section.querySelectorAll('.option').forEach(o=>o.classList.remove('correct','wrong'));
+  section.querySelectorAll('.question-feedback').forEach(f=>{ f.className='question-feedback'; f.innerHTML=''; });
+  const rd=document.getElementById('result'+ch);
+  if(rd) rd.className='quiz-result';
+  const sb=document.getElementById('submitBtn'+ch);
+  if(sb){
+    sb.innerHTML='<i class="fas fa-check-circle"></i> <span data-i18n="btn.submit">'+
+      (getLang()==='sw'?'Wasilisha Jibu':'Submit Answer')+'</span>';
+    sb.onclick=()=>submitAnswer(ch);
   }
-}
-function resetFinalExam(){
-  const finalExam=document.getElementById('finalExam');
-  if(!finalExam)return;
-  finalExam.querySelectorAll('input[type="radio"]').forEach(i=>i.checked=false);
-  finalExam.querySelectorAll('.option').forEach(o=>o.classList.remove('correct','wrong','selected'));
-  const resultDiv=document.getElementById('finalResult');
-  resultDiv.className='quiz-result';
-  resultDiv.innerHTML='';
-  document.getElementById('winnerBanner').classList.remove('show');
-  document.getElementById('nextBookBox').classList.remove('show');
+  initQuiz(ch);
 }
 
-/* OPTION HIGHLIGHT */
-document.querySelectorAll('.option input[type="radio"]').forEach(input=>{
-  input.addEventListener('change',function(){
-    const parent=this.closest('.question-block');
-    parent.querySelectorAll('.option').forEach(opt=>opt.classList.remove('selected'));
-    this.closest('.option').classList.add('selected');
-  });
-});
+/* ROLE-PLAY */
+const RP_ANSWERS={
+  1:{correct:'C',feedback:{
+    A:'❌ Kukaa kimya ni kuchukua fedha isiyo yako. Uaminifu unavunjika.',
+    B:'✅ Sahihi! Umeripoti kwa uaminifu na umerekebisha kosa. Hii ndiyo uaminifu.',
+    C:'✅ Vizuri! Kujaribu kumrudishia mteja au kumwambia mmiliki ni njia ya uaminifu.'
+  }},
+  2:{correct:'B',feedback:{
+    A:'❌ Kuvunja ahadi kunaharibu uaminifu. Mteja wa kudumu atakosa imani.',
+    B:'✅ Sahihi! Umetimiza ahadi na umetoa njia mbadala kwa mteja mwingine.',
+    C:'❌ Umefanya biashara lakini umevunja ahadi. Uaminifu umevunjika.'
+  }},
+  3:{correct:'B',feedback:{
+    A:'❌ Kukubali rushwa ni udanganyifu. Unaweza kufukuzwa kazi.',
+    B:'✅ Sahihi! Umekataa rushwa na umeripoti. Hii ndiyo maadili.',
+    C:'❌ Kukubali kwa siri ni rushwa pia. Uaminifu unavunjika.'
+  }},
+  4:{correct:'B',feedback:{
+    A:'❌ Hii ni ubaguzi. Kila mteja anastahili punguzo sawa kwa bidhaa sawa.',
+    B:'✅ Sahihi! Umewapa punguzo sawa bila kujali sura. Haki inaimarika.',
+    C:'❌ Hii ni ubaguzi pia. Kila mteja anastahili punguzo sawa.'
+  }}
+};
+function rpChoose(rpId,choice){
+  const answer=RP_ANSWERS[rpId];
+  if(!answer) return;
+  const fb=document.getElementById('rpFeedback'+rpId);
+  if(!fb) return;
+  const isRight=choice===answer.correct;
+  fb.className='rp-feedback show '+(isRight?'right':'wrong');
+  fb.innerHTML=answer.feedback[choice];
+  document.querySelectorAll(`#roleplay${rpId} .rp-option`).forEach(b=>b.disabled=true);
+}
 
 /* INIT */
-document.addEventListener('DOMContentLoaded',function(){
-  const bp=getBookProgress();
-  if(bp.finalExam&&bp.finalExam.passed){
+document.addEventListener('DOMContentLoaded',()=>{
+  applyTheme();
+  setLang(getLang());
+  [1,2,3,4,5].forEach(ch=>initQuiz(ch));
+  updateProgressUI();
+  renderBadges();
+  // If already passed final, show winner
+  const p=getProgress();
+  if(p.book4&&p.book4.finalPassed){
     document.getElementById('winnerBanner').classList.add('show');
     document.getElementById('nextBookBox').classList.add('show');
   }
